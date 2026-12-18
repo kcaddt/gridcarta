@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="OpenAPI 3.1 REST API for FR Capareseau substation headroom deltas, German MaStR &gt;= 1 MW BESS pipelines, and 15-minute FR/DE Day-Ahead arbitrage spreads."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="GridCarta REST API: EU Grid and BESS Data · GRIDCARTA" />
+    <meta property="og:description" content="OpenAPI 3.1 REST API for FR Capareseau substation headroom deltas, German MaStR &gt;= 1 MW BESS pipelines, and 15-minute FR/DE Day-Ahead arbitrage spreads." />
+    <meta property="og:url" content="https://gridcarta.com/api/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GridCarta REST API: EU Grid and BESS Data · GRIDCARTA" />
+    <meta name="twitter:description" content="OpenAPI 3.1 REST API for FR Capareseau substation headroom deltas, German MaStR &gt;= 1 MW BESS pipelines, and 15-minute FR/DE Day-Ahead arbitrage spreads." />
+    <link rel="canonical" href="https://gridcarta.com/api/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GridCarta REST API: EU Grid and BESS Data · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gridcarta.com/api/#page",
+      "url": "https://gridcarta.com/api/",
+      "name": "GridCarta REST API: EU Grid and BESS Data · GRIDCARTA",
+      "headline": "GridCarta REST API for European grid capacity, BESS queues, and 15-min spreads",
+      "description": "OpenAPI 3.1 REST API for FR Capareseau substation headroom deltas, German MaStR >= 1 MW BESS pipelines, and 15-minute FR/DE Day-Ahead arbitrage spreads.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/api/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://gridcarta.com/#use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "REST API",
+          "item": "https://gridcarta.com/api/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the GridCarta REST API open for self-serve key generation today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. The OpenAPI 3.1 contract is in pilot-preview while GridCarta accumulates daily archival snapshots across France and Germany. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request pilot API credentials via the contact form."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does GridCarta use 15-minute ISP timestamps for Day-Ahead prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EPEX SPOT transitioned European Day-Ahead auctions to 15-minute settlement intervals in October 2025. Using native 15-minute SMARD quarterhour series aligned in UTC ensures accurate 2-hour (top 8 minus bottom 8 intervals) and 4-hour (top 16 minus bottom 16 intervals) BESS spread metrics across FR and DE-LU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every V0 response?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. In the zero-credential V0 baseline, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned during a pilot."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/#use-cases">Solutions</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">REST API</span></li>
+        </ol>
+      </nav>
+
+        <header class="seo-hero">
+          <p class="eyebrow">DEVELOPERS · REST JSON API (PILOT-PREVIEW)</p>
+          <h1 class="seo-title">GridCarta REST API for European grid capacity, BESS queues, and 15-min spreads</h1>
+          <p class="seo-lead">Query normalized French and German grid nodes, daily Capareseau and MaStR delta events, corporate utility BESS pipelines (&gt;= 1 MW), and rolling 15-minute Day-Ahead spreads through five typed JSON endpoints. API access is currently in pilot-preview on request.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · FR + DE</span>
+          </div>
+        </header>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Open specifications and local evaluation files</h2>
+          <p>GridCarta's REST API, read-only MCP server, and static V0 snapshot share a single JSON Schema 2020-12 contract (grid-node-telemetry.schema.json). Unlike UI-only substation maps that restrict data exports to custom Enterprise quotes, or public research APIs throttled to 2 requests per minute, GridCarta publishes its complete contract upfront so engineering teams can validate types locally.</p>
+          <p>The API specification is marked x-status: pilot-preview during V0 archival validation. Request pilot credentials to test live Bearer-authenticated endpoints against accumulating daily snapshots.</p>
+          <ul class="prose-list">
+            <li><a href="/schemas/openapi.json">Download OpenAPI 3.1 specification (/schemas/openapi.json)</a></li>
+            <li><a href="/schemas/v1/grid-node-telemetry.schema.json">Download GridNodeTelemetry v1 JSON Schema (/schemas/v1/grid-node-telemetry.schema.json)</a></li>
+            <li><a href="/data/sample_grid_v0.json">Download live V0 JSON snapshot (/data/sample_grid_v0.json)</a></li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">REST endpoints overview</h2>
+          <p>Five read-only v1 endpoints expose harmonized French and German infrastructure records, daily change logs, 15-minute wholesale spreads, and corporate utility BESS queues.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Operation</th><th>Method and path</th><th>Primary filters and response payload</th></tr></thead>
+              <tbody>
+              <tr><td>List grid nodes</td><td><code>GET /v1/nodes</code></td><td>Cursor-paginated FR and DE nodes filtered by <code>country</code>, <code>bidding_zone</code>, <code>grid_level</code>, <code>region_name</code>, <code>congestion_tier</code>, <code>min_available_mw</code>, and <code>min_planned_bess_mw</code>.</td></tr>
+              <tr><td>Get node telemetry</td><td><code>GET /v1/nodes/{node_id}</code></td><td>Complete <code>GridNodeTelemetry</code> v1 dossier including <code>hosting_capacity</code> (nullable outside FR S3REnR), <code>storage_pipeline</code>, <code>market_signals_90d</code>, <code>observed_deltas</code>, <code>top_bess_assets</code>, and <code>provenance</code>.</td></tr>
+              <tr><td>List daily deltas</td><td><code>GET /v1/deltas</code></td><td>Reverse-chronological Capareseau and MaStR diff feed (<code>HEADROOM_CHANGE</code>, <code>QUEUE_CHANGE</code>, <code>FILL_RATE_CHANGE</code>, <code>QUOTE_PART_CHANGE</code>, <code>NEW_PLANNED_BESS</code>, <code>STATUS_TRANSITION</code>) filtered by <code>country</code>, <code>node_id</code>, <code>event_type</code>, and <code>since_utc</code>.</td></tr>
+              <tr><td>Compare 15-min spreads</td><td><code>GET /v1/market/spreads</code></td><td>Rolling summary and optional daily series of <code>FR</code> and <code>DE-LU</code> negative-price intervals, 2h and 4h BESS arbitrage spreads, and <code>de_minus_fr_mean_spread_eur_mwh</code> from 15-minute SMARD data.</td></tr>
+              <tr><td>Screen BESS pipeline</td><td><code>GET /v1/queues/bess</code></td><td>Corporate utility-scale (<code>power_mw &gt;= 1.0</code>) BESS assets across MaStR and ODRE filtered by <code>country</code>, <code>region_name</code>, <code>status</code>, <code>min_power_mw</code>, and <code>source_system</code> (zero natural-person PII).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Request examples and typed JSON payload</h2>
+          <p>All live endpoints use <code>Authorization: Bearer &lt;token&gt;</code> and return RFC-compliant JSON with cursor pagination (<code>limit</code>, <code>cursor</code>) and an explicit <code>meta</code> provenance envelope.</p>
+          <div class="code-card">
+            <div class="code-card-head"><span>cURL · Query congested French substations and 90-day FR/DE BESS spreads</span></div>
+            <pre class="code-block"><code># 1. Screen French substations with &gt;= 20 MW remaining S3REnR headroom
+curl -G "https://api.gridcarta.com/v1/nodes" \
+  -d "country=FR" \
+  -d "min_available_mw=20" \
+  -d "limit=25" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Accept: application/json"
+
+# 2. Fetch daily headroom and BESS pipeline delta events
+curl -G "https://api.gridcarta.com/v1/deltas" \
+  -d "country=FR" \
+  -d "event_type=HEADROOM_CHANGE" \
+  -d "limit=25" \
+  -H "Authorization: Bearer YOUR_API_TOKEN"
+
+# 3. Compare rolling 90-day 15-min Day-Ahead BESS spreads (FR vs DE-LU)
+curl -G "https://api.gridcarta.com/v1/market/spreads" \
+  -d "bidding_zone=BOTH" \
+  -d "isp_minutes=15" \
+  -H "Authorization: Bearer YOUR_API_TOKEN"</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-card-head"><span>JSON · 200 OK excerpt from GET /v1/nodes/{node_id}</span></div>
+            <pre class="code-block"><code>{
+  "data": {
+    "schema_version": "1.0.0",
+    "node_id": "FR-POSTE-AVELIN",
+    "node_name": "AVELIN",
+    "country": "FR",
+    "bidding_zone": "FR",
+    "grid_level": "TSO_EHV",
+    "voltage_kv": 400,
+    "operator_name": "RTE",
+    "region_name": "Hauts-de-France",
+    "coordinates": {
+      "lat": 50.5412,
+      "lon": 3.0814,
+      "precision": "MUNICIPALITY_CENTROID"
+    },
+    "hosting_capacity": {
+      "s3renr_zone": "Hauts-de-France",
+      "reserved_capacity_mw": 269.0,
+      "remaining_allocatable_mw": 42.5,
+      "queue_s3renr_mw": 118.0,
+      "remaining_available_mw": 42.5,
+      "fill_rate_pct": 84.2,
+      "quote_part_keur_mw": 52.4,
+      "planned_works_note": null,
+      "capareseau_updated_date": "2026-12-18"
+    },
+    "storage_pipeline": {
+      "operating_bess_mw": 24.0,
+      "planned_bess_mw": 40.0,
+      "operating_bess_count": 2,
+      "planned_bess_count": 1,
+      "yoy_storage_delta_mw": null,
+      "congestion_tier": "HIGH"
+    },
+    "market_signals_90d": {
+      "window_start_utc": "2026-09-19T00:00:00Z",
+      "window_end_utc": "2026-12-18T00:00:00Z",
+      "isp_minutes": 15,
+      "negative_price_intervals_count": 274,
+      "negative_price_hours": 68.5,
+      "min_price_eur_mwh": -42.1,
+      "max_price_eur_mwh": 198.4,
+      "mean_daily_2h_bess_spread_eur_mwh": 94.2,
+      "mean_daily_4h_bess_spread_eur_mwh": 76.8,
+      "de_minus_fr_mean_spread_eur_mwh": 18.4
+    },
+    "observed_deltas": {
+      "days_tracked": 1,
+      "first_snapshot_utc": "2026-12-18T06:15:00Z",
+      "latest_snapshot_utc": "2026-12-18T06:15:00Z",
+      "recent_events": []
+    },
+    "top_bess_assets": [],
+    "provenance": {
+      "generated_at_utc": "2026-12-18T06:20:00Z",
+      "sources": [
+        {
+          "source_id": "capareseau_s3renr",
+          "dataset_name": "Capareseau S3REnR National Substation Snapshot",
+          "publisher": "RTE / Enedis / ELD",
+          "source_url": "https://www.capareseau.fr/",
+          "license": "Capareseau Public Reuse",
+          "fetched_at_utc": "2026-12-18T06:15:00Z"
+        }
+      ]
+    }
+  },
+  "meta": {
+    "api_version": "v1",
+    "status": "pilot-preview",
+    "schema_url": "https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json"
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Archival depth, optional feeds, and provenance guarantees</h2>
+          <p>GridCarta treats upstream scope boundaries as first-class schema properties so client applications never build brittle assumptions on silent defaults.</p>
+          <ul class="prose-list">
+            <li>Transparent history boundaries: <code>observed_deltas.days_tracked</code> and <code>first_snapshot_utc</code> explicitly report how many daily Capareseau or MaStR snapshots have accumulated since archival start, while SMARD 15-minute prices and ODRE/MaStR unit registries provide multi-year baseline history.</li>
+            <li>Nullable national fields: <code>hosting_capacity</code> is populated on French Capareseau substations and explicitly <code>null</code> on German regional nodes where no unified national DSO headroom registry exists.</li>
+            <li>Optional credential-gated feeds: Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing (aFRR/mFRR) run through dedicated pilot adapters rather than unauthenticated public scraping.</li>
+            <li>Zero personal data: <code>top_bess_assets</code> enforces a <code>power_mw &gt;= 1.0</code> utility-scale floor and excludes natural-person operators before persistence.</li>
+          </ul>
+          <aside class="callout-rail"><p>All public upstream licenses (CC BY 4.0, DL-DE-BY-2.0, Etalab v2.0, Capareseau Public Reuse) are preserved verbatim in every response under provenance.sources. See /sources for complete attributions.</p></aside>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Is the GridCarta REST API open for self-serve key generation today?</summary>
+            <div class="faq-answer">
+              <p>Not yet. The OpenAPI 3.1 contract is in pilot-preview while GridCarta accumulates daily archival snapshots across France and Germany. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request pilot API credentials via the contact form.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why does GridCarta use 15-minute ISP timestamps for Day-Ahead prices?</summary>
+            <div class="faq-answer">
+              <p>EPEX SPOT transitioned European Day-Ahead auctions to 15-minute settlement intervals in October 2025. Using native 15-minute SMARD quarterhour series aligned in UTC ensures accurate 2-hour (top 8 minus bottom 8 intervals) and 4-hour (top 16 minus bottom 16 intervals) BESS spread metrics across FR and DE-LU.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every V0 response?</summary>
+            <div class="faq-answer">
+              <p>No. In the zero-credential V0 baseline, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned during a pilot.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/mcp/">
+            <strong>GridCarta MCP Server</strong>
+            <span>Five read-only Model Context Protocol tools sharing the exact same schema and provenance.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/energy-quants-vpp/">
+            <strong>Solution: Energy Quants and VPP</strong>
+            <span>Architecture comparison against Gridscouter, GridChecker, Energy-Charts, and entsoemcp.com.</span>
+          </a>
+          <a class="related-link-card" href="/sources">
+            <strong>Upstream Sources and Licenses</strong>
+            <span>Complete open-data attributions for Capareseau, ODRE, SMARD, MaStR, and map tiles.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">PILOT-PREVIEW · REST API</p>
+            <h2>Request pilot API credentials</h2>
+            <p>Tell us your target countries, endpoints, and refresh requirements to schedule a pilot API key and sample Parquet delivery.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=api#pilot-request-box">Request API pilot access</a>
+            <a class="btn-secondary" href="/mcp/">Explore the MCP tool manifest</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+# Permanent redirects for future retired GridCarta URLs (Cloudflare Workers Static Assets)
+# Example: /old-path /new-path/ 301

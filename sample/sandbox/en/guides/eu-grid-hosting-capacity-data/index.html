@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA" />
+    <meta property="og:description" content="How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs." />
+    <meta property="og:url" content="https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA" />
+    <meta name="twitter:description" content="How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs." />
+    <link rel="canonical" href="https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/#page",
+      "url": "https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/",
+      "name": "EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA",
+      "headline": "European grid hosting capacity data: comparing France, Germany, and EU transparency portals",
+      "description": "How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Grid Observatory",
+          "item": "https://gridcarta.com/#sandbox"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EU Grid Hosting Capacity Data",
+          "item": "https://gridcarta.com/en/guides/eu-grid-hosting-capacity-data/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a single official European API for substation hosting capacity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While EU Electricity Market Design rules and Capacitypedia (tsodsoplatform.eu) encourage transparent hosting-capacity publication, Capacitypedia acts as a directory linking to national TSO and DSO portals. Programmatic cross-border workflows still require harmonizing national feeds such as French Capareseau and German MaStR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does France expose substation-level hosting capacity while Germany does not?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "France's transmission and distribution network is concentrated under RTE and Enedis, enabling the unified national Capareseau S3REnR publication across more than 3,000 substations. Germany's distribution network is split across roughly 850 DSOs without a centralized public substation headroom registry, so cross-border platforms rely on MaStR utility-scale queues and regional grid signals for Germany."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can public hosting-capacity maps replace a formal TSO or DSO grid connection study?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Public hosting-capacity snapshots and MaStR pipeline analytics are Stage 0 screening tools designed to rank candidate substations and avoid clearly saturated zones. Binding grid connection capacity, reinforcement fees, and energization dates require an official operator study (PTF with RTE or Enedis in France, or Netzanschlusspruefung in Germany)."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/#sandbox">Grid Observatory</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">EU Grid Hosting Capacity Data</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">TECHNICAL GUIDE · EUROPEAN GRID OBSERVATORY</p>
+          <h1 class="seo-title">European grid hosting capacity data: comparing France, Germany, and EU transparency portals</h1>
+          <p class="seo-lead">Revised EU Electricity Market Design rules require transmission and distribution operators to publish grid hosting capacity, yet actual substation data remains fragmented across national portals. This guide explains what is publicly downloadable in France and Germany, where portals stop, and how to normalize cross-border screening.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · FR + DE</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">3,116</span>
+            <span class="seo-kpi-label">French substations published in the daily national Capareseau archive</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">25,871.9 MW</span>
+            <span class="seo-kpi-label">Aggregate remaining available S3REnR hosting capacity across tracked FR nodes</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">Planned German corporate utility BESS pipeline (&gt;= 1 MW) in MaStR</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">1</span>
+            <span class="seo-kpi-label">Daily archival snapshot(s) logged for point-in-time delta tracking</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. What EU Grid Action Plan transparency rules actually require</h2>
+          <p>Across continental Europe, high-voltage grid access has become the primary bottleneck for utility-scale battery energy storage systems (BESS), utility solar and wind origination, and hyperscale AI data centers. Multi-year transformer lead times and speculative queue congestion mean that identifying substations with genuine technical headroom before signing land options can save 12 to 24 months of wasted project development spend.</p>
+          <p>To reduce opacity, the revised European Electricity Market Design (Regulation (EU) 2024/1747 Articles 50 and 57, together with Directive (EU) 2024/1711 Article 31) requires Transmission System Operators (TSOs) and Distribution System Operators (DSOs) to publish clear, regularly updated information on available hosting capacity and connection request status. Under Action 6 of the European Commission Grid Action Plan, ENTSO-E and the EU DSO Entity launched Capacitypedia on tsodsoplatform.eu as a centralized pan-European gateway.</p>
+          <p>In practice, however, Capacitypedia functions as an interactive directory linking outward to heterogeneous national web pages, PDFs, and regional maps. It does not expose a unified programmatic REST API, a single normalized substation identifier across member states, or a historical time-series showing which substations opened or saturated over recent weeks. Every developer or fund operating across borders still has to reconcile sharply different national disclosure regimes.</p>
+          <ul class="prose-list">
+            <li>Regulation (EU) 2024/1747 Articles 50 and 57 mandate transparent TSO publication of connection capacity and queue status, but implementation cadence and file schemas remain national.</li>
+            <li>Directive (EU) 2024/1711 Article 31 extends hosting-capacity visibility obligations to DSOs, yet countries with hundreds of municipal distributors lag centralized national models.</li>
+            <li>Pan-European visual maps rarely store overwritten historical editions, making point-in-time headroom delta detection impossible without systematic daily archival.</li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. France vs Germany: centralized Capareseau headroom against fragmented German DSOs</h2>
+          <p>Nowhere is the structural asymmetry in European grid data clearer than between Europe's two largest power markets: France and Germany. Treating both countries as if they published identical substation headroom tables leads directly to fabricated screening models.</p>
+          <p>France operates a highly centralized structure: one national transmission operator (RTE), one dominant distribution operator (Enedis covering roughly 95 percent of mainland distribution), and local ELD utilities. Together they publish Capareseau, a unified national portal covering 3,116 substations (postes sources) under the regional S3REnR framework (Schema Regional de Raccordement au Reseau des Energies Renouvelables). Every day, Capareseau refreshes reserved MW, remaining allocatable MW, S3REnR queue MW, remaining available MW, fill rate percentage, regional quote-part fees in kEUR/MW, and brief planned reinforcement works notes.</p>
+          <p>Germany operates the inverse architecture: four regional transmission operators (Amprion, TenneT, 50Hertz, and TransnetBW) sitting above roughly 850 distribution system operators. While individual operators such as TransnetBW publish visual connection maps, Germany has no single national Capareseau-equivalent public dataset reporting remaining free MW per 110 kV or 380 kV transformer. Instead, Germany maintains the Bundesnetzagentur Marktstammdatenregister (MaStR) under DL-DE-BY-2.0, which logs every commissioned and planned generation and storage asset nationwide. Filtering MaStR strictly to corporate utility-scale batteries (&gt;= 1 MW) surfaces 5,110.9 MW operating and 13,655.1 MW planned across 721 planned units, offering an empirical congestion proxy alongside 15-minute SMARD market telemetry.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Data layer</th><th>France (Capareseau + ODRE)</th><th>Germany (MaStR + SMARD + TSOs)</th><th>GridCarta harmonization rule</th></tr></thead>
+              <tbody>
+              <tr><td>Substation headroom (MW)</td><td>Published daily across 3,116 substations (25,871.9 MW aggregate available)</td><td>Fragmented across ~850 DSOs; no unified public MW-headroom feed</td><td>Populate hosting_capacity on FR nodes; set explicitly null on DE nodes</td></tr>
+              <tr><td>Connection queue signal</td><td>S3REnR queue MW (37,696.3 MW tracked) plus RTE HTB storage queues</td><td>MaStR In Planung units &gt;= 1 MW (13,655.1 MW) plus TSO Reifegradverfahren</td><td>Normalize operating and planned corporate BESS under storage_pipeline</td></tr>
+              <tr><td>Historical delta log</td><td>Capareseau overwrites daily with zero public history</td><td>MaStR shows current status without change feed</td><td>Archive daily snapshots from t0 to emit typed diff events</td></tr>
+              <tr><td>Geolocation precision</td><td>Subject to French critical-infrastructure precision adjustments</td><td>District or municipality granularity for many planned MaStR units</td><td>Always declare coordinates.precision enum per node</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">3. Comparing pan-European portals, map tools, and programmatic APIs</h2>
+          <p>Development, GIS, and quantitative teams evaluating European hosting-capacity data typically choose among four categories of sources, each built for a different workflow. Understanding their commercial and technical constraints prevents building a fragile pipeline or overpaying for static deliverables.</p>
+          <p>Public portals such as Capacitypedia, Capareseau, ODRE, MaStR, and SMARD are authoritative and free, but each uses a distinct schema, refresh mechanism, and authentication model. Commercial GIS map applications such as Gridscouter deliver fast visual screening across 17 European countries, yet gate machine-readable API access behind Enterprise contracts and omit historical hosting-capacity diffs and 15-minute wholesale spreads. Historical archive brokers such as GridChecker confirm strong market demand for saved TSO/DSO editions, but deliver consolidated spreadsheets by email within one working day under strict anti-automation terms rather than offering a self-serve REST API or MCP endpoint.</p>
+          <ul class="prose-list">
+            <li>Public national portals (Capareseau, ODRE, MaStR, SMARD): zero license fee under open licenses, but require cross-border ETL, PII filtering on MaStR, and daily snapshot archival to reconstruct deltas.</li>
+            <li>Pan-EU link directories (Capacitypedia on tsodsoplatform.eu): useful for discovering national links across EU-27, but offer no unified schema, no API, and no point-in-time diff history.</li>
+            <li>UI-first siting maps (Gridscouter, flosm): strong visual exploration of 110 kV+ lines and substations, but not built as programmatic time-series or AI-agent data feeds.</li>
+            <li>Normalized API and MCP infrastructure (GridCarta): harmonizes French Capareseau headroom deltas, French ODRE and German MaStR corporate BESS pipelines, and 15-minute SMARD spreads behind one OpenAPI 3.1 and MCP contract.</li>
+          </ul>
+          <aside class="callout-rail"><p>Archival realism: no platform can retroactively conjure daily Capareseau snapshots from before archival began unless it archived them live. GridCarta records days_tracked and first_snapshot_utc explicitly in observed_deltas so analysts always verify exact temporal depth.</p></aside>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">4. Practical architecture for cross-border FR and DE node screening</h2>
+          <p>A disciplined European siting pipeline separates four layers rather than collapsing them into an opaque proprietary score: physical hosting-capacity headroom (where published), competing utility storage queues, wholesale bidding-zone market spreads, and machine-verifiable source provenance. Keeping those layers distinct allows BESS developers, data center site selectors, and solar origination teams to apply their own thresholds without losing traceability back to RTE, Enedis, or Bundesnetzagentur.</p>
+          <p>In France, joining Capareseau daily snapshots with the ODRE national production and storage registry on normalized substation codes (postesource) reveals where operating storage clusters already sit behind congested S3REnR zones. In Germany, filtering MaStR to corporate entities above 1.0 MW eliminates residential solar-battery noise and natural-person GDPR risk while capturing real utility pipeline momentum. Pairing both countries with rolling 90-day 15-minute SMARD Day-Ahead prices (6.75 negative hours in FR versus 12.75 in DE-LU; 163.52 versus 161.73 EUR/MWh 2-hour spread) grounds every physical node in wholesale economics.</p>
+          <ul class="prose-list">
+            <li><a href="/en/guides/germany-france-bess-arbitrage-spreads/">Compare France and Germany 15-min BESS arbitrage spreads</a></li>
+            <li><a href="/fr/postes-sources/">Inspect French postes sources and S3REnR data mechanics (FR)</a></li>
+            <li><a href="/de/umspannwerke/">Inspect German substation siting and MaStR BESS pipelines (DE)</a></li>
+          </ul>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Is there a single official European API for substation hosting capacity?</summary>
+            <div class="faq-answer">
+              <p>No. While EU Electricity Market Design rules and Capacitypedia (tsodsoplatform.eu) encourage transparent hosting-capacity publication, Capacitypedia acts as a directory linking to national TSO and DSO portals. Programmatic cross-border workflows still require harmonizing national feeds such as French Capareseau and German MaStR.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why does France expose substation-level hosting capacity while Germany does not?</summary>
+            <div class="faq-answer">
+              <p>France's transmission and distribution network is concentrated under RTE and Enedis, enabling the unified national Capareseau S3REnR publication across more than 3,000 substations. Germany's distribution network is split across roughly 850 DSOs without a centralized public substation headroom registry, so cross-border platforms rely on MaStR utility-scale queues and regional grid signals for Germany.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can public hosting-capacity maps replace a formal TSO or DSO grid connection study?</summary>
+            <div class="faq-answer">
+              <p>No. Public hosting-capacity snapshots and MaStR pipeline analytics are Stage 0 screening tools designed to rank candidate substations and avoid clearly saturated zones. Binding grid connection capacity, reinforcement fees, and energization dates require an official operator study (PTF with RTE or Enedis in France, or Netzanschlusspruefung in Germany).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/guides/germany-france-bess-arbitrage-spreads/">
+            <strong>Guide: Germany vs France BESS Arbitrage Spreads</strong>
+            <span>15-minute Day-Ahead spread mechanics, negative-price hours, and DE-FR cross-border arbitrage.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/bess-developers/">
+            <strong>Solution: BESS Developers</strong>
+            <span>Combining daily Capareseau deltas, MaStR queues, and wholesale spreads for battery siting.</span>
+          </a>
+          <a class="related-link-card" href="/api/">
+            <strong>GridCarta REST API Specification</strong>
+            <span>OpenAPI 3.1 endpoints returning normalized GridNodeTelemetry v1 payloads.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">CROSS-BORDER GRID DATA · FR AND DE</p>
+            <h2>Screen French and German nodes in one JSON schema</h2>
+            <p>Explore the live V0 sandbox dataset or request pilot API and MCP credentials for daily hosting-capacity deltas and corporate BESS queues.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=guide-hosting-capacity#pilot-request-box">Request pilot data access</a>
+            <a class="btn-secondary" href="/#sandbox">Open live V0 sandbox</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+# Exclude internal lab documentation from public Cloudflare edge upload
+DESIGN_SYSTEM.md
+README.md

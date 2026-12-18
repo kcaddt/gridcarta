@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Cross-border FR and DE grid directory: 3,116 French Capareseau substations and 13,655.1 MW German BESS clusters."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="European Substation Hosting Capacity Directory · GRIDCARTA" />
+    <meta property="og:description" content="Cross-border FR and DE grid directory: 3,116 French Capareseau substations and 13,655.1 MW German BESS clusters." />
+    <meta property="og:url" content="https://gridcarta.com/en/substations/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="European Substation Hosting Capacity Directory · GRIDCARTA" />
+    <meta name="twitter:description" content="Cross-border FR and DE grid directory: 3,116 French Capareseau substations and 13,655.1 MW German BESS clusters." />
+    <link rel="canonical" href="https://gridcarta.com/en/substations/" />
+    <link rel="alternate" hreflang="en" href="https://gridcarta.com/en/substations/" />
+    <link rel="alternate" hreflang="fr" href="https://gridcarta.com/fr/postes-sources/" />
+    <link rel="alternate" hreflang="de" href="https://gridcarta.com/de/umspannwerke/" />
+    <link rel="alternate" hreflang="x-default" href="https://gridcarta.com/en/substations/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>European Substation Hosting Capacity Directory · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://gridcarta.com/en/substations/#page",
+      "url": "https://gridcarta.com/en/substations/",
+      "name": "European Substation Hosting Capacity Directory · GRIDCARTA",
+      "description": "Cross-border FR and DE grid directory: 3,116 French Capareseau substations and 13,655.1 MW German BESS clusters.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/substations/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "European Substations",
+          "item": "https://gridcarta.com/en/substations/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How are French substations and German hubs selected in the V0 Observatory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GridCarta archives all 3,116 French Capareseau substations and 305 German MaStR corporate BESS hubs nationally, then surfaces 200 highest-signal nodes (120 FR across all 12 mainland regions and 80 DE across all 16 Bundeslaender) in the lightweight V0 explorer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do some smaller French regions or German states carry noindex tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regional hubs with 5 to 7 sampled nodes remain navigable for analysts but carry noindex, follow tags to avoid thin-content index bloat. Only hubs with >= 8 sampled nodes enter sitemap.xml."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does GridCarta publish German per-substation free MW capacity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Germany lacks a unified federal substation headroom API across its ~850 DSOs. German nodes explicitly carry hosting_capacity: null paired with corporate MaStR >= 1 MW utility BESS density and 15-minute DE-LU wholesale spreads."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">European Substations</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">EUROPEAN GRID OBSERVATORY · FR AND DE</p>
+          <h1 class="seo-title">European Substation Hosting Capacity and Grid-Node Directory</h1>
+          <p class="seo-lead">Cross-border directory harmonizing French Capareseau S3REnR substation headroom with German corporate MaStR utility BESS clusters (&gt;= 1 MW) and native 15-minute wholesale spreads.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · 12 FR Regions · 16 DE States</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">3,116</span>
+            <span class="seo-kpi-label">French Capareseau substations tracked daily</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">25,871.9 MW</span>
+            <span class="seo-kpi-label">Aggregate FR remaining S3REnR MW</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">German planned corporate BESS (&gt;= 1 MW)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">200</span>
+            <span class="seo-kpi-label">High-signal FR and DE nodes in live V0 explorer</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. France Regional S3REnR Hubs (Capareseau + ODRE)</h2>
+          <p>French regional hubs aggregate S3REnR reserved capacity, queue MW, remaining available headroom, fill rates, and ODRE storage assets by mainland region. Read the full French technical reference on <a href="/fr/postes-sources/">Postes sources et Capareseau (FR)</a>.</p>
+          <div class="hub-card-grid">
+            <a class="hub-card" href="/fr/postes-sources/grand-est/">
+              <span class="hub-card-eyebrow">FR · 21 SUBSTATIONS</span>
+              <span class="hub-card-title">Grand Est</span>
+              <span class="hub-card-meta">Queue 489 MW · Avail 68 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/nouvelle-aquitaine/">
+              <span class="hub-card-eyebrow">FR · 16 SUBSTATIONS</span>
+              <span class="hub-card-title">Nouvelle-Aquitaine</span>
+              <span class="hub-card-meta">Queue 4,673 MW · Avail 139 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/auvergne-rhone-alpes/">
+              <span class="hub-card-eyebrow">FR · 14 SUBSTATIONS</span>
+              <span class="hub-card-title">Auvergne-Rhône-Alpes</span>
+              <span class="hub-card-meta">Queue 455 MW · Avail 74 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/centre-val-de-loire/">
+              <span class="hub-card-eyebrow">FR · 12 SUBSTATIONS</span>
+              <span class="hub-card-title">Centre-Val de Loire</span>
+              <span class="hub-card-meta">Queue 1,130 MW · Avail 32 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/bourgogne-franche-comte/">
+              <span class="hub-card-eyebrow">FR · 12 SUBSTATIONS</span>
+              <span class="hub-card-title">Bourgogne-Franche-Comté</span>
+              <span class="hub-card-meta">Queue 359 MW · Avail 71 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/provence-alpes-cote-d-azur/">
+              <span class="hub-card-eyebrow">FR · 10 SUBSTATIONS</span>
+              <span class="hub-card-title">Provence-Alpes-Côte d’Azur</span>
+              <span class="hub-card-meta">Queue 103 MW · Avail 345 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/hauts-de-france/">
+              <span class="hub-card-eyebrow">FR · 9 SUBSTATIONS</span>
+              <span class="hub-card-title">Hauts-de-France</span>
+              <span class="hub-card-meta">Queue 194 MW · Avail 604 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/occitanie/">
+              <span class="hub-card-eyebrow">FR · 7 SUBSTATIONS</span>
+              <span class="hub-card-title">Occitanie</span>
+              <span class="hub-card-meta">Queue 93 MW · Avail 49 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/bretagne/">
+              <span class="hub-card-eyebrow">FR · 6 SUBSTATIONS</span>
+              <span class="hub-card-title">Bretagne</span>
+              <span class="hub-card-meta">Queue 69 MW · Avail 52 MW</span>
+            </a>
+            <a class="hub-card" href="/fr/postes-sources/pays-de-la-loire/">
+              <span class="hub-card-eyebrow">FR · 5 SUBSTATIONS</span>
+              <span class="hub-card-title">Pays de la Loire</span>
+              <span class="hub-card-meta">Queue 96 MW · Avail 12 MW</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. Germany Regional BESS Hubs (MaStR &gt;= 1 MW + SMARD)</h2>
+          <p>German state hubs aggregate corporate-only utility BESS (&gt;= 1 MW, zero natural persons) across operating and planned MaStR units. Read the German-language reference on <a href="/de/umspannwerke/">Umspannwerke und BESS-Netzanschluss (DE)</a>.</p>
+          <div class="hub-card-grid">
+            <a class="hub-card" href="/de/umspannwerke/bayern/">
+              <span class="hub-card-eyebrow">DE · 21 HUBS</span>
+              <span class="hub-card-title">Bayern</span>
+              <span class="hub-card-meta">Planned 1,421 MW · Op 691 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/nordrhein-westfalen/">
+              <span class="hub-card-eyebrow">DE · 11 HUBS</span>
+              <span class="hub-card-title">Nordrhein-Westfalen</span>
+              <span class="hub-card-meta">Planned 1,338 MW · Op 619 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/niedersachsen/">
+              <span class="hub-card-eyebrow">DE · 8 HUBS</span>
+              <span class="hub-card-title">Niedersachsen</span>
+              <span class="hub-card-meta">Planned 323 MW · Op 372 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/brandenburg/">
+              <span class="hub-card-eyebrow">DE · 7 HUBS</span>
+              <span class="hub-card-title">Brandenburg</span>
+              <span class="hub-card-meta">Planned 2,488 MW · Op 336 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/sachsen/">
+              <span class="hub-card-eyebrow">DE · 6 HUBS</span>
+              <span class="hub-card-title">Sachsen</span>
+              <span class="hub-card-meta">Planned 2,915 MW · Op 314 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/sachsen-anhalt/">
+              <span class="hub-card-eyebrow">DE · 5 HUBS</span>
+              <span class="hub-card-title">Sachsen-Anhalt</span>
+              <span class="hub-card-meta">Planned 634 MW · Op 449 MW</span>
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">How are French substations and German hubs selected in the V0 Observatory?</summary>
+            <div class="faq-answer">
+              <p>GridCarta archives all 3,116 French Capareseau substations and 305 German MaStR corporate BESS hubs nationally, then surfaces 200 highest-signal nodes (120 FR across all 12 mainland regions and 80 DE across all 16 Bundeslaender) in the lightweight V0 explorer.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why do some smaller French regions or German states carry noindex tags?</summary>
+            <div class="faq-answer">
+              <p>Regional hubs with 5 to 7 sampled nodes remain navigable for analysts but carry noindex, follow tags to avoid thin-content index bloat. Only hubs with &gt;= 8 sampled nodes enter sitemap.xml.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Does GridCarta publish German per-substation free MW capacity?</summary>
+            <div class="faq-answer">
+              <p>No. Germany lacks a unified federal substation headroom API across its ~850 DSOs. German nodes explicitly carry hosting_capacity: null paired with corporate MaStR &gt;= 1 MW utility BESS density and 15-minute DE-LU wholesale spreads.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/queues/bess/">
+            <strong>FR and DE Utility BESS Queues</strong>
+            <span>Ranking planned and operating corporate utility BESS clusters across both countries.</span>
+          </a>
+          <a class="related-link-card" href="/en/studies/fr-de-bess-spread-congestion-2026/">
+            <strong>2026 FR vs DE BESS Spread Study</strong>
+            <span>Inline SVG charts, 90-day 15-min spread analysis, and tidy CSV downloads.</span>
+          </a>
+          <a class="related-link-card" href="/en/guides/eu-grid-hosting-capacity-data/">
+            <strong>Guide: European Grid Hosting Capacity Data</strong>
+            <span>EU Electricity Market Design rules, Capareseau S3REnR, and German DSO architecture.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">UNIFIED FR AND DE TELEMETRY</p>
+            <h2>Query all 3,116 FR substations and German BESS hubs via API</h2>
+            <p>Download the live V0 sandbox JSON or request pilot API and MCP credentials.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=obs-substations#pilot-request-box">Request pilot access</a>
+            <a class="btn-secondary" href="/#sandbox">Open interactive map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

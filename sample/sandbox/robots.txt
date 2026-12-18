@@ -1,0 +1,30 @@
+# GridCarta - Crawler and AI Search Indexing Policy
+User-agent: *
+Allow: /
+
+# Explicitly welcome search and AI retrieval crawlers
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://gridcarta.com/sitemap.xml

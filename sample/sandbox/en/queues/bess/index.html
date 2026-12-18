@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Track 13,655.1 MW planned German corporate BESS (&gt;= 1 MW) and 37,696.3 MW French S3REnR queues across FR and DE."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="FR and DE Utility BESS Connection Queues 2026 · GRIDCARTA" />
+    <meta property="og:description" content="Track 13,655.1 MW planned German corporate BESS (&gt;= 1 MW) and 37,696.3 MW French S3REnR queues across FR and DE." />
+    <meta property="og:url" content="https://gridcarta.com/en/queues/bess/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FR and DE Utility BESS Connection Queues 2026 · GRIDCARTA" />
+    <meta name="twitter:description" content="Track 13,655.1 MW planned German corporate BESS (&gt;= 1 MW) and 37,696.3 MW French S3REnR queues across FR and DE." />
+    <link rel="canonical" href="https://gridcarta.com/en/queues/bess/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>FR and DE Utility BESS Connection Queues 2026 · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://gridcarta.com/en/queues/bess/#page",
+      "url": "https://gridcarta.com/en/queues/bess/",
+      "name": "FR and DE Utility BESS Connection Queues 2026 · GRIDCARTA",
+      "description": "Track 13,655.1 MW planned German corporate BESS (>= 1 MW) and 37,696.3 MW French S3REnR queues across FR and DE.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/queues/bess/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Substations Observatory",
+          "item": "https://gridcarta.com/en/substations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BESS Connection Queues",
+          "item": "https://gridcarta.com/en/queues/bess/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are pumped-hydro plants or home solar batteries included in German BESS totals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. GridCarta filters Bundesnetzagentur MaStR strictly to battery storage units (Batterie) with net nominal power >= 1.0 MW operated by legal entities, explicitly excluding pumped-hydro stations and natural-person residential batteries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does GridCarta detect newly filed utility BESS projects in Germany?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weekly and daily archival runs diff consecutive MaStR >= 1 MW snapshots to emit NEW_PLANNED_BESS, STATUS_TRANSITION (In Planung to In Betrieb), CAPACITY_CHANGE, and UNIT_REMOVED events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are French storage queues measured across Capareseau and ODRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Capareseau tracks aggregate S3REnR connection queue MW per substation, while ODRE publishes installed production and storage registries joined 1:1 on normalized postesource codes."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/en/substations/">Substations Observatory</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">BESS Connection Queues</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">UTILITY STORAGE PIPELINE · FR AND DE</p>
+          <h1 class="seo-title">France and Germany Utility BESS Connection Queues (2026)</h1>
+          <p class="seo-lead">Harmonized tracking of corporate utility-scale battery pipelines (&gt;= 1.0 MW, zero natural-person PII) across German MaStR clusters and French Capareseau S3REnR and ODRE substations.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · Corporate &gt;= 1 MW Filter</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">German planned corporate BESS (&gt;= 1 MW, 721 u.)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">5,110.9 MW</span>
+            <span class="seo-kpi-label">German operating corporate BESS (618 units)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">1,573.1 MW</span>
+            <span class="seo-kpi-label">French ODRE storage capacity (748 units)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">37,696.3 MW</span>
+            <span class="seo-kpi-label">French S3REnR total queue across 3,116 substations</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. Top German Utility BESS Pipeline Clusters (MaStR &gt;= 1 MW)</h2>
+          <p>Large-scale German battery projects cluster around major regional hubs including Spree-Neiße (Brandenburg), Görlitz (Sachsen), Leipzig (Sachsen), Hamm (Nordrhein-Westfalen), Rostock (Mecklenburg-Vorpommern). Every asset below is strictly a corporate battery unit &gt;= 1.0 MW from Bundesnetzagentur MaStR (DL-DE-BY-2.0).</p>
+          <figure class="bar-chart-card">
+            <figcaption class="bar-chart-title">Top 10 German Corporate BESS Planned Pipeline Hubs (MaStR &gt;= 1 MW, Planned MW)</figcaption>
+            <svg class="bar-chart-svg" viewBox="0 0 760 316" role="img" aria-label="Top 10 German Corporate BESS Planned Pipeline Hubs (MaStR &gt;= 1 MW, Planned MW)">
+            <g>
+              <text class="bar-svg-label" x="0" y="26">Spree-Neiße (Brandenburg)</text>
+              <rect class="bar-svg-track" x="240" y="14" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="14" width="390" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="26">2,120 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="56">Görlitz (Sachsen)</text>
+              <rect class="bar-svg-track" x="240" y="44" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="44" width="277" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="56">1,505 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="86">Leipzig (Sachsen)</text>
+              <rect class="bar-svg-track" x="240" y="74" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="74" width="184" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="86">1,000 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="116">Hamm (Nordrhein-Westfalen)</text>
+              <rect class="bar-svg-track" x="240" y="104" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="104" width="113" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="116">614 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="146">Rostock (Mecklenburg-Vorpommern)</text>
+              <rect class="bar-svg-track" x="240" y="134" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="134" width="86" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="146">465 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="176">Günzburg (Bayern)</text>
+              <rect class="bar-svg-track" x="240" y="164" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="164" width="80" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="176">433 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="206">Salzlandkreis (Sachsen-Anhalt)</text>
+              <rect class="bar-svg-track" x="240" y="194" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="194" width="58" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="206">318 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="236">Bernkastel-Wittlich (Rheinland-...</text>
+              <rect class="bar-svg-track" x="240" y="224" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="224" width="57" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="236">310 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="266">Rottweil (Baden-Württemberg)</text>
+              <rect class="bar-svg-track" x="240" y="254" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="254" width="56" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="266">303 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="296">Saarpfalz-Kreis (Saarland)</text>
+              <rect class="bar-svg-track" x="240" y="284" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-congested" x="240" y="284" width="56" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="296">302 MW</text>
+            </g>
+            </svg>
+          </figure>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>German Hub</th><th>Bundesland</th><th>Planned BESS (MW)</th><th>Operating BESS (MW)</th><th>Units</th></tr></thead>
+              <tbody>
+              <tr><td>Spree-Neiße (Brandenburg)</td><td>Brandenburg</td><td>2,120.3</td><td>98.2</td><td>6 pl / 2 op</td></tr>
+              <tr><td>Görlitz (Sachsen)</td><td>Sachsen</td><td>1,505.0</td><td>0.0</td><td>4 pl / 0 op</td></tr>
+              <tr><td>Leipzig (Sachsen)</td><td>Sachsen</td><td>1,000.0</td><td>34.0</td><td>1 pl / 3 op</td></tr>
+              <tr><td>Hamm (Nordrhein-Westfalen)</td><td>Nordrhein-Westfalen</td><td>614.0</td><td>155.5</td><td>2 pl / 2 op</td></tr>
+              <tr><td>Rostock (Mecklenburg-Vorpommern)</td><td>Mecklenburg-Vorpommern</td><td>465.0</td><td>17.1</td><td>15 pl / 4 op</td></tr>
+              <tr><td>Günzburg (Bayern)</td><td>Bayern</td><td>432.8</td><td>64.9</td><td>7 pl / 5 op</td></tr>
+              <tr><td>Salzlandkreis (Sachsen-Anhalt)</td><td>Sachsen-Anhalt</td><td>318.0</td><td>23.0</td><td>5 pl / 3 op</td></tr>
+              <tr><td>Bernkastel-Wittlich (Rheinland-Pfalz)</td><td>Rheinland-Pfalz</td><td>310.1</td><td>0.0</td><td>3 pl / 0 op</td></tr>
+              <tr><td>Rottweil (Baden-Württemberg)</td><td>Baden-Württemberg</td><td>302.6</td><td>17.5</td><td>2 pl / 2 op</td></tr>
+              <tr><td>Saarpfalz-Kreis (Saarland)</td><td>Saarland</td><td>301.9</td><td>30.0</td><td>2 pl / 2 op</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. French S3REnR Regional Queue Pressure (Capareseau Cohort)</h2>
+          <p>Regional S3REnR queue pressure and quote-part levels across the 120 sampled French substations (drawn from the 3,116-substation national Capareseau archive).</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>French Region</th><th>Sampled Substations</th><th>S3REnR Queue (MW)</th><th>Remaining Avail. (MW)</th><th>Mean Quote-Part (kEUR/MW)</th></tr></thead>
+              <tbody>
+              <tr><td><a href="/fr/postes-sources/nouvelle-aquitaine/">Nouvelle-Aquitaine</a></td><td>16</td><td>4,673.0</td><td>139.2</td><td>92.73</td></tr>
+              <tr><td><a href="/fr/postes-sources/centre-val-de-loire/">Centre-Val de Loire</a></td><td>12</td><td>1,130.4</td><td>31.7</td><td>70.49</td></tr>
+              <tr><td><a href="/fr/postes-sources/grand-est/">Grand Est</a></td><td>21</td><td>488.9</td><td>67.7</td><td>86.11</td></tr>
+              <tr><td><a href="/fr/postes-sources/auvergne-rhone-alpes/">Auvergne-Rhône-Alpes</a></td><td>14</td><td>455.0</td><td>73.8</td><td>42.40</td></tr>
+              <tr><td><a href="/fr/postes-sources/bourgogne-franche-comte/">Bourgogne-Franche-Comté</a></td><td>12</td><td>359.4</td><td>70.8</td><td>75.00</td></tr>
+              <tr><td><a href="/fr/postes-sources/hauts-de-france/">Hauts-de-France</a></td><td>9</td><td>194.0</td><td>604.0</td><td>77.62</td></tr>
+              <tr><td>Normandie</td><td>4</td><td>121.6</td><td>91.8</td><td>15.05</td></tr>
+              <tr><td><a href="/fr/postes-sources/provence-alpes-cote-d-azur/">Provence-Alpes-Côte d’Azur</a></td><td>10</td><td>102.8</td><td>345.3</td><td>78.47</td></tr>
+              <tr><td><a href="/fr/postes-sources/pays-de-la-loire/">Pays de la Loire</a></td><td>5</td><td>96.5</td><td>11.8</td><td>46.49</td></tr>
+              <tr><td><a href="/fr/postes-sources/occitanie/">Occitanie</a></td><td>7</td><td>92.6</td><td>49.2</td><td>84.13</td></tr>
+              <tr><td><a href="/fr/postes-sources/bretagne/">Bretagne</a></td><td>6</td><td>69.0</td><td>52.0</td><td>82.22</td></tr>
+              <tr><td>Île-de-France</td><td>4</td><td>22.7</td><td>0.0</td><td>1.88</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Are pumped-hydro plants or home solar batteries included in German BESS totals?</summary>
+            <div class="faq-answer">
+              <p>No. GridCarta filters Bundesnetzagentur MaStR strictly to battery storage units (Batterie) with net nominal power &gt;= 1.0 MW operated by legal entities, explicitly excluding pumped-hydro stations and natural-person residential batteries.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">How does GridCarta detect newly filed utility BESS projects in Germany?</summary>
+            <div class="faq-answer">
+              <p>Weekly and daily archival runs diff consecutive MaStR &gt;= 1 MW snapshots to emit NEW_PLANNED_BESS, STATUS_TRANSITION (In Planung to In Betrieb), CAPACITY_CHANGE, and UNIT_REMOVED events.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">How are French storage queues measured across Capareseau and ODRE?</summary>
+            <div class="faq-answer">
+              <p>Capareseau tracks aggregate S3REnR connection queue MW per substation, while ODRE publishes installed production and storage registries joined 1:1 on normalized postesource codes.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/studies/fr-de-bess-spread-congestion-2026/">
+            <strong>2026 FR vs DE BESS Spread Study</strong>
+            <span>Cross-border 15-minute spreads paired with regional congestion charts.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/bess-developers/">
+            <strong>Solution: BESS Developers</strong>
+            <span>Siting workflow combining Capareseau deltas, MaStR queues, and 15-min spreads.</span>
+          </a>
+          <a class="related-link-card" href="/api/">
+            <strong>GridCarta API /v1/queues/bess</strong>
+            <span>Query corporate FR and DE utility-scale BESS installations programmatically.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">BESS PIPELINE FEED · FR AND DE</p>
+            <h2>Monitor newly filed utility BESS units automatically</h2>
+            <p>Subscribe to weekly MaStR and daily Capareseau queue diffs via REST API or MCP.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=obs-queues-bess#pilot-request-box">Request pilot feed</a>
+            <a class="btn-secondary" href="/api/">Inspect /v1/queues/bess spec</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

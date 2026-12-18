@@ -1,0 +1,17 @@
+bundesland_slug,bundesland_name,sampled_hubs_count,operating_bess_mw,planned_bess_mw,total_bess_mw,operating_bess_count,planned_bess_count,critical_or_high_hubs_count,snapshot_date
+bayern,Bayern,21,690.73,1420.59,2111.32,120,127,7,2026-12-18
+nordrhein-westfalen,Nordrhein-Westfalen,11,618.71,1337.97,1956.68,35,37,7,2026-12-18
+niedersachsen,Niedersachsen,8,371.9,322.81,694.71,19,36,3,2026-12-18
+brandenburg,Brandenburg,7,336.44,2487.67,2824.11,30,30,4,2026-12-18
+sachsen,Sachsen,6,314.44,2915.24,3229.68,22,22,5,2026-12-18
+sachsen-anhalt,Sachsen-Anhalt,5,448.95,634.41,1083.36,23,24,4,2026-12-18
+mecklenburg-vorpommern,Mecklenburg-Vorpommern,4,101.43,670.75,772.18,16,39,3,2026-12-18
+schleswig-holstein,Schleswig-Holstein,4,295.96,428.09,724.05,16,22,2,2026-12-18
+baden-wuerttemberg,Baden-Württemberg,3,47.47,450.75,498.22,9,9,2,2026-12-18
+saarland,Saarland,2,60.0,465.9,525.9,4,7,2,2026-12-18
+rheinland-pfalz,Rheinland-Pfalz,2,0.0,414.8,414.8,0,5,2,2026-12-18
+thueringen,Thüringen,2,81.05,61.75,142.8,6,3,0,2026-12-18
+hessen,Hessen,2,66.68,27.6,94.28,4,2,0,2026-12-18
+bremen,Bremen,1,19.31,65.06,84.37,2,3,0,2026-12-18
+berlin,Berlin,1,2.25,10.08,12.33,2,2,0,2026-12-18
+hamburg,Hamburg,1,8.09,1.2,9.29,3,1,0,2026-12-18

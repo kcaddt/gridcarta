@@ -1,0 +1,13 @@
+Bundled Self-Hosted Variable Fonts (font-src 'self'):
+
+1. InterVariable.woff2
+   Source: @fontsource-variable/inter (Rasmus Andersson / rsms/inter)
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+2. JetBrainsMono-Variable.woff2
+   Source: @fontsource-variable/jetbrains-mono (JetBrains s.r.o.)
+   License: SIL Open Font License 1.1 (OFL-1.1)
+
+3. PlusJakartaSans-Variable.woff2
+   Source: @fontsource-variable/plus-jakarta-sans (Tokotype)
+   License: SIL Open Font License 1.1 (OFL-1.1)

@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json",
+  "title": "GridCarta Grid Node Telemetry (v1)",
+  "description": "Europe-ready normalized telemetry record for high-voltage substations and regional grid nodes combining hosting capacity, utility-scale BESS pipeline, 90-day wholesale market signals, point-in-time historical deltas, and source provenance. Strictly corporate/physical infrastructure data with zero natural-person PII.",
+  "type": "object",
+  "required": [
+    "node_id",
+    "country",
+    "bidding_zone",
+    "grid_level",
+    "operator_name",
+    "region_name",
+    "coordinates",
+    "hosting_capacity",
+    "storage_pipeline",
+    "market_signals_90d",
+    "observed_deltas",
+    "top_bess_assets",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "default": "1.0.0",
+      "description": "Semantic version of the GridCarta telemetry contract."
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical deterministic GridCarta node identifier (e.g., FR-POSTE-AVELIN or DE-AGS-01051)."
+    },
+    "node_name": {
+      "type": ["string", "null"],
+      "description": "Human-readable substation or regional grid node label."
+    },
+    "country": {
+      "type": "string",
+      "enum": ["FR", "DE"],
+      "description": "ISO 3166-1 alpha-2 country code for GridCarta V0 scope."
+    },
+    "bidding_zone": {
+      "type": "string",
+      "enum": ["FR", "DE-LU"],
+      "description": "Wholesale electricity bidding zone code."
+    },
+    "grid_level": {
+      "type": "string",
+      "enum": ["TSO_EHV", "DSO_HV"],
+      "description": "Voltage tier classification: transmission extra-high voltage (TSO_EHV) or distribution high voltage (DSO_HV)."
+    },
+    "voltage_kv": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Nominal primary voltage in kilovolts when published by the grid operator."
+    },
+    "operator_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Corporate name of the responsible TSO or DSO (e.g., RTE, Enedis, TenneT TSO, 50Hertz)."
+    },
+    "region_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Administrative region or Bundesland name."
+    },
+    "coordinates": {
+      "type": "object",
+      "description": "WGS84 geographic reference coordinates and spatial precision classification.",
+      "required": ["lat", "lon", "precision"],
+      "properties": {
+        "lat": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90,
+          "description": "WGS84 latitude in decimal degrees."
+        },
+        "lon": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180,
+          "description": "WGS84 longitude in decimal degrees."
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "EXACT_SUBSTATION",
+            "MUNICIPALITY_CENTROID",
+            "DISTRICT_CENTROID",
+            "REGION_CENTROID",
+            "UNKNOWN"
+          ],
+          "description": "Spatial accuracy of the reported coordinates."
+        }
+      }
+    },
+    "hosting_capacity": {
+      "type": ["object", "null"],
+      "description": "Nullable hosting-capacity snapshot aligned with French Capareseau S3REnR publications (null for grid nodes without a published S3REnR capacity feed).",
+      "properties": {
+        "s3renr_zone": {
+          "type": ["string", "null"],
+          "description": "S3REnR regional scheme identifier or zone label."
+        },
+        "reserved_capacity_mw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Total S3REnR reserved hosting capacity at the substation in MW."
+        },
+        "remaining_allocatable_mw": {
+          "type": ["number", "null"],
+          "description": "Remaining hosting capacity still allocatable under S3REnR in MW."
+        },
+        "queue_s3renr_mw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Aggregate capacity currently in the S3REnR connection queue in MW."
+        },
+        "remaining_available_mw": {
+          "type": ["number", "null"],
+          "description": "Net remaining available hosting capacity at the substation in MW."
+        },
+        "fill_rate_pct": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Computed substation capacity utilization percentage (may exceed 100 when oversubscribed)."
+        },
+        "quote_part_keur_mw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Regional S3REnR connection fee contribution (quote-part) in kEUR per MW."
+        },
+        "planned_works_note": {
+          "type": ["string", "null"],
+          "description": "Sanitized operator note on scheduled reinforcement works (zero personal PII)."
+        },
+        "capareseau_updated_date": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Publication or last-update date reported by Capareseau (YYYY-MM-DD)."
+        }
+      }
+    },
+    "storage_pipeline": {
+      "type": "object",
+      "description": "Aggregated utility-scale battery energy storage system (BESS) fleet and congestion indicators at the node.",
+      "required": [
+        "operating_bess_mw",
+        "planned_bess_mw",
+        "operating_bess_count",
+        "planned_bess_count",
+        "yoy_storage_delta_mw",
+        "congestion_tier"
+      ],
+      "properties": {
+        "operating_bess_mw": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total commissioned corporate utility-scale BESS power capacity in MW."
+        },
+        "planned_bess_mw": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total planned or under-construction corporate utility-scale BESS power capacity in MW."
+        },
+        "operating_bess_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of commissioned corporate utility-scale BESS units."
+        },
+        "planned_bess_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of planned or under-construction corporate utility-scale BESS units."
+        },
+        "yoy_storage_delta_mw": {
+          "type": ["number", "null"],
+          "description": "Year-over-year net change in BESS capacity in MW (null when insufficient historical depth)."
+        },
+        "congestion_tier": {
+          "type": "string",
+          "enum": ["CRITICAL", "HIGH", "MODERATE", "LOW", "UNKNOWN"],
+          "description": "Deterministic congestion tier derived from hosting capacity fill rate, queue pressure, or curtailment intensity."
+        }
+      }
+    },
+    "market_signals_90d": {
+      "type": "object",
+      "description": "Rolling 90-day Day-Ahead wholesale price and BESS arbitrage spread signals for the node's bidding zone.",
+      "required": [
+        "window_start_utc",
+        "window_end_utc",
+        "isp_minutes",
+        "negative_price_intervals_count",
+        "negative_price_hours",
+        "min_price_eur_mwh",
+        "max_price_eur_mwh",
+        "mean_daily_2h_bess_spread_eur_mwh",
+        "mean_daily_4h_bess_spread_eur_mwh",
+        "de_minus_fr_mean_spread_eur_mwh"
+      ],
+      "properties": {
+        "window_start_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Inclusive start of the 90-day observation window in UTC."
+        },
+        "window_end_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Exclusive or inclusive end of the 90-day observation window in UTC."
+        },
+        "isp_minutes": {
+          "type": "integer",
+          "enum": [15, 30, 60],
+          "description": "Settlement interval resolution in minutes (15-minute ISP standard across FR and DE-LU)."
+        },
+        "negative_price_intervals_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of settlement intervals with strictly negative Day-Ahead prices (< 0 EUR/MWh)."
+        },
+        "negative_price_hours": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Equivalent hours with strictly negative Day-Ahead prices over the window."
+        },
+        "min_price_eur_mwh": {
+          "type": ["number", "null"],
+          "description": "Minimum Day-Ahead price observed in the window (EUR/MWh)."
+        },
+        "max_price_eur_mwh": {
+          "type": ["number", "null"],
+          "description": "Maximum Day-Ahead price observed in the window (EUR/MWh)."
+        },
+        "mean_daily_2h_bess_spread_eur_mwh": {
+          "type": ["number", "null"],
+          "description": "Mean daily top-2h minus bottom-2h Day-Ahead price spread in EUR/MWh."
+        },
+        "mean_daily_4h_bess_spread_eur_mwh": {
+          "type": ["number", "null"],
+          "description": "Mean daily top-4h minus bottom-4h Day-Ahead price spread in EUR/MWh."
+        },
+        "de_minus_fr_mean_spread_eur_mwh": {
+          "type": ["number", "null"],
+          "description": "Mean cross-border DE-LU minus FR Day-Ahead price differential over the window in EUR/MWh."
+        }
+      }
+    },
+    "observed_deltas": {
+      "type": "object",
+      "description": "Point-in-time archival coverage and detected day-over-day structural changes for this node.",
+      "required": [
+        "days_tracked",
+        "first_snapshot_utc",
+        "latest_snapshot_utc",
+        "recent_events"
+      ],
+      "properties": {
+        "days_tracked": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of distinct daily archive snapshots recorded for this node."
+        },
+        "first_snapshot_utc": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "UTC timestamp of the earliest archived snapshot containing this node."
+        },
+        "latest_snapshot_utc": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "UTC timestamp of the latest archived snapshot containing this node."
+        },
+        "recent_events": {
+          "type": "array",
+          "description": "Reverse-chronological list of detected capacity, queue, works, or BESS pipeline delta events.",
+          "items": {
+            "type": "object",
+            "required": ["event_utc", "event_type", "field", "summary"],
+            "properties": {
+              "event_utc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "UTC timestamp when the change was detected."
+              },
+              "event_type": {
+                "type": "string",
+                "enum": [
+                  "HEADROOM_CHANGE",
+                  "QUEUE_CHANGE",
+                  "FILL_RATE_CHANGE",
+                  "QUOTE_PART_CHANGE",
+                  "WORKS_UPDATED",
+                  "SUBSTATION_ADDED",
+                  "SUBSTATION_REMOVED",
+                  "STATUS_TRANSITION",
+                  "CAPACITY_CHANGE",
+                  "NEW_PLANNED_BESS",
+                  "UNIT_REMOVED",
+                  "CAPACITY_INCREASED",
+                  "CAPACITY_DECREASED",
+                  "QUEUE_SURGE",
+                  "QUEUE_DROP",
+                  "BESS_UNIT_ADDED",
+                  "BESS_STATUS_CHANGE",
+                  "SNAPSHOT_BASELINE",
+                  "OTHER"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Dot-delimited field path that changed (e.g., hosting_capacity.remaining_available_mw)."
+              },
+              "previous_value": {
+                "type": ["number", "string", "boolean", "null"],
+                "description": "Value in the prior archived snapshot."
+              },
+              "current_value": {
+                "type": ["number", "string", "boolean", "null"],
+                "description": "Value in the current archived snapshot."
+              },
+              "delta_mw": {
+                "type": ["number", "null"],
+                "description": "Signed MW change when the changed field is a capacity metric."
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Concise human-readable description of the detected delta."
+              }
+            }
+          }
+        }
+      }
+    },
+    "top_bess_assets": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Up to 8 largest corporate utility-scale (>= 1 MW) BESS installations associated with this node. Strictly corporate legal entities only; zero natural-person PII.",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "power_mw", "status", "source_system"],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical upstream registry identifier (e.g., MaStR SEE unit ID or ODRE installation code)."
+          },
+          "asset_name": {
+            "type": ["string", "null"],
+            "description": "Public facility or project designation (strictly non-PII)."
+          },
+          "operator_entity_name": {
+            "type": ["string", "null"],
+            "description": "Verified corporate legal entity name (null when upstream operator is masked or excluded for PII hygiene)."
+          },
+          "power_mw": {
+            "type": "number",
+            "minimum": 1.0,
+            "description": "Net nominal electrical power in MW (strictly >= 1.0 MW utility-scale floor)."
+          },
+          "energy_mwh": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Usable storage energy capacity in MWh when disclosed."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPERATING",
+              "PLANNED",
+              "UNDER_CONSTRUCTION",
+              "DECOMMISSIONED",
+              "UNKNOWN"
+            ]
+          },
+          "commissioning_date": {
+            "type": ["string", "null"],
+            "format": "date",
+            "description": "Actual or planned commissioning date (YYYY-MM-DD)."
+          },
+          "source_system": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Originating official registry (e.g., MASTR, ODRE, CAPARESEAU)."
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Machine-verifiable attribution, licensing, and bronze archive lineage for all upstream inputs.",
+      "required": ["sources"],
+      "properties": {
+        "generated_at_utc": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "UTC timestamp when this gold telemetry record was assembled."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "source_id",
+              "dataset_name",
+              "publisher",
+              "source_url",
+              "license",
+              "fetched_at_utc"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable GridCarta source key (e.g., capareseau_s3renr, smard_da_prices, mastr_bess, odre_storage)."
+              },
+              "dataset_name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Official dataset or API feed name."
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Authoritative TSO, DSO, regulator, or public data portal."
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Canonical upstream dataset or API endpoint URL (never containing secrets)."
+              },
+              "license": {
+                "type": "string",
+                "enum": [
+                  "CC BY 4.0",
+                  "DL-DE-BY-2.0",
+                  "Etalab v2.0",
+                  "Capareseau Public Reuse"
+                ],
+                "description": "Verified open or public reuse license governing the upstream source."
+              },
+              "fetched_at_utc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "UTC timestamp when the upstream snapshot was retrieved."
+              },
+              "attribution_text": {
+                "type": ["string", "null"],
+                "description": "Required public attribution notice matching the upstream license."
+              },
+              "archive_key": {
+                "type": ["string", "null"],
+                "description": "Relative bronze object key in ArchiveSink backing this source snapshot."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

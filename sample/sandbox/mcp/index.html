@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Model Context Protocol (MCP) server with 5 read-only tools for FR Capareseau deltas, DE MaStR &gt;= 1 MW BESS queues, and 15-min FR/DE arbitrage spreads."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="GridCarta MCP Server: EU Substation Tools · GRIDCARTA" />
+    <meta property="og:description" content="Model Context Protocol (MCP) server with 5 read-only tools for FR Capareseau deltas, DE MaStR &gt;= 1 MW BESS queues, and 15-min FR/DE arbitrage spreads." />
+    <meta property="og:url" content="https://gridcarta.com/mcp/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GridCarta MCP Server: EU Substation Tools · GRIDCARTA" />
+    <meta name="twitter:description" content="Model Context Protocol (MCP) server with 5 read-only tools for FR Capareseau deltas, DE MaStR &gt;= 1 MW BESS queues, and 15-min FR/DE arbitrage spreads." />
+    <link rel="canonical" href="https://gridcarta.com/mcp/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GridCarta MCP Server: EU Substation Tools · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://gridcarta.com/mcp/#page",
+      "url": "https://gridcarta.com/mcp/",
+      "name": "GridCarta MCP Server: EU Substation Tools · GRIDCARTA",
+      "headline": "Model Context Protocol (MCP) server for French and German grid and BESS intelligence",
+      "description": "Model Context Protocol (MCP) server with 5 read-only tools for FR Capareseau deltas, DE MaStR >= 1 MW BESS queues, and 15-min FR/DE arbitrage spreads.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/mcp/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Developers",
+          "item": "https://gridcarta.com/api/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP Server",
+          "item": "https://gridcarta.com/mcp/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is GridCarta's MCP server different from entsoemcp.com?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "entsoemcp.com exposes raw ENTSO-E Transparency Platform wholesale series. GridCarta's MCP server combines French Capareseau S3REnR substation headroom, daily forward capacity and queue deltas, German MaStR (>= 1 MW) and French ODRE corporate BESS pipelines, and pre-computed 15-minute FR vs DE-LU Day-Ahead spreads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can any GridCarta MCP tool mutate external state or expose personal data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All five tools are declared read-only (readOnlyHint: true, destructiveHint: false) and query strictly corporate and physical infrastructure records. German MaStR natural-person records are stripped prior to archival."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MCP here refer to Market Clearing Price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While MCP denotes Market Clearing Price in European power exchanges, this page documents GridCarta's Model Context Protocol (MCP) server for AI agents such as Claude and Cursor."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/api/">Developers</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">MCP Server</span></li>
+        </ol>
+      </nav>
+
+        <header class="seo-hero">
+          <p class="eyebrow">DEVELOPERS · MODEL CONTEXT PROTOCOL (MCP)</p>
+          <h1 class="seo-title">Model Context Protocol (MCP) server for French and German grid and BESS intelligence</h1>
+          <p class="seo-lead">Connect Claude, Cursor, or internal energy-analysis agents to five read-only Model Context Protocol (MCP) tools covering French Capareseau headroom deltas, corporate German MaStR utility BESS pipelines, and 15-minute FR/DE Day-Ahead spreads. Currently in pilot-preview on request.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · FR + DE</span>
+          </div>
+        </header>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Why raw ENTSO-E MCP wrappers cannot answer European siting questions</h2>
+          <p>Open remote MCP endpoints such as entsoemcp.com already let AI assistants query raw ENTSO-E Transparency Platform wholesale series. That solves basic bidding-zone load and generation lookups, but leaves BESS developers, data center siting teams, and energy funds blind to physical substation headroom, S3REnR connection queues, regional quote-parts, and corporate MaStR storage pipelines.</p>
+          <p>In wholesale power markets, the acronym MCP also refers to Market Clearing Price. GridCarta's Model Context Protocol (MCP) server is strictly an AI-agent tool interface backed by the GridNodeTelemetry v1 schema, combining national hosting-capacity deltas, utility-scale storage registries, and pre-computed 15-minute spreads so agents return cited infrastructure figures instead of hallucinated estimates.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Agent workflow requirement</th><th>Raw ENTSO-E MCP wrapper (e.g. entsoemcp.com)</th><th>GridCarta Model Context Protocol (MCP) server</th></tr></thead>
+              <tbody>
+              <tr><td>French substation headroom and S3REnR queues</td><td>Not available on ENTSO-E Transparency Platform</td><td><code>search_grid_nodes</code> and <code>get_node_telemetry</code> over 3,116 Capareseau substations</td></tr>
+              <tr><td>Day-over-day capacity and queue movements</td><td>No substation delta log</td><td><code>list_capacity_deltas</code> returning typed <code>HEADROOM_CHANGE</code>, <code>QUEUE_CHANGE</code>, and <code>NEW_PLANNED_BESS</code> events</td></tr>
+              <tr><td>Corporate utility BESS pipeline (FR + DE)</td><td>Aggregated national totals only</td><td><code>screen_bess_pipeline</code> over MaStR (&gt;= 1 MW, zero PII) and ODRE joined to grid nodes</td></tr>
+              <tr><td>15-min BESS arbitrage spread benchmarking</td><td>Raw XML time-series requiring client-side parsing</td><td><code>compare_bess_spreads</code> returning UTC-aligned 2h/4h spreads, negative hours, and DE-FR deltas</td></tr>
+              <tr><td>Source and license citation for IC memos</td><td>ENTSO-E only</td><td>Per-record <code>provenance.sources[]</code> with publisher URLs, fetch timestamps, and open licenses</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Five read-only MCP tools (MCP 2025-03-26)</h2>
+          <p>Every tool in <code>/schemas/mcp-tools.json</code> is declared strictly read-only (<code>readOnlyHint: true</code>, <code>destructiveHint: false</code>, <code>idempotentHint: true</code>, <code>openWorldHint: false</code>) with Draft 2020-12 input and output schemas.</p>
+          <ul class="prose-list">
+            <li><code>search_grid_nodes</code>: filter French substations and German regional grid nodes by <code>country</code>, <code>bidding_zone</code>, <code>region_name</code>, <code>congestion_tier</code>, <code>min_available_mw</code>, or <code>min_planned_bess_mw</code>.</li>
+            <li><code>get_node_telemetry</code>: return the complete <code>GridNodeTelemetry</code> v1 dossier for one <code>node_id</code>, including S3REnR headroom (where published), storage pipeline, 90-day 15-min spreads, top corporate BESS units, and source provenance.</li>
+            <li><code>list_capacity_deltas</code>: retrieve reverse-chronological Capareseau and MaStR snapshot changes (<code>HEADROOM_CHANGE</code>, <code>QUEUE_CHANGE</code>, <code>FILL_RATE_CHANGE</code>, <code>QUOTE_PART_CHANGE</code>, <code>STATUS_TRANSITION</code>, <code>NEW_PLANNED_BESS</code>) since a UTC timestamp.</li>
+            <li><code>compare_bess_spreads</code>: compute and compare rolling or date-bounded 15-minute Day-Ahead negative hours, 2-hour spreads, 4-hour spreads, and <code>DE-LU</code> minus <code>FR</code> differentials.</li>
+            <li><code>screen_bess_pipeline</code>: search corporate utility-scale (<code>&gt;= 1 MW</code>) BESS assets across German MaStR and French ODRE by status (<code>OPERATING</code>, <code>PLANNED</code>, <code>UNDER_CONSTRUCTION</code>), region, and minimum power.</li>
+          </ul>
+          <ul class="prose-list">
+            <li><a href="/schemas/mcp-tools.json">Download the full MCP tool catalog (/schemas/mcp-tools.json)</a></li>
+            <li><a href="/schemas/v1/grid-node-telemetry.schema.json">Download GridNodeTelemetry v1 JSON Schema (/schemas/v1/grid-node-telemetry.schema.json)</a></li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Example MCP tool call and cited JSON output</h2>
+          <p>Structured outputs include explicit archival depth (<code>days_tracked</code>, <code>first_snapshot_utc</code>) and <code>provenance.sources</code> so system prompts can require every agent claim to cite its official upstream registry.</p>
+          <div class="code-card">
+            <div class="code-card-head"><span>MCP tool call · compare_bess_spreads</span></div>
+            <pre class="code-block"><code>{
+  "name": "compare_bess_spreads",
+  "arguments": {
+    "bidding_zones": ["FR", "DE-LU"],
+    "window_days": 90,
+    "isp_minutes": 15,
+    "include_daily_series": false
+  }
+}</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-card-head"><span>MCP tool response · JSON excerpt</span></div>
+            <pre class="code-block"><code>{
+  "window_start_utc": "2026-09-19T00:00:00Z",
+  "window_end_utc": "2026-12-18T00:00:00Z",
+  "isp_minutes": 15,
+  "zones": {
+    "FR": {
+      "negative_price_intervals_count": 274,
+      "negative_price_hours": 68.5,
+      "mean_daily_2h_bess_spread_eur_mwh": 94.2,
+      "mean_daily_4h_bess_spread_eur_mwh": 76.8
+    },
+    "DE-LU": {
+      "negative_price_intervals_count": 312,
+      "negative_price_hours": 78.0,
+      "mean_daily_2h_bess_spread_eur_mwh": 126.5,
+      "mean_daily_4h_bess_spread_eur_mwh": 98.4
+    }
+  },
+  "de_minus_fr_mean_spread_eur_mwh": 18.4,
+  "meta": {
+    "status": "pilot-preview",
+    "source_attribution": "Bundesnetzagentur | SMARD.de (CC BY 4.0)",
+    "disclaimer": "Gross wholesale Day-Ahead benchmark spreads before round-trip efficiency losses or grid tariffs."
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Transports, pilot status, and data-hygiene guarantees</h2>
+          <p>The server manifest targets Model Context Protocol version <code>2025-03-26</code> across <code>stdio</code> and <code>streamable-http</code> transports. During V0 archival validation (<code>x-status: pilot-preview</code>), hosted MCP credentials are issued on request for pilot evaluation.</p>
+          <p>Every tool strictly queries corporate and physical grid infrastructure data with zero natural-person PII. Binding grid connection offers or commercial trading settlements always remain governed by official TSO/DSO studies and exchange clearing statements.</p>
+          <aside class="callout-rail"><p>Test agent prompts immediately by loading /schemas/mcp-tools.json alongside the public V0 dataset (/data/sample_grid_v0.json).</p></aside>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">How is GridCarta's MCP server different from entsoemcp.com?</summary>
+            <div class="faq-answer">
+              <p>entsoemcp.com exposes raw ENTSO-E Transparency Platform wholesale series. GridCarta's MCP server combines French Capareseau S3REnR substation headroom, daily forward capacity and queue deltas, German MaStR (&gt;= 1 MW) and French ODRE corporate BESS pipelines, and pre-computed 15-minute FR vs DE-LU Day-Ahead spreads.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can any GridCarta MCP tool mutate external state or expose personal data?</summary>
+            <div class="faq-answer">
+              <p>No. All five tools are declared read-only (readOnlyHint: true, destructiveHint: false) and query strictly corporate and physical infrastructure records. German MaStR natural-person records are stripped prior to archival.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Does MCP here refer to Market Clearing Price?</summary>
+            <div class="faq-answer">
+              <p>No. While MCP denotes Market Clearing Price in European power exchanges, this page documents GridCarta's Model Context Protocol (MCP) server for AI agents such as Claude and Cursor.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/api/">
+            <strong>GridCarta REST API Documentation</strong>
+            <span>OpenAPI 3.1 REST endpoints backing the same five infrastructure and market views.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/energy-quants-vpp/">
+            <strong>Solution: Energy Quants and VPP</strong>
+            <span>End-to-end comparison across European grid-data APIs, maps, and archives.</span>
+          </a>
+          <a class="related-link-card" href="/en/guides/eu-grid-hosting-capacity-data/">
+            <strong>Guide: European Grid Hosting Capacity Data</strong>
+            <span>Detailed breakdown of EU TSO/DSO hosting capacity transparency across FR and DE.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">PILOT-PREVIEW · MODEL CONTEXT PROTOCOL</p>
+            <h2>Connect GridCarta MCP to your siting or research agent</h2>
+            <p>Share your target AI client (Claude, Cursor, or internal agent framework) and FR/DE workflow to request pilot MCP credentials.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=mcp#pilot-request-box">Request MCP pilot access</a>
+            <a class="btn-secondary" href="/api/">Inspect the REST API contract</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

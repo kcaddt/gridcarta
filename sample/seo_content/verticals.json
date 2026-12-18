@@ -1,0 +1,889 @@
+{
+  "placeholder_tokens": {
+    "snapshot_date": "ISO date (YYYY-MM-DD) of the latest archived V0 snapshot.",
+    "fr_substations_total": "Total French substations published in the daily national Capareseau CSV archive.",
+    "fr_available_mw_total": "Aggregate remaining available S3REnR hosting capacity (MW) across archived French substations.",
+    "fr_queue_s3renr_mw_total": "Aggregate French S3REnR connection queue (MW) across archived substations.",
+    "fr_bess_operating_mw": "Operating French corporate utility-scale BESS capacity (MW) from ODRE.",
+    "de_bess_operating_mw": "Operating German corporate utility-scale BESS capacity (MW, >= 1 MW) from MaStR.",
+    "de_bess_pipeline_mw": "Planned German corporate utility-scale BESS pipeline (MW, >= 1 MW) from MaStR.",
+    "de_bess_pipeline_count": "Count of planned German corporate utility-scale BESS units (>= 1 MW) in MaStR.",
+    "fr_neg_hours_90d": "Equivalent negative Day-Ahead hours in FR over the rolling 90-day SMARD 15-min window.",
+    "de_neg_hours_90d": "Equivalent negative Day-Ahead hours in DE-LU over the rolling 90-day SMARD 15-min window.",
+    "fr_neg_intervals_90d": "Count of 15-minute intervals below 0 EUR/MWh in FR over the rolling 90-day window.",
+    "de_neg_intervals_90d": "Count of 15-minute intervals below 0 EUR/MWh in DE-LU over the rolling 90-day window.",
+    "de_spread_2h": "Mean daily 2-hour Day-Ahead BESS spread (EUR/MWh) in DE-LU over the rolling 90-day window.",
+    "fr_spread_2h": "Mean daily 2-hour Day-Ahead BESS spread (EUR/MWh) in FR over the rolling 90-day window.",
+    "de_spread_4h": "Mean daily 4-hour Day-Ahead BESS spread (EUR/MWh) in DE-LU over the rolling 90-day window.",
+    "fr_spread_4h": "Mean daily 4-hour Day-Ahead BESS spread (EUR/MWh) in FR over the rolling 90-day window.",
+    "de_minus_fr_spread": "Mean DE-LU minus FR Day-Ahead price differential (EUR/MWh) over the rolling 90-day window.",
+    "days_tracked": "Count of distinct daily archival snapshots currently recorded in observed_deltas."
+  },
+  "pages": [
+    {
+      "slug": "en/solutions/bess-developers",
+      "lang": "en",
+      "schema_type": "WebPage",
+      "eyebrow": "SOLUTIONS · BESS DEVELOPERS",
+      "title": "FR and DE Substation Capacity and BESS Data · GRIDCARTA",
+      "meta_description": "Screen French Capareseau headroom, daily delta changes, German MaStR utility BESS pipelines (>= 1 MW), and 15-min FR/DE arbitrage spreads in one schema.",
+      "h1": "Screen French and German BESS sites with hosting-capacity deltas and 15-min spreads",
+      "lead": "GridCarta combines daily French Capareseau S3REnR snapshots, corporate German MaStR utility-scale BESS queues (>= 1 MW), and 15-minute FR and DE-LU Day-Ahead spreads into one normalized JSON and CSV contract.",
+      "breadcrumb_parent": {
+        "label": "Solutions",
+        "href": "/#use-cases"
+      },
+      "breadcrumb_label": "BESS Developers",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{fr_substations_total}}",
+          "label": "French Capareseau substations tracked in the daily archive (S3REnR headroom and queues)"
+        },
+        {
+          "value": "{{de_bess_pipeline_mw}} MW",
+          "label": "German planned corporate BESS pipeline (>= 1 MW, MaStR, zero natural-person PII)"
+        },
+        {
+          "value": "{{de_spread_2h}} / {{fr_spread_2h}} EUR",
+          "label": "Rolling 90-day mean daily 2h Day-Ahead BESS spread (DE-LU vs FR, EUR/MWh)"
+        },
+        {
+          "value": "{{de_neg_hours_90d}} h / {{fr_neg_hours_90d}} h",
+          "label": "Rolling 90-day negative Day-Ahead price hours (DE-LU vs FR, 15-min SMARD series)"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Why static European substation maps miss the BESS siting bottleneck",
+          "paragraphs": [
+            "Utility-scale battery siting across France and Germany no longer fails on equipment procurement. It fails on grid-access timing, queue saturation, and wholesale spread dispersion. Public portals force development teams to stitch together incompatible formats: Capareseau publishes French S3REnR substation capacity as an overwritten daily snapshot without a historical changelog, ODRE lists connected storage facilities separately, MaStR mixes millions of residential PV batteries with corporate utility projects, and SMARD delivers raw chunked time-series without spread calculations.",
+            "Commercial map tools such as Gridscouter visualize high-voltage substations across Europe, while directory portals such as Capacitypedia link outward to national TSO and DSO web pages. Neither gives a BESS origination or investment team a programmatic feed linking day-over-day headroom changes, competing corporate storage pipelines, and local bidding-zone arbitrage spreads in one queryable schema."
+          ],
+          "bullets": [
+            "French substation headroom and queues: reserved S3REnR MW, remaining allocatable MW, S3REnR queue MW, fill rate, regional quote-part (kEUR/MW), and operator reinforcement notes across {{fr_substations_total}} archived Capareseau substations.",
+            "Daily point-in-time archival deltas: GridCarta snapshots Capareseau and MaStR daily from the V0 archival baseline ({{days_tracked}} tracked day(s) as of {{snapshot_date}}) to log HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, and NEW_PLANNED_BESS events as they accumulate.",
+            "German utility BESS competition: corporate-only MaStR units >= 1 MW ({{de_bess_operating_mw}} MW operating and {{de_bess_pipeline_mw}} MW planned across {{de_bess_pipeline_count}} planned units) with natural-person records strictly excluded.",
+            "Wholesale spread calibration: rolling 90-day 15-minute Day-Ahead metrics from SMARD (CC BY 4.0) computing negative-price intervals, 2-hour spreads ({{de_spread_2h}} EUR/MWh DE-LU, {{fr_spread_2h}} EUR/MWh FR), and 4-hour spreads ({{de_spread_4h}} vs {{fr_spread_4h}} EUR/MWh)."
+          ],
+          "callout": "Archival scope honesty: Capareseau does not publish retrospective historical files, so GridCarta's French delta history accumulates forward daily from the V0 archive launch date, while ODRE, MaStR, and SMARD already carry multi-year historical depth."
+        },
+        {
+          "heading": "Cross-border FR and DE siting variables harmonized in one node record",
+          "paragraphs": [
+            "Every GridCarta node record conforms to the open GridNodeTelemetry v1 schema, making cross-border screening between French HTB/HTA substations and German regional grid clusters deterministic while keeping national granularity differences explicit."
+          ],
+          "table": {
+            "headers": [
+              "Siting dimension",
+              "France (Capareseau + ODRE + SMARD)",
+              "Germany (MaStR + SMARD + optional Redispatch)"
+            ],
+            "rows": [
+              [
+                "Physical grid granularity",
+                "Substation-level S3REnR headroom, queue MW, fill rate, and quote-part across {{fr_substations_total}} sites",
+                "Regional grid clusters aggregating corporate MaStR >= 1 MW BESS density (no unified national DSO headroom API exists in DE)"
+              ],
+              [
+                "Competing storage fleet",
+                "ODRE national storage registry joined on normalized postesource code ({{fr_bess_operating_mw}} MW operating)",
+                "MaStR corporate storage >= 1 MW ({{de_bess_operating_mw}} MW operating, {{de_bess_pipeline_mw}} MW planned)"
+              ],
+              [
+                "Daily delta tracking",
+                "HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, WORKS_UPDATED from t0 daily archive",
+                "STATUS_TRANSITION, CAPACITY_CHANGE, NEW_PLANNED_BESS, UNIT_REMOVED from daily MaStR snapshots"
+              ],
+              [
+                "90-day spread telemetry",
+                "FR 15-min Day-Ahead: {{fr_neg_hours_90d}} negative hours, {{fr_spread_2h}} EUR/MWh 2h spread",
+                "DE-LU 15-min Day-Ahead: {{de_neg_hours_90d}} negative hours, {{de_spread_2h}} EUR/MWh 2h spread"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Workflow integration from land screening to investment committee",
+          "paragraphs": [
+            "Development teams can inspect the live V0 sandbox map, download the public JSON bundle for local DuckDB or Python screening, or request pilot access to the REST API and read-only MCP tools to automate weekly queue-movement briefings across target French regions and German Bundeslaender.",
+            "All underlying records come strictly from official public registries under open reuse licenses (Bundesnetzagentur SMARD CC BY 4.0, MaStR DL-DE-BY-2.0, ODRE Etalab v2.0, and Capareseau public reuse) with zero personal data. GridCarta is a pre-screening and market-intelligence layer: binding connection terms always require an official TSO or DSO feasibility study (PTF in France, Netzanschlusspruefung in Germany)."
+          ],
+          "links": [
+            {
+              "label": "Read the France vs Germany BESS arbitrage spreads guide",
+              "href": "/en/guides/germany-france-bess-arbitrage-spreads/"
+            },
+            {
+              "label": "Explore French postes sources and S3REnR quote-parts (FR)",
+              "href": "/fr/postes-sources/"
+            },
+            {
+              "label": "Explore German substation BESS siting and MaStR pipelines (DE)",
+              "href": "/de/umspannwerke/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does GridCarta include five years of historical Capareseau substation snapshots?",
+          "answer": "No. Capareseau overwrites its public snapshot daily without exposing a retrospective archive. GridCarta captures the t0 national baseline and appends daily forward diffs (HEADROOM_CHANGE, QUEUE_CHANGE, QUOTE_PART_CHANGE) from launch, while ODRE annual storage registries, MaStR unit dates, and SMARD 15-minute Day-Ahead prices already provide multi-year historical depth."
+        },
+        {
+          "question": "Why are French hosting_capacity fields populated while German nodes show null hosting_capacity?",
+          "answer": "France publishes a centralized substation S3REnR dataset via Capareseau across RTE, Enedis, and local distributors. Germany splits distribution across roughly 850 DSOs with no unified national substation MW-headroom feed. GridCarta keeps hosting_capacity explicitly nullable on German nodes rather than fabricating synthetic headroom numbers, pairing them instead with corporate MaStR >= 1 MW BESS pipelines and 15-minute DE-LU market signals."
+        },
+        {
+          "question": "How are the 2-hour and 4-hour BESS arbitrage spreads calculated?",
+          "answer": "Using native 15-minute SMARD Day-Ahead price series (CC BY 4.0) aligned in UTC, GridCarta computes each UTC day's 2-hour spread as the mean of the 8 highest-priced 15-minute intervals minus the mean of the 8 lowest-priced intervals, and the 4-hour spread using the top 16 minus bottom 16 intervals. These figures are gross wholesale benchmark spreads before round-trip efficiency losses, grid fees, or degradation."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Guide: Germany vs France BESS Arbitrage Spreads",
+          "href": "/en/guides/germany-france-bess-arbitrage-spreads/",
+          "description": "15-minute ISP methodology, negative-price windows, and FR vs DE revenue-stack shifts."
+        },
+        {
+          "label": "Guide: European Grid Hosting Capacity Data",
+          "href": "/en/guides/eu-grid-hosting-capacity-data/",
+          "description": "How EU TSO/DSO transparency rules map to Capareseau, MaStR, and cross-border screening."
+        },
+        {
+          "label": "GridCarta REST API Specification",
+          "href": "/api/",
+          "description": "OpenAPI 3.1 endpoints for nodes, daily deltas, spreads, and corporate BESS queues."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT ACCESS · BESS DEVELOPERS",
+        "heading": "Test GridCarta on your target FR and DE siting corridors",
+        "copy": "Request a 60-day pilot feed covering daily Capareseau headroom deltas, corporate MaStR >= 1 MW BESS queues, and 15-minute FR/DE Day-Ahead spreads.",
+        "primary_label": "Request pilot data access",
+        "primary_href": "/?from=solutions-bess#pilot-request-box",
+        "secondary_label": "Inspect live V0 nodes in sandbox",
+        "secondary_href": "/#sandbox"
+      }
+    },
+    {
+      "slug": "en/solutions/data-center-siting",
+      "lang": "en",
+      "schema_type": "WebPage",
+      "eyebrow": "SOLUTIONS · AI AND HYPERSCALE DATA CENTERS",
+      "title": "Europe Data Center Grid Connection Capacity Data · GRIDCARTA",
+      "meta_description": "Identify high-voltage FR and DE substation corridors for AI data centers using Capareseau S3REnR headroom, competing BESS queues, and power-price telemetry.",
+      "h1": "Pre-screen French and German power corridors for AI and hyperscale data centers",
+      "lead": "With FLAP-D connection queues stretching 5 to 10 years, power availability dictates site viability. GridCarta tracks French high-voltage substation congestion, competing utility BESS clusters in France and Germany, and 15-minute wholesale price signals.",
+      "breadcrumb_parent": {
+        "label": "Solutions",
+        "href": "/#use-cases"
+      },
+      "breadcrumb_label": "Data Center Siting",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{fr_substations_total}}",
+          "label": "French Capareseau substations with HTB/HTA queue pressure and reinforcement notes"
+        },
+        {
+          "value": "{{fr_queue_s3renr_mw_total}} MW",
+          "label": "Tracked French S3REnR generation and storage queue competing for transformer bays"
+        },
+        {
+          "value": "{{de_bess_pipeline_mw}} MW",
+          "label": "Planned German utility BESS pipeline (>= 1 MW) signaling substation congestion pressure"
+        },
+        {
+          "value": "{{de_minus_fr_spread}} EUR/MWh",
+          "label": "Rolling 90-day mean DE-LU minus FR wholesale Day-Ahead price differential"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Power queues and competing utility BESS now gate European data center campuses",
+          "paragraphs": [
+            "Across Frankfurt and Paris, substation transformer capacity and multi-year switchgear lead times have replaced land acquisition as the binding constraint on 50 MW to 200 MW AI campuses. Both France and Germany have pivoted away from purely chronological connection queues toward maturity-gated allocation: Germany's Reifegradverfahren for large transmission requests and France's shift toward first ready, first served alongside pre-identified industrial powered sites.",
+            "Data center siting teams face a silent competitor at every extra-high-voltage substation: utility-scale battery storage developers filing gigawatts of connection requests at the exact same 110 kV to 400 kV nodes. Screening a candidate parcel without monitoring nearby S3REnR saturation, operator planned-works notes, and planned MaStR BESS clusters risks months of wasted land-option diligence."
+          ],
+          "bullets": [
+            "Substation congestion triage in France: surface fill_rate_pct, remaining_available_mw, queue_s3renr_mw, and sanitized RTE/Enedis planned_works_note fields across {{fr_substations_total}} substations.",
+            "Competing BESS density in Germany: track operating ({{de_bess_operating_mw}} MW) and planned ({{de_bess_pipeline_mw}} MW) corporate storage units >= 1 MW in MaStR to spot overloaded 110 kV and 380 kV corridors early.",
+            "Wholesale baseload and volatility spread: compare rolling 90-day FR vs DE-LU Day-Ahead prices ({{de_minus_fr_spread}} EUR/MWh mean differential) alongside negative-price hour counts ({{fr_neg_hours_90d}} h FR vs {{de_neg_hours_90d}} h DE-LU) for hybrid campus BESS sizing.",
+            "Coordinate precision transparency: every node explicitly declares coordinates.precision (EXACT_SUBSTATION, MUNICIPALITY_CENTROID, or DISTRICT_CENTROID) in respect of French critical-infrastructure geolocation restrictions."
+          ],
+          "callout": "Scope clarity: Capareseau S3REnR metrics measure renewable injection and storage hosting frameworks rather than direct withdrawal capacity for data centers. GridCarta pairs those congestion proxies with competing BESS queues and wholesale prices for Stage 0 corridor screening prior to formal RTE or German TSO connection applications."
+        },
+        {
+          "heading": "France vs Germany grid-connection intelligence for 50-200 MW campuses",
+          "paragraphs": [
+            "Cross-border campus site selection requires comparing fundamentally different regulatory regimes side by side before committing exclusivity deposits or engineering budgets."
+          ],
+          "table": {
+            "headers": [
+              "Siting factor",
+              "France (RTE / Enedis)",
+              "Germany (4 TSOs / ~850 DSOs)"
+            ],
+            "rows": [
+              [
+                "Transmission operator structure",
+                "Single national TSO (RTE) plus Enedis and local ELD distributors",
+                "Four regional TSOs (Amprion, TenneT, 50Hertz, TransnetBW) plus ~850 DSOs"
+              ],
+              [
+                "Queue allocation direction",
+                "Transition to first ready, first served and state-backed industrial connection-ready zones",
+                "Maturity-gated Reifegradverfahren with strict technical gates and financial securities for >= 100 MW"
+              ],
+              [
+                "What GridCarta V0 delivers",
+                "Daily Capareseau substation headroom, queue MW, planned works notes, ODRE storage join, and daily delta events",
+                "Corporate MaStR >= 1 MW BESS cluster density, status-transition diffs, and 15-min DE-LU price telemetry"
+              ],
+              [
+                "Wholesale power baseline (90d)",
+                "FR Day-Ahead: {{fr_neg_hours_90d}} negative hours; {{fr_spread_2h}} EUR/MWh 2h spread",
+                "DE-LU Day-Ahead: {{de_neg_hours_90d}} negative hours; {{de_minus_fr_spread}} EUR/MWh DE-FR spread delta"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Built for real estate, energy procurement, and GIS siting teams",
+          "paragraphs": [
+            "Unlike bespoke engineering consultancies that deliver static PDF memos weeks after a brief, GridCarta provides repeatable machine-readable JSON, CSV, and OpenAPI/MCP interfaces that plug directly into internal GIS layers and site-ranking scorecards. Every record preserves official upstream provenance URLs and open licenses.",
+            "GridCarta is strictly an early-stage market and infrastructure intelligence feed. Final withdrawal capacity, bay availability, and connection timelines must always be confirmed directly with RTE, Enedis, or the relevant German TSO or DSO."
+          ],
+          "links": [
+            {
+              "label": "Read the European grid hosting capacity data guide",
+              "href": "/en/guides/eu-grid-hosting-capacity-data/"
+            },
+            {
+              "label": "Review French postes sources and S3REnR queue mechanics (FR)",
+              "href": "/fr/postes-sources/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does Capareseau remaining_available_mw equal guaranteed withdrawal capacity for a data center?",
+          "answer": "No. Capareseau publishes S3REnR hosting capacity designed around renewable generation injection and storage frameworks. For data centers, GridCarta uses S3REnR fill rates, queue MW, planned reinforcement notes, and nearby BESS buildouts as early congestion and transformer-demand signals before formal RTE withdrawal studies."
+        },
+        {
+          "question": "Why does GridCarta track Germany and France rather than FLAP-D hubs like London or Dublin in V0?",
+          "answer": "GridCarta V0 focuses exclusively on France and Germany because both markets combine high AI data center spillover demand with structured open public registries (Capareseau, ODRE, MaStR, SMARD). Additional European markets such as Spain and Italy are post-validation expansion targets and are not fabricated in V0."
+        },
+        {
+          "question": "How are substation coordinates handled where French operators restrict exact geolocation?",
+          "answer": "Every node record carries an explicit coordinates.precision enum (EXACT_SUBSTATION, MUNICIPALITY_CENTROID, DISTRICT_CENTROID, REGION_CENTROID, or UNKNOWN) so GIS pipelines never confuse an administrative centroid with a physical fence-line coordinate."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Guide: European Grid Hosting Capacity Data",
+          "href": "/en/guides/eu-grid-hosting-capacity-data/",
+          "description": "Comparing pan-EU TSO/DSO portals, Capareseau S3REnR, and German DSO fragmentation."
+        },
+        {
+          "label": "Solution: BESS Developers",
+          "href": "/en/solutions/bess-developers/",
+          "description": "How utility battery developers evaluate the same French and German high-voltage nodes."
+        },
+        {
+          "label": "GridCarta MCP Server",
+          "href": "/mcp/",
+          "description": "Query substation congestion, daily deltas, and wholesale price spreads from AI siting agents."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT ACCESS · DATA CENTER SITING",
+        "heading": "Benchmark FR and DE grid corridors before signing land options",
+        "copy": "Access structured Capareseau congestion snapshots, planned German BESS cluster density, and 15-minute wholesale price telemetry via JSON, CSV, API, or MCP.",
+        "primary_label": "Request pilot data access",
+        "primary_href": "/?from=solutions-dc#pilot-request-box",
+        "secondary_label": "Explore the V0 interactive grid map",
+        "secondary_href": "/#sandbox"
+      }
+    },
+    {
+      "slug": "en/solutions/renewable-origination",
+      "lang": "en",
+      "schema_type": "WebPage",
+      "eyebrow": "SOLUTIONS · RENEWABLE ORIGINATION",
+      "title": "EU S3REnR, Substation Queue, Curtailment Data · GRIDCARTA",
+      "meta_description": "Track French S3REnR quote-parts, Capareseau headroom deltas, German Redispatch 2.0 curtailment risk, and negative-price exposure for utility solar and wind.",
+      "h1": "Avoid saturated substations, rising S3REnR fees, and negative-price curtailment",
+      "lead": "Utility solar and wind origination across France and Germany now hinges on substation headroom, regional S3REnR quote-parts, and midday negative-price cannibalization. GridCarta structures these signals per node for repeatable pipeline triage.",
+      "breadcrumb_parent": {
+        "label": "Solutions",
+        "href": "/#use-cases"
+      },
+      "breadcrumb_label": "Renewable Origination",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{fr_available_mw_total}} MW",
+          "label": "Aggregate remaining available S3REnR headroom across archived French substations"
+        },
+        {
+          "value": "{{fr_queue_s3renr_mw_total}} MW",
+          "label": "Total capacity currently queued across archived French S3REnR substations"
+        },
+        {
+          "value": "{{de_neg_hours_90d}} h / {{fr_neg_hours_90d}} h",
+          "label": "Rolling 90-day negative Day-Ahead hours exposing solar and wind capture prices (DE-LU vs FR)"
+        },
+        {
+          "value": "{{days_tracked}}",
+          "label": "Daily archival snapshot(s) tracked for deterministic headroom and quote-part diffs"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Why greenfield solar and wind origination fails between land lease and grid offer",
+          "paragraphs": [
+            "Renewable developers routinely spend 6 to 18 months securing agricultural leases and environmental pre-studies only to discover that the nearest French poste source has crossed 100 percent S3REnR fill rate, that regional quote-part costs jumped on revision, or that midday solar capture prices in both France and Germany are increasingly eroded by negative wholesale hours.",
+            "In France, Capareseau exposes substation headroom and S3REnR queues, but overwrites prior snapshots daily so origination teams cannot automatically see which substations opened after new transformer works or suddenly filled up last week. In Germany, wind and solar assets face both EEG section 51 zero-remuneration rules during negative price hours and physical curtailment under Redispatch 2.0."
+          ],
+          "bullets": [
+            "Automated French S3REnR monitoring: track reserved_capacity_mw, remaining_allocatable_mw, queue_s3renr_mw, remaining_available_mw, fill_rate_pct, and quote_part_keur_mw across {{fr_substations_total}} substations.",
+            "Daily change alerts from launch baseline: deterministic diff events (HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, WORKS_UPDATED) replace manual weekly Capareseau map checks.",
+            "Co-located BESS screening: quantify 90-day negative-price intervals ({{fr_neg_intervals_90d}} intervals in FR, {{de_neg_intervals_90d}} in DE-LU) and daily 2h/4h spreads to size hybrid solar-plus-storage projects.",
+            "German curtailment context: structured documentation and optional OAuth2 ingestion adapter for Netztransparenz Redispatch 2.0 alongside live 15-minute SMARD renewable generation and load feeds."
+          ],
+          "callout": "Credential honesty for German Redispatch 2.0: GridCarta's V0 public archive runs on zero-credential open feeds (Capareseau, ODRE, MaStR, SMARD). Automated Netztransparenz Redispatch 2.0 ingestion is built into our optional OAuth2 adapter and activates when Extranet client credentials are mounted for pilot deployments."
+        },
+        {
+          "heading": "Origination signals mapped across French and German project stages",
+          "paragraphs": [
+            "GridCarta standardizes the exact upstream indicators origination teams pull from four separate portals today so analysts can filter entire regions programmatically."
+          ],
+          "table": {
+            "headers": [
+              "Origination gate",
+              "Upstream source harmonized",
+              "Normalized GridCarta fields"
+            ],
+            "rows": [
+              [
+                "Substation headroom check (FR)",
+                "Capareseau daily national CSV and regional JSONs",
+                "hosting_capacity.remaining_available_mw, fill_rate_pct, queue_s3renr_mw"
+              ],
+              [
+                "Grid reinforcement fee budgeting (FR)",
+                "Capareseau regional S3REnR scheme parameters",
+                "hosting_capacity.s3renr_zone, quote_part_keur_mw, planned_works_note"
+              ],
+              [
+                "Hybrid BESS sizing and capture risk (FR + DE)",
+                "Bundesnetzagentur SMARD 15-minute Day-Ahead series (CC BY 4.0)",
+                "market_signals_90d.negative_price_hours, mean_daily_2h_bess_spread_eur_mwh"
+              ],
+              [
+                "Storage competition at node (FR + DE)",
+                "ODRE national storage registry and MaStR >= 1 MW corporate units",
+                "storage_pipeline.operating_bess_mw, planned_bess_mw, top_bess_assets[]"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Clean licensing and reproducible attribution for GIS and BI stacks",
+          "paragraphs": [
+            "Every GridCarta record embeds a provenance.sources array citing the exact publisher, canonical upstream URL, retrieval timestamp, and verified open license (Capareseau Public Reuse, Etalab v2.0, DL-DE-BY-2.0, or CC BY 4.0). Origination teams can export subsets to CSV or ingest JSON directly into QGIS, PostGIS, or Power BI without manual scraping maintenance."
+          ],
+          "links": [
+            {
+              "label": "Consult the French Capareseau and S3REnR pillar guide (FR)",
+              "href": "/fr/postes-sources/"
+            },
+            {
+              "label": "Consult the German Redispatch 2.0 data guide (DE)",
+              "href": "/de/redispatch/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does GridCarta track regional S3REnR quote-part revisions across France?",
+          "answer": "Yes. Each French substation node records hosting_capacity.quote_part_keur_mw and s3renr_zone from the daily Capareseau snapshot, and the diff engine emits a QUOTE_PART_CHANGE event whenever a regional quote-part changes between archived snapshots."
+        },
+        {
+          "question": "Are live Netztransparenz Redispatch 2.0 curtailment volumes included in the public V0 snapshot?",
+          "answer": "No. Netztransparenz.de requires registered Extranet OAuth 2.0 Client Credentials to query its Redispatch 2.0 API. GridCarta includes a ready-to-configure OAuth2 adapter that skips cleanly without credentials in the public V0 archive and activates during dedicated pilot deployments once client credentials are mounted."
+        },
+        {
+          "question": "How does GridCarta help size solar-plus-storage hybrid projects?",
+          "answer": "By pairing substation queue saturation with rolling 90-day 15-minute negative-price intervals and 2-hour or 4-hour Day-Ahead arbitrage spreads, origination teams can rank regions where midday price cannibalization justifies adding co-located BESS capacity."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Guide (FR): Postes Sources, Capareseau et S3REnR",
+          "href": "/fr/postes-sources/",
+          "description": "Complete reference on French hosting capacity, regional quote-parts, and ODRE storage joins."
+        },
+        {
+          "label": "Guide (DE): Redispatch 2.0 Daten und Abregelung",
+          "href": "/de/redispatch/",
+          "description": "EnWG section 13a framework, Netztransparenz API structure, and wind curtailment economics."
+        },
+        {
+          "label": "Guide: Germany vs France BESS Arbitrage Spreads",
+          "href": "/en/guides/germany-france-bess-arbitrage-spreads/",
+          "description": "Quantifying negative Day-Ahead hours and daily capture spreads across FR and DE-LU."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT ACCESS · RENEWABLE ORIGINATION",
+        "heading": "Automate substation headroom and S3REnR monitoring",
+        "copy": "Stop checking Capareseau maps manually each week. Request pilot access to daily substation delta feeds and FR/DE negative-price telemetry.",
+        "primary_label": "Request pilot data access",
+        "primary_href": "/?from=solutions-enr#pilot-request-box",
+        "secondary_label": "Inspect sample JSON and API schema",
+        "secondary_href": "/api/"
+      }
+    },
+    {
+      "slug": "en/solutions/energy-quants-vpp",
+      "lang": "en",
+      "schema_type": "WebPage",
+      "eyebrow": "SOLUTIONS · ENERGY QUANTS, VPP AND INFRA FUNDS",
+      "title": "EU Power Grid, BESS Queue and Spread API · GRIDCARTA",
+      "meta_description": "Developer-first FR and DE grid data API and MCP: Capareseau S3REnR headroom deltas, corporate MaStR >= 1 MW BESS queues, and 15-min SMARD Day-Ahead spreads.",
+      "h1": "Unified French and German grid, BESS pipeline, and 15-min spread data for quants and VPPs",
+      "lead": "Stop maintaining fragile scrapers across Capareseau, ODRE, MaStR, and SMARD. GridCarta normalizes substation hosting-capacity deltas, corporate utility BESS fleets (>= 1 MW), and 15-minute FR and DE-LU spreads behind one typed JSON, REST, and MCP contract.",
+      "breadcrumb_parent": {
+        "label": "Solutions",
+        "href": "/#use-cases"
+      },
+      "breadcrumb_label": "Energy Quants and VPP",
+      "published_date": "2026-12-18",
+      "kpis": [],
+      "sections": [
+        {
+          "heading": "Why European power data stacks break before the model even runs",
+          "paragraphs": [
+            "Quantitative power desks, VPP aggregators, and infrastructure funds already have strong dispatch and valuation models. The engineering tax sits upstream: European grid fundamentals are split across incompatible national portals with different identifiers, refresh cadences, rate limits, and licensing rules.",
+            "Static GIS maps like Gridscouter lock API exports behind Enterprise sales contracts and omit point-in-time hosting-capacity history. Historical file brokers like GridChecker deliver spreadsheets manually by email within one working day. Public APIs such as Fraunhofer Energy-Charts throttle unauthenticated clients to 2 requests per minute, while raw ENTSO-E MCP wrappers such as entsoemcp.com expose wholesale series with zero substation headroom or utility BESS queue visibility."
+          ],
+          "bullets": [
+            "Cross-border schema parity: every French substation and German regional node conforms to GridNodeTelemetry v1 (JSON Schema 2020-12) with explicit country, bidding_zone, grid_level, coordinates.precision, and provenance.sources.",
+            "Point-in-time archival deltas: daily snapshots of Capareseau ({{fr_substations_total}} French substations) and MaStR (>= 1 MW corporate storage) produce typed change events rather than overwritten state tables.",
+            "Native 15-minute ISP market analytics: aligned UTC Day-Ahead series for FR and DE-LU from SMARD (CC BY 4.0) yielding negative-price interval counts, 2-hour spreads ({{de_spread_2h}} DE-LU vs {{fr_spread_2h}} FR EUR/MWh), 4-hour spreads, and cross-border DE-FR differentials.",
+            "Strict corporate-only PII hygiene: MaStR natural-person records are filtered out before storage so institutional data teams can ingest utility BESS capacity ({{de_bess_operating_mw}} MW operating, {{de_bess_pipeline_mw}} MW planned) without GDPR personal-data exposure."
+          ]
+        },
+        {
+          "heading": "GridCarta vs existing European grid-data options",
+          "paragraphs": [
+            "GridCarta brings the developer-first GridStatus.io model to continental Europe, starting with France and Germany."
+          ],
+          "table": {
+            "headers": [
+              "Engineering requirement",
+              "Existing fragmented options",
+              "GridCarta (REST, JSON/Parquet, MCP)"
+            ],
+            "rows": [
+              [
+                "FR substation headroom and daily deltas",
+                "Capareseau overwrites daily; Capacitypedia links to portals; GridChecker emails CSVs",
+                "Automated daily baseline and forward diffs (HEADROOM_CHANGE, QUEUE_CHANGE, QUOTE_PART_CHANGE)"
+              ],
+              [
+                "DE + FR corporate utility BESS pipeline",
+                "MaStR XML dumps mix home PV batteries and personal names; ODRE uses separate keys",
+                "Corporate >= 1 MW filter across MaStR and ODRE joined to nodes with zero natural-person PII"
+              ],
+              [
+                "15-min FR and DE-LU spread telemetry",
+                "Energy-Charts throttles at 2 req/min; SMARD uses raw weekly timestamp chunks",
+                "Pre-computed UTC-aligned 15-min negative intervals, 2h/4h spreads, and DE-FR deltas"
+              ],
+              [
+                "AI agent and LLM tooling (MCP)",
+                "entsoemcp.com wraps raw ENTSO-E wholesale series only",
+                "5 read-only MCP tools combining substation deltas, BESS pipelines, and 15-min spreads"
+              ],
+              [
+                "Redispatch 2.0 and aFRR balancing",
+                "Separate OAuth2 (Netztransparenz) and token-gated XML (ENTSO-E) pipelines",
+                "Optional credentialed adapters in pilot deployments (explicitly marked skipped when unset in V0)"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Typed schema and zero-lock-in evaluation",
+          "paragraphs": [
+            "All REST responses, MCP tool outputs, and downloadable V0 snapshot bundles share the exact same GridNodeTelemetry v1 JSON Schema. Quant and software teams can validate deserializers locally against the committed OpenAPI 3.1 contract, MCP tool manifest, and live V0 JSON snapshot before requesting pilot API credentials."
+          ],
+          "code_block": {
+            "label": "JSON · GridNodeTelemetry v1 excerpt (French substation node)",
+            "code": "{\n  \"node_id\": \"FR-POSTE-AVELIN\",\n  \"country\": \"FR\",\n  \"bidding_zone\": \"FR\",\n  \"grid_level\": \"TSO_EHV\",\n  \"operator_name\": \"RTE\",\n  \"hosting_capacity\": {\n    \"s3renr_zone\": \"Hauts-de-France\",\n    \"remaining_available_mw\": 42.5,\n    \"queue_s3renr_mw\": 118.0,\n    \"fill_rate_pct\": 84.2,\n    \"quote_part_keur_mw\": 52.4\n  },\n  \"storage_pipeline\": {\n    \"operating_bess_mw\": 24.0,\n    \"planned_bess_mw\": 40.0,\n    \"congestion_tier\": \"HIGH\"\n  },\n  \"market_signals_90d\": {\n    \"isp_minutes\": 15,\n    \"negative_price_hours\": 68.5,\n    \"mean_daily_2h_bess_spread_eur_mwh\": 94.2,\n    \"de_minus_fr_mean_spread_eur_mwh\": 18.4\n  }\n}"
+          },
+          "links": [
+            {
+              "label": "Inspect the REST API documentation and OpenAPI 3.1 contract",
+              "href": "/api/"
+            },
+            {
+              "label": "Inspect the read-only MCP server tool catalog",
+              "href": "/mcp/"
+            }
+          ]
+        },
+        {
+          "heading": "Commercial reuse licensing and transparent V0 boundaries",
+          "paragraphs": [
+            "Every field in GridCarta V0 originates from verified open or public reuse datasets: Bundesnetzagentur SMARD (CC BY 4.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0), ODRE (Licence Ouverte Etalab v2.0), and Capareseau (RTE/Enedis/ELD public reuse). Machine-readable attribution travels inside every payload under provenance.sources.",
+            "API and MCP specifications in V0 carry x-status: pilot-preview. Access to live endpoints, custom Parquet exports, and credential-backed Netztransparenz Redispatch 2.0 or ENTSO-E balancing adapters is provisioned on request during pilot onboarding."
+          ],
+          "callout": "Audit the full JSON Schema (/schemas/v1/grid-node-telemetry.schema.json) and live V0 JSON snapshot (/data/sample_grid_v0.json) locally with zero authentication required."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How does GridCarta differ from static European maps like Gridscouter or raw MCP wrappers like entsoemcp.com?",
+          "answer": "Gridscouter is a UI-first siting map that gates API access behind Enterprise quotes and does not publish point-in-time hosting-capacity deltas or 15-minute wholesale spreads. entsoemcp.com wraps raw ENTSO-E wholesale series without French Capareseau headroom, German MaStR corporate BESS pipelines, or daily diff events. GridCarta unifies all three layers in one machine-readable REST and MCP schema."
+        },
+        {
+          "question": "Can we ingest GridCarta data into commercial trading tools or internal SaaS products?",
+          "answer": "Yes, subject to upstream open-license attribution preserved in provenance.sources (CC BY 4.0 for SMARD, DL-DE-BY-2.0 for MaStR, Etalab v2.0 for ODRE, and Capareseau public reuse). Strictly corporate and physical grid data is included, with zero natural-person PII."
+        },
+        {
+          "question": "How much historical depth is available on Day 1 versus accumulated over time?",
+          "answer": "SMARD 15-minute Day-Ahead prices, MaStR unit commissioning/planning dates, and ODRE annual storage registries already span multiple years. French Capareseau substation delta history accumulates forward daily from the V0 archival launch date because Capareseau overwrites its live CSV without publishing retrospective archives."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "GridCarta REST API Documentation",
+          "href": "/api/",
+          "description": "Five typed REST endpoints, OpenAPI 3.1 specification, and curl examples."
+        },
+        {
+          "label": "GridCarta MCP Server",
+          "href": "/mcp/",
+          "description": "Five read-only MCP tools for Claude, Cursor, and quantitative AI agents."
+        },
+        {
+          "label": "Guide: Germany vs France BESS Arbitrage Spreads",
+          "href": "/en/guides/germany-france-bess-arbitrage-spreads/",
+          "description": "Deterministic 15-minute spread methodology and negative-price regime analysis."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT ACCESS · QUANTS AND VPP TEAMS",
+        "heading": "Evaluate the GridCarta API or Parquet feed",
+        "copy": "Share your target countries, refresh cadence, and integration format (REST JSON, Parquet, or MCP) to arrange pilot credentials.",
+        "primary_label": "Request pilot API access",
+        "primary_href": "/?from=solutions-quants#pilot-request-box",
+        "secondary_label": "Read the OpenAPI 3.1 reference",
+        "secondary_href": "/api/"
+      }
+    },
+    {
+      "slug": "api",
+      "lang": "en",
+      "schema_type": "TechArticle",
+      "eyebrow": "DEVELOPERS · REST JSON API (PILOT-PREVIEW)",
+      "title": "GridCarta REST API: EU Grid and BESS Data · GRIDCARTA",
+      "meta_description": "OpenAPI 3.1 REST API for FR Capareseau substation headroom deltas, German MaStR >= 1 MW BESS pipelines, and 15-minute FR/DE Day-Ahead arbitrage spreads.",
+      "h1": "GridCarta REST API for European grid capacity, BESS queues, and 15-min spreads",
+      "lead": "Query normalized French and German grid nodes, daily Capareseau and MaStR delta events, corporate utility BESS pipelines (>= 1 MW), and rolling 15-minute Day-Ahead spreads through five typed JSON endpoints. API access is currently in pilot-preview on request.",
+      "breadcrumb_parent": {
+        "label": "Solutions",
+        "href": "/#use-cases"
+      },
+      "breadcrumb_label": "REST API",
+      "published_date": "2026-12-18",
+      "kpis": [],
+      "sections": [
+        {
+          "heading": "Open specifications and local evaluation files",
+          "paragraphs": [
+            "GridCarta's REST API, read-only MCP server, and static V0 snapshot share a single JSON Schema 2020-12 contract (grid-node-telemetry.schema.json). Unlike UI-only substation maps that restrict data exports to custom Enterprise quotes, or public research APIs throttled to 2 requests per minute, GridCarta publishes its complete contract upfront so engineering teams can validate types locally.",
+            "The API specification is marked x-status: pilot-preview during V0 archival validation. Request pilot credentials to test live Bearer-authenticated endpoints against accumulating daily snapshots."
+          ],
+          "links": [
+            {
+              "label": "Download OpenAPI 3.1 specification (/schemas/openapi.json)",
+              "href": "/schemas/openapi.json"
+            },
+            {
+              "label": "Download GridNodeTelemetry v1 JSON Schema (/schemas/v1/grid-node-telemetry.schema.json)",
+              "href": "/schemas/v1/grid-node-telemetry.schema.json"
+            },
+            {
+              "label": "Download live V0 JSON snapshot (/data/sample_grid_v0.json)",
+              "href": "/data/sample_grid_v0.json"
+            }
+          ]
+        },
+        {
+          "heading": "REST endpoints overview",
+          "paragraphs": [
+            "Five read-only v1 endpoints expose harmonized French and German infrastructure records, daily change logs, 15-minute wholesale spreads, and corporate utility BESS queues."
+          ],
+          "table": {
+            "headers": [
+              "Operation",
+              "Method and path",
+              "Primary filters and response payload"
+            ],
+            "rows": [
+              [
+                "List grid nodes",
+                "`GET /v1/nodes`",
+                "Cursor-paginated FR and DE nodes filtered by `country`, `bidding_zone`, `grid_level`, `region_name`, `congestion_tier`, `min_available_mw`, and `min_planned_bess_mw`."
+              ],
+              [
+                "Get node telemetry",
+                "`GET /v1/nodes/{node_id}`",
+                "Complete `GridNodeTelemetry` v1 dossier including `hosting_capacity` (nullable outside FR S3REnR), `storage_pipeline`, `market_signals_90d`, `observed_deltas`, `top_bess_assets`, and `provenance`."
+              ],
+              [
+                "List daily deltas",
+                "`GET /v1/deltas`",
+                "Reverse-chronological Capareseau and MaStR diff feed (`HEADROOM_CHANGE`, `QUEUE_CHANGE`, `FILL_RATE_CHANGE`, `QUOTE_PART_CHANGE`, `NEW_PLANNED_BESS`, `STATUS_TRANSITION`) filtered by `country`, `node_id`, `event_type`, and `since_utc`."
+              ],
+              [
+                "Compare 15-min spreads",
+                "`GET /v1/market/spreads`",
+                "Rolling summary and optional daily series of `FR` and `DE-LU` negative-price intervals, 2h and 4h BESS arbitrage spreads, and `de_minus_fr_mean_spread_eur_mwh` from 15-minute SMARD data."
+              ],
+              [
+                "Screen BESS pipeline",
+                "`GET /v1/queues/bess`",
+                "Corporate utility-scale (`power_mw >= 1.0`) BESS assets across MaStR and ODRE filtered by `country`, `region_name`, `status`, `min_power_mw`, and `source_system` (zero natural-person PII)."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Request examples and typed JSON payload",
+          "paragraphs": [
+            "All live endpoints use `Authorization: Bearer <token>` and return RFC-compliant JSON with cursor pagination (`limit`, `cursor`) and an explicit `meta` provenance envelope."
+          ],
+          "code_blocks": [
+            {
+              "label": "cURL · Query congested French substations and 90-day FR/DE BESS spreads",
+              "code": "# 1. Screen French substations with >= 20 MW remaining S3REnR headroom\ncurl -G \"https://api.gridcarta.com/v1/nodes\" \\\n  -d \"country=FR\" \\\n  -d \"min_available_mw=20\" \\\n  -d \"limit=25\" \\\n  -H \"Authorization: Bearer YOUR_API_TOKEN\" \\\n  -H \"Accept: application/json\"\n\n# 2. Fetch daily headroom and BESS pipeline delta events\ncurl -G \"https://api.gridcarta.com/v1/deltas\" \\\n  -d \"country=FR\" \\\n  -d \"event_type=HEADROOM_CHANGE\" \\\n  -d \"limit=25\" \\\n  -H \"Authorization: Bearer YOUR_API_TOKEN\"\n\n# 3. Compare rolling 90-day 15-min Day-Ahead BESS spreads (FR vs DE-LU)\ncurl -G \"https://api.gridcarta.com/v1/market/spreads\" \\\n  -d \"bidding_zone=BOTH\" \\\n  -d \"isp_minutes=15\" \\\n  -H \"Authorization: Bearer YOUR_API_TOKEN\""
+            },
+            {
+              "label": "JSON · 200 OK excerpt from GET /v1/nodes/{node_id}",
+              "code": "{\n  \"data\": {\n    \"schema_version\": \"1.0.0\",\n    \"node_id\": \"FR-POSTE-AVELIN\",\n    \"node_name\": \"AVELIN\",\n    \"country\": \"FR\",\n    \"bidding_zone\": \"FR\",\n    \"grid_level\": \"TSO_EHV\",\n    \"voltage_kv\": 400,\n    \"operator_name\": \"RTE\",\n    \"region_name\": \"Hauts-de-France\",\n    \"coordinates\": {\n      \"lat\": 50.5412,\n      \"lon\": 3.0814,\n      \"precision\": \"MUNICIPALITY_CENTROID\"\n    },\n    \"hosting_capacity\": {\n      \"s3renr_zone\": \"Hauts-de-France\",\n      \"reserved_capacity_mw\": 269.0,\n      \"remaining_allocatable_mw\": 42.5,\n      \"queue_s3renr_mw\": 118.0,\n      \"remaining_available_mw\": 42.5,\n      \"fill_rate_pct\": 84.2,\n      \"quote_part_keur_mw\": 52.4,\n      \"planned_works_note\": null,\n      \"capareseau_updated_date\": \"2026-12-18\"\n    },\n    \"storage_pipeline\": {\n      \"operating_bess_mw\": 24.0,\n      \"planned_bess_mw\": 40.0,\n      \"operating_bess_count\": 2,\n      \"planned_bess_count\": 1,\n      \"yoy_storage_delta_mw\": null,\n      \"congestion_tier\": \"HIGH\"\n    },\n    \"market_signals_90d\": {\n      \"window_start_utc\": \"2026-09-19T00:00:00Z\",\n      \"window_end_utc\": \"2026-12-18T00:00:00Z\",\n      \"isp_minutes\": 15,\n      \"negative_price_intervals_count\": 274,\n      \"negative_price_hours\": 68.5,\n      \"min_price_eur_mwh\": -42.1,\n      \"max_price_eur_mwh\": 198.4,\n      \"mean_daily_2h_bess_spread_eur_mwh\": 94.2,\n      \"mean_daily_4h_bess_spread_eur_mwh\": 76.8,\n      \"de_minus_fr_mean_spread_eur_mwh\": 18.4\n    },\n    \"observed_deltas\": {\n      \"days_tracked\": 1,\n      \"first_snapshot_utc\": \"2026-12-18T06:15:00Z\",\n      \"latest_snapshot_utc\": \"2026-12-18T06:15:00Z\",\n      \"recent_events\": []\n    },\n    \"top_bess_assets\": [],\n    \"provenance\": {\n      \"generated_at_utc\": \"2026-12-18T06:20:00Z\",\n      \"sources\": [\n        {\n          \"source_id\": \"capareseau_s3renr\",\n          \"dataset_name\": \"Capareseau S3REnR National Substation Snapshot\",\n          \"publisher\": \"RTE / Enedis / ELD\",\n          \"source_url\": \"https://www.capareseau.fr/\",\n          \"license\": \"Capareseau Public Reuse\",\n          \"fetched_at_utc\": \"2026-12-18T06:15:00Z\"\n        }\n      ]\n    }\n  },\n  \"meta\": {\n    \"api_version\": \"v1\",\n    \"status\": \"pilot-preview\",\n    \"schema_url\": \"https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "heading": "Archival depth, optional feeds, and provenance guarantees",
+          "paragraphs": [
+            "GridCarta treats upstream scope boundaries as first-class schema properties so client applications never build brittle assumptions on silent defaults."
+          ],
+          "bullets": [
+            "Transparent history boundaries: `observed_deltas.days_tracked` and `first_snapshot_utc` explicitly report how many daily Capareseau or MaStR snapshots have accumulated since archival start, while SMARD 15-minute prices and ODRE/MaStR unit registries provide multi-year baseline history.",
+            "Nullable national fields: `hosting_capacity` is populated on French Capareseau substations and explicitly `null` on German regional nodes where no unified national DSO headroom registry exists.",
+            "Optional credential-gated feeds: Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing (aFRR/mFRR) run through dedicated pilot adapters rather than unauthenticated public scraping.",
+            "Zero personal data: `top_bess_assets` enforces a `power_mw >= 1.0` utility-scale floor and excludes natural-person operators before persistence."
+          ],
+          "callout": "All public upstream licenses (CC BY 4.0, DL-DE-BY-2.0, Etalab v2.0, Capareseau Public Reuse) are preserved verbatim in every response under provenance.sources. See /sources for complete attributions."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is the GridCarta REST API open for self-serve key generation today?",
+          "answer": "Not yet. The OpenAPI 3.1 contract is in pilot-preview while GridCarta accumulates daily archival snapshots across France and Germany. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request pilot API credentials via the contact form."
+        },
+        {
+          "question": "Why does GridCarta use 15-minute ISP timestamps for Day-Ahead prices?",
+          "answer": "EPEX SPOT transitioned European Day-Ahead auctions to 15-minute settlement intervals in October 2025. Using native 15-minute SMARD quarterhour series aligned in UTC ensures accurate 2-hour (top 8 minus bottom 8 intervals) and 4-hour (top 16 minus bottom 16 intervals) BESS spread metrics across FR and DE-LU."
+        },
+        {
+          "question": "Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every V0 response?",
+          "answer": "No. In the zero-credential V0 baseline, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned during a pilot."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "GridCarta MCP Server",
+          "href": "/mcp/",
+          "description": "Five read-only Model Context Protocol tools sharing the exact same schema and provenance."
+        },
+        {
+          "label": "Solution: Energy Quants and VPP",
+          "href": "/en/solutions/energy-quants-vpp/",
+          "description": "Architecture comparison against Gridscouter, GridChecker, Energy-Charts, and entsoemcp.com."
+        },
+        {
+          "label": "Upstream Sources and Licenses",
+          "href": "/sources",
+          "description": "Complete open-data attributions for Capareseau, ODRE, SMARD, MaStR, and map tiles."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT-PREVIEW · REST API",
+        "heading": "Request pilot API credentials",
+        "copy": "Tell us your target countries, endpoints, and refresh requirements to schedule a pilot API key and sample Parquet delivery.",
+        "primary_label": "Request API pilot access",
+        "primary_href": "/?from=api#pilot-request-box",
+        "secondary_label": "Explore the MCP tool manifest",
+        "secondary_href": "/mcp/"
+      }
+    },
+    {
+      "slug": "mcp",
+      "lang": "en",
+      "schema_type": "TechArticle",
+      "eyebrow": "DEVELOPERS · MODEL CONTEXT PROTOCOL (MCP)",
+      "title": "GridCarta MCP Server: EU Substation Tools · GRIDCARTA",
+      "meta_description": "Model Context Protocol (MCP) server with 5 read-only tools for FR Capareseau deltas, DE MaStR >= 1 MW BESS queues, and 15-min FR/DE arbitrage spreads.",
+      "h1": "Model Context Protocol (MCP) server for French and German grid and BESS intelligence",
+      "lead": "Connect Claude, Cursor, or internal energy-analysis agents to five read-only Model Context Protocol (MCP) tools covering French Capareseau headroom deltas, corporate German MaStR utility BESS pipelines, and 15-minute FR/DE Day-Ahead spreads. Currently in pilot-preview on request.",
+      "breadcrumb_parent": {
+        "label": "Developers",
+        "href": "/api/"
+      },
+      "breadcrumb_label": "MCP Server",
+      "published_date": "2026-12-18",
+      "kpis": [],
+      "sections": [
+        {
+          "heading": "Why raw ENTSO-E MCP wrappers cannot answer European siting questions",
+          "paragraphs": [
+            "Open remote MCP endpoints such as entsoemcp.com already let AI assistants query raw ENTSO-E Transparency Platform wholesale series. That solves basic bidding-zone load and generation lookups, but leaves BESS developers, data center siting teams, and energy funds blind to physical substation headroom, S3REnR connection queues, regional quote-parts, and corporate MaStR storage pipelines.",
+            "In wholesale power markets, the acronym MCP also refers to Market Clearing Price. GridCarta's Model Context Protocol (MCP) server is strictly an AI-agent tool interface backed by the GridNodeTelemetry v1 schema, combining national hosting-capacity deltas, utility-scale storage registries, and pre-computed 15-minute spreads so agents return cited infrastructure figures instead of hallucinated estimates."
+          ],
+          "table": {
+            "headers": [
+              "Agent workflow requirement",
+              "Raw ENTSO-E MCP wrapper (e.g. entsoemcp.com)",
+              "GridCarta Model Context Protocol (MCP) server"
+            ],
+            "rows": [
+              [
+                "French substation headroom and S3REnR queues",
+                "Not available on ENTSO-E Transparency Platform",
+                "`search_grid_nodes` and `get_node_telemetry` over {{fr_substations_total}} Capareseau substations"
+              ],
+              [
+                "Day-over-day capacity and queue movements",
+                "No substation delta log",
+                "`list_capacity_deltas` returning typed `HEADROOM_CHANGE`, `QUEUE_CHANGE`, and `NEW_PLANNED_BESS` events"
+              ],
+              [
+                "Corporate utility BESS pipeline (FR + DE)",
+                "Aggregated national totals only",
+                "`screen_bess_pipeline` over MaStR (>= 1 MW, zero PII) and ODRE joined to grid nodes"
+              ],
+              [
+                "15-min BESS arbitrage spread benchmarking",
+                "Raw XML time-series requiring client-side parsing",
+                "`compare_bess_spreads` returning UTC-aligned 2h/4h spreads, negative hours, and DE-FR deltas"
+              ],
+              [
+                "Source and license citation for IC memos",
+                "ENTSO-E only",
+                "Per-record `provenance.sources[]` with publisher URLs, fetch timestamps, and open licenses"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Five read-only MCP tools (MCP 2025-03-26)",
+          "paragraphs": [
+            "Every tool in `/schemas/mcp-tools.json` is declared strictly read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`) with Draft 2020-12 input and output schemas."
+          ],
+          "bullets": [
+            "`search_grid_nodes`: filter French substations and German regional grid nodes by `country`, `bidding_zone`, `region_name`, `congestion_tier`, `min_available_mw`, or `min_planned_bess_mw`.",
+            "`get_node_telemetry`: return the complete `GridNodeTelemetry` v1 dossier for one `node_id`, including S3REnR headroom (where published), storage pipeline, 90-day 15-min spreads, top corporate BESS units, and source provenance.",
+            "`list_capacity_deltas`: retrieve reverse-chronological Capareseau and MaStR snapshot changes (`HEADROOM_CHANGE`, `QUEUE_CHANGE`, `FILL_RATE_CHANGE`, `QUOTE_PART_CHANGE`, `STATUS_TRANSITION`, `NEW_PLANNED_BESS`) since a UTC timestamp.",
+            "`compare_bess_spreads`: compute and compare rolling or date-bounded 15-minute Day-Ahead negative hours, 2-hour spreads, 4-hour spreads, and `DE-LU` minus `FR` differentials.",
+            "`screen_bess_pipeline`: search corporate utility-scale (`>= 1 MW`) BESS assets across German MaStR and French ODRE by status (`OPERATING`, `PLANNED`, `UNDER_CONSTRUCTION`), region, and minimum power."
+          ],
+          "links": [
+            {
+              "label": "Download the full MCP tool catalog (/schemas/mcp-tools.json)",
+              "href": "/schemas/mcp-tools.json"
+            },
+            {
+              "label": "Download GridNodeTelemetry v1 JSON Schema (/schemas/v1/grid-node-telemetry.schema.json)",
+              "href": "/schemas/v1/grid-node-telemetry.schema.json"
+            }
+          ]
+        },
+        {
+          "heading": "Example MCP tool call and cited JSON output",
+          "paragraphs": [
+            "Structured outputs include explicit archival depth (`days_tracked`, `first_snapshot_utc`) and `provenance.sources` so system prompts can require every agent claim to cite its official upstream registry."
+          ],
+          "code_blocks": [
+            {
+              "label": "MCP tool call · compare_bess_spreads",
+              "code": "{\n  \"name\": \"compare_bess_spreads\",\n  \"arguments\": {\n    \"bidding_zones\": [\"FR\", \"DE-LU\"],\n    \"window_days\": 90,\n    \"isp_minutes\": 15,\n    \"include_daily_series\": false\n  }\n}"
+            },
+            {
+              "label": "MCP tool response · JSON excerpt",
+              "code": "{\n  \"window_start_utc\": \"2026-09-19T00:00:00Z\",\n  \"window_end_utc\": \"2026-12-18T00:00:00Z\",\n  \"isp_minutes\": 15,\n  \"zones\": {\n    \"FR\": {\n      \"negative_price_intervals_count\": 274,\n      \"negative_price_hours\": 68.5,\n      \"mean_daily_2h_bess_spread_eur_mwh\": 94.2,\n      \"mean_daily_4h_bess_spread_eur_mwh\": 76.8\n    },\n    \"DE-LU\": {\n      \"negative_price_intervals_count\": 312,\n      \"negative_price_hours\": 78.0,\n      \"mean_daily_2h_bess_spread_eur_mwh\": 126.5,\n      \"mean_daily_4h_bess_spread_eur_mwh\": 98.4\n    }\n  },\n  \"de_minus_fr_mean_spread_eur_mwh\": 18.4,\n  \"meta\": {\n    \"status\": \"pilot-preview\",\n    \"source_attribution\": \"Bundesnetzagentur | SMARD.de (CC BY 4.0)\",\n    \"disclaimer\": \"Gross wholesale Day-Ahead benchmark spreads before round-trip efficiency losses or grid tariffs.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "heading": "Transports, pilot status, and data-hygiene guarantees",
+          "paragraphs": [
+            "The server manifest targets Model Context Protocol version `2025-03-26` across `stdio` and `streamable-http` transports. During V0 archival validation (`x-status: pilot-preview`), hosted MCP credentials are issued on request for pilot evaluation.",
+            "Every tool strictly queries corporate and physical grid infrastructure data with zero natural-person PII. Binding grid connection offers or commercial trading settlements always remain governed by official TSO/DSO studies and exchange clearing statements."
+          ],
+          "callout": "Test agent prompts immediately by loading /schemas/mcp-tools.json alongside the public V0 dataset (/data/sample_grid_v0.json)."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How is GridCarta's MCP server different from entsoemcp.com?",
+          "answer": "entsoemcp.com exposes raw ENTSO-E Transparency Platform wholesale series. GridCarta's MCP server combines French Capareseau S3REnR substation headroom, daily forward capacity and queue deltas, German MaStR (>= 1 MW) and French ODRE corporate BESS pipelines, and pre-computed 15-minute FR vs DE-LU Day-Ahead spreads."
+        },
+        {
+          "question": "Can any GridCarta MCP tool mutate external state or expose personal data?",
+          "answer": "No. All five tools are declared read-only (readOnlyHint: true, destructiveHint: false) and query strictly corporate and physical infrastructure records. German MaStR natural-person records are stripped prior to archival."
+        },
+        {
+          "question": "Does MCP here refer to Market Clearing Price?",
+          "answer": "No. While MCP denotes Market Clearing Price in European power exchanges, this page documents GridCarta's Model Context Protocol (MCP) server for AI agents such as Claude and Cursor."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "GridCarta REST API Documentation",
+          "href": "/api/",
+          "description": "OpenAPI 3.1 REST endpoints backing the same five infrastructure and market views."
+        },
+        {
+          "label": "Solution: Energy Quants and VPP",
+          "href": "/en/solutions/energy-quants-vpp/",
+          "description": "End-to-end comparison across European grid-data APIs, maps, and archives."
+        },
+        {
+          "label": "Guide: European Grid Hosting Capacity Data",
+          "href": "/en/guides/eu-grid-hosting-capacity-data/",
+          "description": "Detailed breakdown of EU TSO/DSO hosting capacity transparency across FR and DE."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOT-PREVIEW · MODEL CONTEXT PROTOCOL",
+        "heading": "Connect GridCarta MCP to your siting or research agent",
+        "copy": "Share your target AI client (Claude, Cursor, or internal agent framework) and FR/DE workflow to request pilot MCP credentials.",
+        "primary_label": "Request MCP pilot access",
+        "primary_href": "/?from=mcp#pilot-request-box",
+        "secondary_label": "Inspect the REST API contract",
+        "secondary_href": "/api/"
+      }
+    }
+  ]
+}

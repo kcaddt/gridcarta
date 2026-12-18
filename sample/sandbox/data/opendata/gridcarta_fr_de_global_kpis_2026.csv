@@ -1,0 +1,16 @@
+metric_code,country,value,unit,snapshot_date,source_id
+FR_SUBSTATIONS_TOTAL,FR,3116,substations,2026-12-18,capareseau_s3renr
+FR_S3RENR_RESERVED_MW,FR,72492.5,mw,2026-12-18,capareseau_s3renr
+FR_S3RENR_QUEUE_MW,FR,37696.34,mw,2026-12-18,capareseau_s3renr
+FR_S3RENR_REMAINING_MW,FR,25871.89,mw,2026-12-18,capareseau_s3renr
+FR_ODRE_STORAGE_MW,FR,1573.08,mw,2026-12-18,odre_storage
+DE_MASTR_BESS_OPERATING_MW,DE,5110.85,mw,2026-12-18,mastr_bess
+DE_MASTR_BESS_PLANNED_MW,DE,13655.13,mw,2026-12-18,mastr_bess
+DE_MASTR_BESS_TOTAL_PIPELINE_MW,DE,18765.98,mw,2026-12-18,mastr_bess
+FR_NEG_PRICE_HOURS_90D,FR,6.75,hours,2026-12-18,smard_da_prices
+DE_NEG_PRICE_HOURS_90D,DE,12.75,hours,2026-12-18,smard_da_prices
+FR_MEAN_2H_BESS_SPREAD_90D,FR,163.52,eur_per_mwh,2026-12-18,smard_da_prices
+DE_MEAN_2H_BESS_SPREAD_90D,DE,161.73,eur_per_mwh,2026-12-18,smard_da_prices
+FR_MEAN_4H_BESS_SPREAD_90D,FR,144.77,eur_per_mwh,2026-12-18,smard_da_prices
+DE_MEAN_4H_BESS_SPREAD_90D,DE,143.15,eur_per_mwh,2026-12-18,smard_da_prices
+DE_MINUS_FR_MEAN_SPREAD_90D,EU,12.74,eur_per_mwh,2026-12-18,smard_da_prices

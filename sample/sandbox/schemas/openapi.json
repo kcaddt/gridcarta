@@ -1,0 +1,1055 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "GridCarta European Grid, BESS Queue and Spread Intelligence API",
+    "version": "1.0.0",
+    "x-status": "pilot-preview",
+    "x-availability": "REST API, Parquet deliveries, and read-only MCP server access are available on request during pilot validation (https://gridcarta.com/#pilot-request-box).",
+    "summary": "OpenAPI 3.1.0 specification for harmonized French and German substation hosting capacity, daily archival deltas, corporate utility BESS pipelines (>= 1 MW), and 15-minute Day-Ahead spreads.",
+    "description": "GridCarta API v1 contract backed by GridNodeTelemetry v1 (https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json). All V0 feeds originate strictly from official open or public reuse registries: Capareseau (RTE, Enedis, ELD public reuse), ODRE (Licence Ouverte Etalab v2.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0, strictly corporate >= 1 MW with zero natural-person PII), and Bundesnetzagentur SMARD.de (CC BY 4.0). Optional Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing adapters activate on pilot credential provisioning. Informational pre-screening data only: binding connection offers require an official TSO or DSO technical study.",
+    "contact": {
+      "name": "GridCarta Engineering",
+      "url": "https://gridcarta.com/#pilot-request-box"
+    },
+    "license": {
+      "name": "Upstream Open Licenses (CC BY 4.0, DL-DE-BY-2.0, Etalab v2.0, Capareseau Public Reuse)",
+      "url": "https://gridcarta.com/sources"
+    }
+  },
+  "externalDocs": {
+    "description": "GridCarta REST API Documentation and GridNodeTelemetry v1 JSON Schema",
+    "url": "https://gridcarta.com/api/"
+  },
+  "servers": [
+    {
+      "url": "https://api.gridcarta.com",
+      "description": "GridCarta API v1 endpoint (pilot-preview; access issued on request via https://gridcarta.com/#pilot-request-box)"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Nodes",
+      "description": "Normalized French substations and German regional grid nodes combining hosting capacity, BESS pipelines, 90-day spreads, and provenance."
+    },
+    {
+      "name": "Deltas",
+      "description": "Point-in-time daily archival diff events tracking Capareseau headroom/queue changes and MaStR utility BESS transitions."
+    },
+    {
+      "name": "Market",
+      "description": "Deterministic 15-minute ISP Day-Ahead negative prices, 2h and 4h BESS arbitrage spreads, and DE-LU minus FR cross-border differentials."
+    },
+    {
+      "name": "Queues",
+      "description": "Corporate utility-scale (>= 1 MW) BESS assets and connection pipelines across German MaStR and French ODRE with zero natural-person PII."
+    }
+  ],
+  "paths": {
+    "/v1/nodes": {
+      "get": {
+        "operationId": "listGridNodes",
+        "tags": ["Nodes"],
+        "summary": "List and filter harmonized FR and DE grid nodes",
+        "description": "Returns a cursor-paginated list of GridNodeTelemetry v1 records across France (Capareseau substations) and Germany (regional MaStR utility BESS clusters), filterable by country, bidding zone, grid level, region, congestion tier, remaining available MW, and planned BESS capacity.",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "ISO 3166-1 alpha-2 country code within GridCarta V0 scope.",
+            "schema": {
+              "$ref": "#/components/schemas/CountryCode"
+            }
+          },
+          {
+            "name": "bidding_zone",
+            "in": "query",
+            "required": false,
+            "description": "Wholesale electricity bidding zone code.",
+            "schema": {
+              "$ref": "#/components/schemas/BiddingZone"
+            }
+          },
+          {
+            "name": "grid_level",
+            "in": "query",
+            "required": false,
+            "description": "Voltage tier classification (transmission EHV or distribution HV).",
+            "schema": {
+              "$ref": "#/components/schemas/GridLevel"
+            }
+          },
+          {
+            "name": "region_name",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive region or Bundesland filter (e.g. Hauts-de-France, Bayern, Schleswig-Holstein).",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "congestion_tier",
+            "in": "query",
+            "required": false,
+            "description": "Deterministic node congestion tier.",
+            "schema": {
+              "$ref": "#/components/schemas/CongestionTier"
+            }
+          },
+          {
+            "name": "min_available_mw",
+            "in": "query",
+            "required": false,
+            "description": "Minimum remaining available S3REnR hosting capacity in MW (applies to nodes with populated hosting_capacity).",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_planned_bess_mw",
+            "in": "query",
+            "required": false,
+            "description": "Minimum planned utility-scale BESS pipeline in MW at the node.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Substring search against node_id, node_name, operator_name, or s3renr_zone.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of nodes returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Opaque cursor returned by the previous response for pagination.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cursor-paginated list of matching grid nodes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodesListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/nodes/{node_id}": {
+      "get": {
+        "operationId": "getGridNodeById",
+        "tags": ["Nodes"],
+        "summary": "Retrieve full telemetry dossier for a single grid node",
+        "description": "Returns the complete GridNodeTelemetry v1 record for one canonical GridCarta node_id (such as FR-POSTE-AVELIN or DE-AGS-01051), including nullable Capareseau S3REnR hosting capacity, corporate utility BESS fleet, rolling 90-day 15-minute spreads, observed archival deltas, and upstream provenance.",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "description": "Canonical GridCarta node identifier.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": "FR-POSTE-AVELIN"
+          },
+          {
+            "name": "include_recent_events",
+            "in": "query",
+            "required": false,
+            "description": "Include reverse-chronological observed_deltas.recent_events array.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Complete GridNodeTelemetry v1 record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NodeDetailResponse"
+                },
+                "example": {
+                  "data": {
+                    "schema_version": "1.0.0",
+                    "node_id": "FR-POSTE-AVELIN",
+                    "node_name": "AVELIN",
+                    "country": "FR",
+                    "bidding_zone": "FR",
+                    "grid_level": "TSO_EHV",
+                    "voltage_kv": 400,
+                    "operator_name": "RTE",
+                    "region_name": "Hauts-de-France",
+                    "coordinates": {
+                      "lat": 50.5412,
+                      "lon": 3.0814,
+                      "precision": "MUNICIPALITY_CENTROID"
+                    },
+                    "hosting_capacity": {
+                      "s3renr_zone": "Hauts-de-France",
+                      "reserved_capacity_mw": 269.0,
+                      "remaining_allocatable_mw": 42.5,
+                      "queue_s3renr_mw": 118.0,
+                      "remaining_available_mw": 42.5,
+                      "fill_rate_pct": 84.2,
+                      "quote_part_keur_mw": 52.4,
+                      "planned_works_note": null,
+                      "capareseau_updated_date": "2026-12-18"
+                    },
+                    "storage_pipeline": {
+                      "operating_bess_mw": 24.0,
+                      "planned_bess_mw": 40.0,
+                      "operating_bess_count": 2,
+                      "planned_bess_count": 1,
+                      "yoy_storage_delta_mw": null,
+                      "congestion_tier": "HIGH"
+                    },
+                    "market_signals_90d": {
+                      "window_start_utc": "2026-09-19T00:00:00Z",
+                      "window_end_utc": "2026-12-18T00:00:00Z",
+                      "isp_minutes": 15,
+                      "negative_price_intervals_count": 274,
+                      "negative_price_hours": 68.5,
+                      "min_price_eur_mwh": -42.1,
+                      "max_price_eur_mwh": 198.4,
+                      "mean_daily_2h_bess_spread_eur_mwh": 94.2,
+                      "mean_daily_4h_bess_spread_eur_mwh": 76.8,
+                      "de_minus_fr_mean_spread_eur_mwh": 18.4
+                    },
+                    "observed_deltas": {
+                      "days_tracked": 1,
+                      "first_snapshot_utc": "2026-12-18T06:15:00Z",
+                      "latest_snapshot_utc": "2026-12-18T06:15:00Z",
+                      "recent_events": []
+                    },
+                    "top_bess_assets": [
+                      {
+                        "asset_id": "ODRE-STG-EXAMPLE-01",
+                        "asset_name": "BESS AVELIN NORD",
+                        "operator_entity_name": "EXEMPLE STOCKAGE HAUTS-DE-FRANCE SAS",
+                        "power_mw": 16.0,
+                        "energy_mwh": 32.0,
+                        "status": "OPERATING",
+                        "commissioning_date": "2025-06-15",
+                        "source_system": "ODRE"
+                      }
+                    ],
+                    "provenance": {
+                      "generated_at_utc": "2026-12-18T06:20:00Z",
+                      "sources": [
+                        {
+                          "source_id": "capareseau_s3renr",
+                          "dataset_name": "Capareseau S3REnR National Substation Snapshot",
+                          "publisher": "RTE / Enedis / ELD",
+                          "source_url": "https://www.capareseau.fr/",
+                          "license": "Capareseau Public Reuse",
+                          "fetched_at_utc": "2026-12-18T06:15:00Z",
+                          "attribution_text": "Capareseau (RTE, Enedis, ELD)",
+                          "archive_key": "bronze/capareseau/2026-12-18/national.csv.gz"
+                        },
+                        {
+                          "source_id": "smard_da_prices",
+                          "dataset_name": "SMARD 15-Minute Day-Ahead Wholesale Prices (FR and DE-LU)",
+                          "publisher": "Bundesnetzagentur | SMARD.de",
+                          "source_url": "https://www.smard.de/",
+                          "license": "CC BY 4.0",
+                          "fetched_at_utc": "2026-12-18T06:16:00Z",
+                          "attribution_text": "Bundesnetzagentur | SMARD.de (CC BY 4.0)",
+                          "archive_key": "bronze/smard/2026-12-18/prices_quarterhour.json.gz"
+                        }
+                      ]
+                    }
+                  },
+                  "meta": {
+                    "api_version": "v1",
+                    "status": "pilot-preview",
+                    "schema_url": "https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json",
+                    "disclaimer": "Informational pre-screening data derived from public registries. Binding connection capacity requires an official TSO or DSO study."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/deltas": {
+      "get": {
+        "operationId": "listCapacityDeltas",
+        "tags": ["Deltas"],
+        "summary": "List point-in-time daily hosting-capacity and BESS pipeline deltas",
+        "description": "Returns reverse-chronological structural change events detected between archived daily snapshots of French Capareseau substations and German MaStR corporate utility BESS registries (accumulated forward from archival t0 launch).",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Filter delta events by country.",
+            "schema": {
+              "$ref": "#/components/schemas/CountryCode"
+            }
+          },
+          {
+            "name": "node_id",
+            "in": "query",
+            "required": false,
+            "description": "Filter delta events to one canonical node_id.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "description": "Filter by normalized delta event type.",
+            "schema": {
+              "$ref": "#/components/schemas/DeltaEventType"
+            }
+          },
+          {
+            "name": "since_utc",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive lower bound UTC timestamp (RFC 3339).",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "min_abs_delta_mw",
+            "in": "query",
+            "required": false,
+            "description": "Minimum absolute capacity change magnitude in MW.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of delta events returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Opaque pagination cursor.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cursor-paginated feed of observed archival delta events.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeltasListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/market/spreads": {
+      "get": {
+        "operationId": "getMarketSpreads",
+        "tags": ["Market"],
+        "summary": "Compare FR and DE-LU 15-minute Day-Ahead negative prices and BESS spreads",
+        "description": "Computes rolling or date-bounded Day-Ahead market summaries and optional daily series for FR and DE-LU from native 15-minute SMARD data (CC BY 4.0), including negative-price intervals, 2-hour spreads (top 8 minus bottom 8 intervals), 4-hour spreads (top 16 minus bottom 16 intervals), and DE-LU minus FR mean differentials.",
+        "parameters": [
+          {
+            "name": "bidding_zone",
+            "in": "query",
+            "required": false,
+            "description": "Target bidding zone or BOTH for side-by-side FR vs DE-LU comparison.",
+            "schema": {
+              "type": "string",
+              "enum": ["FR", "DE-LU", "BOTH"],
+              "default": "BOTH"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive UTC start date (YYYY-MM-DD). Defaults to 90 days before end_date.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "description": "Inclusive UTC end date (YYYY-MM-DD). Defaults to latest archived UTC day.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "isp_minutes",
+            "in": "query",
+            "required": false,
+            "description": "Settlement interval resolution in minutes (15-minute native default).",
+            "schema": {
+              "type": "integer",
+              "enum": [15, 30, 60],
+              "default": 15
+            }
+          },
+          {
+            "name": "include_daily_series",
+            "in": "query",
+            "required": false,
+            "description": "Include per-UTC-day spread and negative-hour rows in addition to window summaries.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Window summaries and optional daily BESS spread time-series.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketSpreadsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/UnprocessableEntity"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/v1/queues/bess": {
+      "get": {
+        "operationId": "listBessPipeline",
+        "tags": ["Queues"],
+        "summary": "Screen corporate utility-scale (>= 1 MW) BESS assets and queues across FR and DE",
+        "description": "Returns cursor-paginated corporate utility-scale battery storage installations (strictly power_mw >= 1.0, zero natural-person PII) from German MaStR (DL-DE-BY-2.0) and French ODRE (Etalab v2.0), linked to their canonical GridCarta node_id.",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Filter BESS pipeline assets by country.",
+            "schema": {
+              "$ref": "#/components/schemas/CountryCode"
+            }
+          },
+          {
+            "name": "region_name",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive administrative region or Bundesland filter.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Operational lifecycle status of the corporate BESS asset.",
+            "schema": {
+              "$ref": "#/components/schemas/BessAssetStatus"
+            }
+          },
+          {
+            "name": "min_power_mw",
+            "in": "query",
+            "required": false,
+            "description": "Minimum net nominal electrical power in MW (hard floor 1.0 MW).",
+            "schema": {
+              "type": "number",
+              "minimum": 1.0,
+              "default": 1.0
+            }
+          },
+          {
+            "name": "source_system",
+            "in": "query",
+            "required": false,
+            "description": "Originating public registry filter (e.g. MASTR, ODRE, CAPARESEAU).",
+            "schema": {
+              "type": "string",
+              "enum": ["MASTR", "ODRE", "CAPARESEAU"]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of BESS assets returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Opaque pagination cursor.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cursor-paginated corporate utility BESS asset pipeline.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BessQueueListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "GridCarta API Token",
+        "description": "Bearer token issued on request during pilot onboarding."
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid query parameter, date format, or enum value.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing, expired, or invalid Bearer API token.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Requested grid node_id was not found in the archived catalog.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "UnprocessableEntity": {
+        "description": "Syntactically valid parameters violating domain rules (e.g. start_date after end_date).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Request quota exceeded for this API token.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "CountryCode": {
+        "type": "string",
+        "enum": ["FR", "DE"]
+      },
+      "BiddingZone": {
+        "type": "string",
+        "enum": ["FR", "DE-LU"]
+      },
+      "GridLevel": {
+        "type": "string",
+        "enum": ["TSO_EHV", "DSO_HV"]
+      },
+      "CoordinatePrecision": {
+        "type": "string",
+        "enum": [
+          "EXACT_SUBSTATION",
+          "MUNICIPALITY_CENTROID",
+          "DISTRICT_CENTROID",
+          "REGION_CENTROID",
+          "UNKNOWN"
+        ]
+      },
+      "CongestionTier": {
+        "type": "string",
+        "enum": ["CRITICAL", "HIGH", "MODERATE", "LOW", "UNKNOWN"]
+      },
+      "BessAssetStatus": {
+        "type": "string",
+        "enum": ["OPERATING", "PLANNED", "UNDER_CONSTRUCTION", "DECOMMISSIONED", "UNKNOWN"]
+      },
+      "SourceLicense": {
+        "type": "string",
+        "enum": ["CC BY 4.0", "DL-DE-BY-2.0", "Etalab v2.0", "Capareseau Public Reuse"]
+      },
+      "DeltaEventType": {
+        "type": "string",
+        "enum": [
+          "HEADROOM_CHANGE",
+          "QUEUE_CHANGE",
+          "FILL_RATE_CHANGE",
+          "QUOTE_PART_CHANGE",
+          "WORKS_UPDATED",
+          "SUBSTATION_ADDED",
+          "SUBSTATION_REMOVED",
+          "STATUS_TRANSITION",
+          "CAPACITY_CHANGE",
+          "NEW_PLANNED_BESS",
+          "UNIT_REMOVED",
+          "CAPACITY_INCREASED",
+          "CAPACITY_DECREASED",
+          "QUEUE_SURGE",
+          "QUEUE_DROP",
+          "BESS_UNIT_ADDED",
+          "BESS_STATUS_CHANGE",
+          "SNAPSHOT_BASELINE",
+          "OTHER"
+        ]
+      },
+      "Coordinates": {
+        "type": "object",
+        "required": ["lat", "lon", "precision"],
+        "properties": {
+          "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+          "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+          "precision": { "$ref": "#/components/schemas/CoordinatePrecision" }
+        }
+      },
+      "HostingCapacity": {
+        "type": ["object", "null"],
+        "description": "Nullable Capareseau S3REnR substation hosting capacity snapshot (null for nodes without a published national headroom feed).",
+        "properties": {
+          "s3renr_zone": { "type": ["string", "null"] },
+          "reserved_capacity_mw": { "type": ["number", "null"], "minimum": 0 },
+          "remaining_allocatable_mw": { "type": ["number", "null"] },
+          "queue_s3renr_mw": { "type": ["number", "null"], "minimum": 0 },
+          "remaining_available_mw": { "type": ["number", "null"] },
+          "fill_rate_pct": { "type": ["number", "null"], "minimum": 0 },
+          "quote_part_keur_mw": { "type": ["number", "null"], "minimum": 0 },
+          "planned_works_note": { "type": ["string", "null"] },
+          "capareseau_updated_date": { "type": ["string", "null"], "format": "date" }
+        }
+      },
+      "StoragePipeline": {
+        "type": "object",
+        "required": [
+          "operating_bess_mw",
+          "planned_bess_mw",
+          "operating_bess_count",
+          "planned_bess_count",
+          "yoy_storage_delta_mw",
+          "congestion_tier"
+        ],
+        "properties": {
+          "operating_bess_mw": { "type": "number", "minimum": 0 },
+          "planned_bess_mw": { "type": "number", "minimum": 0 },
+          "operating_bess_count": { "type": "integer", "minimum": 0 },
+          "planned_bess_count": { "type": "integer", "minimum": 0 },
+          "yoy_storage_delta_mw": { "type": ["number", "null"] },
+          "congestion_tier": { "$ref": "#/components/schemas/CongestionTier" }
+        }
+      },
+      "MarketSignals90d": {
+        "type": "object",
+        "required": [
+          "window_start_utc",
+          "window_end_utc",
+          "isp_minutes",
+          "negative_price_intervals_count",
+          "negative_price_hours",
+          "min_price_eur_mwh",
+          "max_price_eur_mwh",
+          "mean_daily_2h_bess_spread_eur_mwh",
+          "mean_daily_4h_bess_spread_eur_mwh",
+          "de_minus_fr_mean_spread_eur_mwh"
+        ],
+        "properties": {
+          "window_start_utc": { "type": "string", "format": "date-time" },
+          "window_end_utc": { "type": "string", "format": "date-time" },
+          "isp_minutes": { "type": "integer", "enum": [15, 30, 60] },
+          "negative_price_intervals_count": { "type": "integer", "minimum": 0 },
+          "negative_price_hours": { "type": "number", "minimum": 0 },
+          "min_price_eur_mwh": { "type": ["number", "null"] },
+          "max_price_eur_mwh": { "type": ["number", "null"] },
+          "mean_daily_2h_bess_spread_eur_mwh": { "type": ["number", "null"] },
+          "mean_daily_4h_bess_spread_eur_mwh": { "type": ["number", "null"] },
+          "de_minus_fr_mean_spread_eur_mwh": { "type": ["number", "null"] }
+        }
+      },
+      "DeltaEvent": {
+        "type": "object",
+        "required": ["event_utc", "event_type", "field", "summary"],
+        "properties": {
+          "node_id": { "type": "string" },
+          "country": { "$ref": "#/components/schemas/CountryCode" },
+          "event_utc": { "type": "string", "format": "date-time" },
+          "event_type": { "$ref": "#/components/schemas/DeltaEventType" },
+          "field": { "type": "string", "minLength": 1 },
+          "previous_value": { "type": ["number", "string", "boolean", "null"] },
+          "current_value": { "type": ["number", "string", "boolean", "null"] },
+          "delta_mw": { "type": ["number", "null"] },
+          "summary": { "type": "string", "minLength": 1 }
+        }
+      },
+      "ObservedDeltas": {
+        "type": "object",
+        "required": ["days_tracked", "first_snapshot_utc", "latest_snapshot_utc", "recent_events"],
+        "properties": {
+          "days_tracked": { "type": "integer", "minimum": 0 },
+          "first_snapshot_utc": { "type": ["string", "null"], "format": "date-time" },
+          "latest_snapshot_utc": { "type": ["string", "null"], "format": "date-time" },
+          "recent_events": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DeltaEvent" }
+          }
+        }
+      },
+      "BessAsset": {
+        "type": "object",
+        "required": ["asset_id", "power_mw", "status", "source_system"],
+        "properties": {
+          "node_id": { "type": ["string", "null"] },
+          "country": { "$ref": "#/components/schemas/CountryCode" },
+          "region_name": { "type": ["string", "null"] },
+          "asset_id": { "type": "string", "minLength": 1 },
+          "asset_name": { "type": ["string", "null"] },
+          "operator_entity_name": { "type": ["string", "null"] },
+          "power_mw": { "type": "number", "minimum": 1.0 },
+          "energy_mwh": { "type": ["number", "null"], "minimum": 0 },
+          "status": { "$ref": "#/components/schemas/BessAssetStatus" },
+          "commissioning_date": { "type": ["string", "null"], "format": "date" },
+          "source_system": { "type": "string", "minLength": 1 }
+        }
+      },
+      "ProvenanceSource": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "dataset_name",
+          "publisher",
+          "source_url",
+          "license",
+          "fetched_at_utc"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "dataset_name": { "type": "string", "minLength": 1 },
+          "publisher": { "type": "string", "minLength": 1 },
+          "source_url": { "type": "string", "format": "uri" },
+          "license": { "$ref": "#/components/schemas/SourceLicense" },
+          "fetched_at_utc": { "type": "string", "format": "date-time" },
+          "attribution_text": { "type": ["string", "null"] },
+          "archive_key": { "type": ["string", "null"] }
+        }
+      },
+      "Provenance": {
+        "type": "object",
+        "required": ["sources"],
+        "properties": {
+          "generated_at_utc": { "type": ["string", "null"], "format": "date-time" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/components/schemas/ProvenanceSource" }
+          }
+        }
+      },
+      "GridNodeTelemetry": {
+        "type": "object",
+        "x-canonical-schema-url": "https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json",
+        "required": [
+          "node_id",
+          "country",
+          "bidding_zone",
+          "grid_level",
+          "operator_name",
+          "region_name",
+          "coordinates",
+          "hosting_capacity",
+          "storage_pipeline",
+          "market_signals_90d",
+          "observed_deltas",
+          "top_bess_assets",
+          "provenance"
+        ],
+        "properties": {
+          "schema_version": { "type": "string", "default": "1.0.0" },
+          "node_id": { "type": "string", "minLength": 1 },
+          "node_name": { "type": ["string", "null"] },
+          "country": { "$ref": "#/components/schemas/CountryCode" },
+          "bidding_zone": { "$ref": "#/components/schemas/BiddingZone" },
+          "grid_level": { "$ref": "#/components/schemas/GridLevel" },
+          "voltage_kv": { "type": ["number", "null"], "minimum": 0 },
+          "operator_name": { "type": "string", "minLength": 1 },
+          "region_name": { "type": "string", "minLength": 1 },
+          "coordinates": { "$ref": "#/components/schemas/Coordinates" },
+          "hosting_capacity": { "$ref": "#/components/schemas/HostingCapacity" },
+          "storage_pipeline": { "$ref": "#/components/schemas/StoragePipeline" },
+          "market_signals_90d": { "$ref": "#/components/schemas/MarketSignals90d" },
+          "observed_deltas": { "$ref": "#/components/schemas/ObservedDeltas" },
+          "top_bess_assets": {
+            "type": "array",
+            "maxItems": 8,
+            "items": { "$ref": "#/components/schemas/BessAsset" }
+          },
+          "provenance": { "$ref": "#/components/schemas/Provenance" }
+        }
+      },
+      "DailyBessSpread": {
+        "type": "object",
+        "required": [
+          "date_utc",
+          "bidding_zone",
+          "intervals_count",
+          "negative_intervals_count",
+          "negative_hours",
+          "min_eur_mwh",
+          "max_eur_mwh",
+          "mean_eur_mwh",
+          "spread_2h_eur_mwh",
+          "spread_4h_eur_mwh"
+        ],
+        "properties": {
+          "date_utc": { "type": "string", "format": "date" },
+          "bidding_zone": { "$ref": "#/components/schemas/BiddingZone" },
+          "intervals_count": { "type": "integer", "minimum": 1 },
+          "negative_intervals_count": { "type": "integer", "minimum": 0 },
+          "negative_hours": { "type": "number", "minimum": 0 },
+          "min_eur_mwh": { "type": "number" },
+          "max_eur_mwh": { "type": "number" },
+          "mean_eur_mwh": { "type": "number" },
+          "spread_2h_eur_mwh": { "type": ["number", "null"] },
+          "spread_4h_eur_mwh": { "type": ["number", "null"] }
+        }
+      },
+      "ResponseMeta": {
+        "type": "object",
+        "required": ["api_version", "status", "schema_url", "disclaimer"],
+        "properties": {
+          "api_version": { "type": "string", "const": "v1" },
+          "status": { "type": "string", "const": "pilot-preview" },
+          "schema_url": { "type": "string", "format": "uri" },
+          "disclaimer": { "type": "string" }
+        }
+      },
+      "PageInfo": {
+        "type": "object",
+        "required": ["returned_count", "next_cursor"],
+        "properties": {
+          "total_matched": { "type": ["integer", "null"], "minimum": 0 },
+          "returned_count": { "type": "integer", "minimum": 0 },
+          "next_cursor": { "type": ["string", "null"] }
+        }
+      },
+      "NodesListResponse": {
+        "type": "object",
+        "required": ["data", "page", "meta"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/GridNodeTelemetry" }
+          },
+          "page": { "$ref": "#/components/schemas/PageInfo" },
+          "meta": { "$ref": "#/components/schemas/ResponseMeta" }
+        }
+      },
+      "NodeDetailResponse": {
+        "type": "object",
+        "required": ["data", "meta"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/GridNodeTelemetry" },
+          "meta": { "$ref": "#/components/schemas/ResponseMeta" }
+        }
+      },
+      "DeltasListResponse": {
+        "type": "object",
+        "required": ["data", "page", "meta"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DeltaEvent" }
+          },
+          "page": { "$ref": "#/components/schemas/PageInfo" },
+          "meta": { "$ref": "#/components/schemas/ResponseMeta" }
+        }
+      },
+      "MarketSpreadsResponse": {
+        "type": "object",
+        "required": ["summaries", "meta"],
+        "properties": {
+          "summaries": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/components/schemas/MarketSignals90d" }
+          },
+          "daily_series": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/DailyBessSpread" }
+          },
+          "provenance": { "$ref": "#/components/schemas/Provenance" },
+          "meta": { "$ref": "#/components/schemas/ResponseMeta" }
+        }
+      },
+      "BessQueueListResponse": {
+        "type": "object",
+        "required": ["data", "page", "meta"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/BessAsset" }
+          },
+          "page": { "$ref": "#/components/schemas/PageInfo" },
+          "meta": { "$ref": "#/components/schemas/ResponseMeta" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "request_id": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

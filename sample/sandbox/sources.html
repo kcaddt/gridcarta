@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Official upstream grid data sources, open reuse licenses (CC BY 4.0, DL-DE-BY-2.0, Etalab v2.0, Capareseau), FR vs DE granularity disclosure, and hosting for GridCarta."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#102a43" />
+    <link rel="canonical" href="https://gridcarta.com/sources" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Sources and Licenses · GRIDCARTA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="./">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="./">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="legal-main">
+      <div class="container legal-container">
+        <p class="eyebrow">PROVENANCE AND OPEN DATA LICENSES</p>
+        <h1 class="legal-title">Official Sources and Licenses</h1>
+        <p class="legal-lead">
+          Every GridCarta substation record, storage pipeline aggregate, and 15-minute wholesale
+          market metric is derived strictly from official European grid and regulatory publications
+          with explicit provenance and open-license attribution.
+        </p>
+
+        <article class="legal-article">
+          <section class="legal-section">
+            <h2>1. Upstream Official Data Sources and Attribution</h2>
+            <p>
+              <strong>Caparéseau (France — RTE, Enedis, and Local Distribution Operators / ELD):</strong>
+              French HTB/HTA substation S3REnR hosting capacity, connection queues, fill rates,
+              quote-part contribution fees, planned grid works, and substation coordinates are
+              sourced from
+              <a
+                class="legal-inline-link"
+                href="https://www.capareseau.fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >capareseau.fr</a
+              >
+              and reused under <strong>Caparéseau Public Reuse</strong> terms with attribution to
+              RTE, Enedis, and French ELD/GRD operators.
+            </p>
+            <p>
+              <strong>ODRÉ — Open Data Réseaux Énergies (France — RTE and Grid Operators):</strong>
+              The French National Registry of Electricity Production and Storage Installations
+              (<code>registre-national-installation-production-stockage-electricite-agrege</code>)
+              and renewable connection queue tracking (<code>suivi-projet-raccordement-enr</code>)
+              are sourced from
+              <a
+                class="legal-inline-link"
+                href="https://odre.opendatasoft.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >odre.opendatasoft.com</a
+              >
+              under
+              <a
+                class="legal-inline-link"
+                href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Licence Ouverte / Open Licence Etalab v2.0</a
+              >.
+            </p>
+            <p>
+              <strong>Bundesnetzagentur | SMARD.de (Germany and France):</strong> Native 15-minute
+              (<code>quarterhour</code>) day-ahead wholesale prices (<code>DE-LU</code> and
+              <code>FR</code>), load, onshore wind, offshore wind, and solar generation series are
+              sourced from
+              <a
+                class="legal-inline-link"
+                href="https://www.smard.de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SMARD.de</a
+              >
+              (Bundesnetzagentur) and reused under
+              <a
+                class="legal-inline-link"
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Creative Commons Attribution 4.0 International (CC BY 4.0)</a
+              >, attributed to <strong>Bundesnetzagentur | SMARD.de</strong>.
+            </p>
+            <p>
+              <strong>Bundesnetzagentur Marktstammdatenregister — MaStR (Germany):</strong>
+              German utility-scale operating and planned battery energy storage installations
+              (<code>&gt;= 1.0 MW</code> net nominal capacity) are sourced from
+              <a
+                class="legal-inline-link"
+                href="https://www.marktstammdatenregister.de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >marktstammdatenregister.de</a
+              >
+              under
+              <a
+                class="legal-inline-link"
+                href="https://www.govdata.de/dl-de/by-2-0"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Data Licence Germany – Attribution – Version 2.0 (DL-DE-BY-2.0)</a
+              >. All records linked to natural persons
+              (<code>AnlagenbetreiberPersonenArt == 518</code> or masked natural-person entries)
+              are strictly excluded at ingestion.
+            </p>
+            <p>
+              <strong>Netztransparenz and ENTSO-E Transparency Platform (Optional Credentialed Feeds):</strong>
+              When activated in the archival pipeline, German four-TSO
+              <strong>Redispatch 2.0</strong> curtailment feeds from
+              <a
+                class="legal-inline-link"
+                href="https://www.netztransparenz.de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >netztransparenz.de</a
+              >
+              (50Hertz, Amprion, TenneT, TransnetBW) and balancing reserve (<code>aFRR</code> /
+              <code>mFRR</code>) telemetry from the
+              <a
+                class="legal-inline-link"
+                href="https://transparency.entsoe.eu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >ENTSO-E Transparency Platform</a
+              >
+              are ingested strictly under their respective public reuse and CC BY 4.0 terms.
+            </p>
+            <p>
+              <strong>Cartographic Basemap:</strong> Interactive map views use
+              <strong>OpenStreetMap</strong> contributors data (ODbL) rendered via
+              <strong>CARTO Positron</strong> light basemap tiles.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>2. Granularity Disclosure: France vs. Germany</h2>
+            <p>
+              European grid transparency varies materially by country, and GridCarta preserves
+              those structural boundaries explicitly rather than fabricating missing fields:
+            </p>
+            <p>
+              <strong>France (Substation-Level Hosting Capacity):</strong> Through Caparéseau and
+              ODRÉ, France publishes unified substation-level (<code>poste source</code> HTB/HTA)
+              S3REnR hosting capacity, connection queue MW, fill ratios, quote-part fees, planned
+              reinforcement notes, and exact substation coordinates across roughly 2,200 to 3,100
+              nodes.
+            </p>
+            <p>
+              <strong>Germany (BESS Pipeline Clustering and Zonal Telemetry):</strong> Germany's
+              distribution grid spans approximately 800 to 850 regional distribution system
+              operators (DSOs) without a single federal substation headroom API. For Germany, V0
+              sets <code>hosting_capacity</code> to <code>null</code> where no official DSO feed is
+              ingested, exposes utility-scale (<code>&gt;= 1.0 MW</code>) corporate BESS clusters
+              from MaStR with explicit coordinate precision tags
+              (<code>EXACT_SUBSTATION</code>, <code>MUNICIPALITY_CENTROID</code>,
+              <code>DISTRICT_CENTROID</code>, or <code>REGION_CENTROID</code>), pairs them with
+              native 15-minute <code>DE-LU</code> vs. <code>FR</code> wholesale spread and negative
+              price signals from SMARD, and layers Redispatch 2.0 TSO curtailment feeds when
+              configured.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>3. Indicative Value and Non-Affiliation</h2>
+            <p>
+              GridCarta is an independent private data service and is not affiliated with, endorsed
+              by, or acting on behalf of RTE, Enedis, ODRÉ, Bundesnetzagentur, SMARD, MaStR,
+              50Hertz, Amprion, TenneT, TransnetBW, or ENTSO-E. Harmonized telemetry, 2h/4h spread
+              calculations, and daily delta logs are provided strictly for analytical screening and
+              pre-siting prioritization; <strong>only formal grid-connection studies and binding
+              offers issued by the competent TSO or DSO</strong> carry legal or contractual force.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>4. Hosting and Contact</h2>
+            <p>
+              The static web portal is hosted on <strong>Cloudflare, Inc.</strong> (101 Townsend St,
+              San Francisco, CA 94107, United States) via Cloudflare Workers Static Assets. For
+              source attribution questions, data correction notices, or pilot inquiries, please use
+              the <a class="legal-inline-link" href="./#pilot-request-box">pilot inquiry form</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources" aria-current="page">Sources and Licenses</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only — binding grid-connection quotes are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

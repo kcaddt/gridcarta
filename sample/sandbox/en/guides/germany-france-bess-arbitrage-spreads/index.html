@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA" />
+    <meta property="og:description" content="How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany." />
+    <meta property="og:url" content="https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA" />
+    <meta name="twitter:description" content="How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany." />
+    <link rel="canonical" href="https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/#page",
+      "url": "https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/",
+      "name": "Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA",
+      "headline": "Germany vs France BESS arbitrage spreads: 15-minute negative prices and revenue stacks",
+      "description": "How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Grid Observatory",
+          "item": "https://gridcarta.com/#sandbox"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DE vs FR BESS Spreads",
+          "item": "https://gridcarta.com/en/guides/germany-france-bess-arbitrage-spreads/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why are 2-hour BESS spreads higher than 4-hour spreads per MWh discharged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 2-hour battery concentrates its charging into the 8 deepest trough intervals and its discharging into the 8 sharpest evening peak intervals of the day. Extending to 4 hours (16 charge and 16 discharge intervals) captures lower-spread shoulder intervals, reducing the average EUR/MWh spread while increasing total daily MWh throughput and gross daily EUR/MW revenue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a gross Day-Ahead spread equal actual net BESS arbitrage revenue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Gross Day-Ahead spreads exclude AC-to-AC round-trip efficiency losses, grid tariffs, auxiliary loads, cycling degradation, and forecast error. Conversely, real-world BESS optimizers often stack intraday continuous trading, France's capacity mechanism, and ancillary services (FCR, aFRR) on top of Day-Ahead baselines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does GridCarta source FR and DE-LU Day-Ahead prices from SMARD rather than Energy-Charts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bundesnetzagentur SMARD publishes native 15-minute Day-Ahead series for both DE-LU and FR under an explicit CC BY 4.0 license with unauthenticated chunked JSON access and clear commercial reuse terms. By contrast, Fraunhofer Energy-Charts throttles public API clients at 2 requests per minute and restricts commercial reuse on select non-SMARD price feeds."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/#sandbox">Grid Observatory</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">DE vs FR BESS Spreads</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">MARKET ANALYSIS · EUROPEAN BESS ECONOMICS</p>
+          <h1 class="seo-title">Germany vs France BESS arbitrage spreads: 15-minute negative prices and revenue stacks</h1>
+          <p class="seo-lead">As frequency-containment reserves saturate across Western Europe, wholesale energy arbitrage has moved to the center of utility-scale battery investment cases. This guide documents deterministic 15-minute Day-Ahead spread methodology across FR and DE-LU using open SMARD data.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · FR + DE</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">161.73 EUR/MWh</span>
+            <span class="seo-kpi-label">Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in DE-LU (15-min SMARD)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">163.52 EUR/MWh</span>
+            <span class="seo-kpi-label">Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in FR (15-min SMARD)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">12.75 h / 6.75 h</span>
+            <span class="seo-kpi-label">Rolling 90-day negative Day-Ahead hours (DE-LU vs FR)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">+12.74 EUR/MWh</span>
+            <span class="seo-kpi-label">Rolling 90-day mean DE-LU minus FR wholesale price differential</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. Why negative electricity prices became structural in both France and Germany</h2>
+          <p>Negative wholesale electricity prices on EPEX SPOT are no longer isolated storm events. Rapid photovoltaic buildouts across both Germany and France create predictable midday surpluses between roughly 11:00 and 16:00 local time, especially during spring, summer, weekends, and public holidays when industrial load dips. Inflexible must-run generation, legacy support tariffs, and thermal ramp-cost constraints push day-ahead clearing prices below zero so generators avoid even higher shutdown penalties.</p>
+          <p>In France, where baseload nuclear generation historically moderated volatility, utility and distributed solar expansion combined with nuclear modulation limits drove a sharp jump in negative Day-Ahead hours through 2025 and into 2026, including extreme holiday troughs approaching the European day-ahead price floor. In Germany, wind surpluses in the North and solar peaks in the South keep negative-price frequency elevated alongside steep evening ramps when PV drops off and gas-fired peakers set the marginal clearing price.</p>
+          <p>Over GridCarta's latest rolling 90-day window ending 2026-12-18 (sourced from Bundesnetzagentur SMARD native 15-minute series under CC BY 4.0), DE-LU logged 12.75 equivalent negative hours (51 quarter-hour intervals) while FR logged 6.75 equivalent negative hours (27 quarter-hour intervals).</p>
+          <ul class="prose-list">
+            <li>Midday troughs plus evening thermal peaks create daily price curves directly monetizable by 2-hour and 4-hour lithium-iron-phosphate (LFP) batteries.</li>
+            <li>Cross-border coupling between DE-LU and FR links both markets, yet physical interconnector congestion sustains a measurable price differential (+12.74 EUR/MWh rolling 90-day DE-LU minus FR mean).</li>
+            <li>For solar asset owners, midday negative hours erode capture prices directly; for standalone or co-located BESS owners, those exact intervals lower charging cost or generate paid charging windows.</li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. The October 2025 15-minute ISP shift and why hourly averages understate BESS value</h2>
+          <p>On 25 October 2025, European Day-Ahead power auctions transitioned from 60-minute blocks to native 15-minute Imbalance Settlement Periods (ISP). That structural change immediately increased visible short-term price granularity around sunrise solar ramps, midday troughs, and steep evening sunset ramps.</p>
+          <p>Analysts who continue evaluating BESS arbitrage on 60-minute averages systematically smooth away intra-hour spikes and dips that a fast-responding battery captures in real dispatch. At the same time, statutory reporting rules still use hourly averages in specific contexts: under Germany's EEG section 51 and section 100 compensation rules, an hour counts as negative when the arithmetic mean of its four constituent quarter-hours falls below zero, whereas raw quarter-hour counts measure every individual 15-minute interval below zero.</p>
+          <p>GridCarta eliminates methodological ambiguity by storing native 15-minute UTC timestamps and reporting both negative_price_intervals_count (raw quarter-hours below 0 EUR/MWh) and negative_price_hours (exact interval count divided by 4) alongside deterministic daily spread metrics.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Rolling 90-day Day-Ahead metric (SMARD 15-min)</th><th>Germany / Luxembourg (DE-LU)</th><th>France (FR)</th><th>Arbitrage interpretation</th></tr></thead>
+              <tbody>
+              <tr><td>Negative 15-min intervals (&lt; 0 EUR/MWh)</td><td>51 intervals</td><td>27 intervals</td><td>Frequency of zero-cost or paid charging windows</td></tr>
+              <tr><td>Equivalent negative hours (intervals / 4)</td><td>12.75 hours</td><td>6.75 hours</td><td>Comparable to legacy hourly statistics on a uniform basis</td></tr>
+              <tr><td>Mean daily 2h BESS spread (top 8 minus bottom 8)</td><td>161.73 EUR/MWh</td><td>163.52 EUR/MWh</td><td>Gross single-cycle benchmark for 2-hour utility BESS</td></tr>
+              <tr><td>Mean daily 4h BESS spread (top 16 minus bottom 16)</td><td>143.15 EUR/MWh</td><td>144.77 EUR/MWh</td><td>Gross single-cycle benchmark for 4-hour duration BESS</td></tr>
+              <tr><td>Mean DE-LU minus FR wholesale differential</td><td>+12.74 EUR/MWh</td><td>Baseline zone</td><td>Structural thermal-vs-nuclear level gap across the border</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">3. Deterministic 2-hour and 4-hour BESS spread calculation</h2>
+          <p>Commercial revenue-forecast vendors frequently publish proprietary dispatch indices whose assumptions around cycling limits, intraday liquidity, and balancing-market capture cannot be audited externally. Before layering trading optimization assumptions, development and underwriting teams need a clean, reproducible wholesale baseline.</p>
+          <p>For every UTC calendar day with sufficient 15-minute settlement intervals, GridCarta sorts the day's clearing prices and computes the gross 2-hour spread as the arithmetic mean of the 8 highest 15-minute prices minus the arithmetic mean of the 8 lowest 15-minute prices. The 4-hour spread follows the exact same formula using the 16 highest minus 16 lowest intervals. Over the rolling 90-day window ending 2026-12-18, DE-LU averages 161.73 EUR/MWh (2h) and 143.15 EUR/MWh (4h), compared with 163.52 EUR/MWh (2h) and 144.77 EUR/MWh (4h) in FR.</p>
+          <p>These benchmarks intentionally represent gross Day-Ahead theoretical single-cycle spreads before round-trip efficiency losses (typically 84 to 88 percent AC-to-AC for modern LFP containers), auxiliary consumption, grid-access charges (such as German Netzentgelt rules or French TURPE), battery degradation, and intraday continuous trading uplift. Treating them as an auditable floor lets investment committees compare France and Germany cleanly across seasons.</p>
+          <aside class="callout-rail"><p>Revenue-stack shift: as FCR and aFRR capacity markets saturate with newly commissioned batteries across Germany (5,110.9 MW operating, 13,655.1 MW planned in MaStR) and France (1,573.1 MW operating in ODRE), merchant Day-Ahead and intraday arbitrage spreads represent a growing share of bankable BESS cash flows.</p></aside>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">4. Connecting wholesale spreads back to physical substation siting</h2>
+          <p>Because both France and Germany operate single national bidding zones (FR and DE-LU), every battery within a country settles Day-Ahead energy against the same zonal clearing price. Yet physical project returns diverge sharply by substation for three reasons: connection timeline (waiting 4 years behind a saturated S3REnR queue destroys IRR), connection capex (regional S3REnR quote-parts or custom Offre MOP works in France; transformer proximity in Germany), and local curtailment or Redispatch 2.0 exposure.</p>
+          <p>Combining rolling 15-minute SMARD spreads with French Capareseau substation headroom deltas and German MaStR corporate pipeline tracking bridges the gap between power-market analysts and physical grid-origination teams. For desks requiring automated frequency-reserve data, GridCarta also supports optional credential-gated ENTSO-E balancing (aFRR/mFRR) and Netztransparenz Redispatch 2.0 adapters in pilot deployments.</p>
+          <ul class="prose-list">
+            <li><a href="/api/">Inspect GridCarta REST API /v1/market/spreads endpoint</a></li>
+            <li><a href="/de/redispatch/">Read the German Redispatch 2.0 and curtailment guide (DE)</a></li>
+            <li><a href="/en/solutions/bess-developers/">Explore BESS developer solutions</a></li>
+          </ul>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Why are 2-hour BESS spreads higher than 4-hour spreads per MWh discharged?</summary>
+            <div class="faq-answer">
+              <p>A 2-hour battery concentrates its charging into the 8 deepest trough intervals and its discharging into the 8 sharpest evening peak intervals of the day. Extending to 4 hours (16 charge and 16 discharge intervals) captures lower-spread shoulder intervals, reducing the average EUR/MWh spread while increasing total daily MWh throughput and gross daily EUR/MW revenue.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Does a gross Day-Ahead spread equal actual net BESS arbitrage revenue?</summary>
+            <div class="faq-answer">
+              <p>No. Gross Day-Ahead spreads exclude AC-to-AC round-trip efficiency losses, grid tariffs, auxiliary loads, cycling degradation, and forecast error. Conversely, real-world BESS optimizers often stack intraday continuous trading, France's capacity mechanism, and ancillary services (FCR, aFRR) on top of Day-Ahead baselines.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why does GridCarta source FR and DE-LU Day-Ahead prices from SMARD rather than Energy-Charts?</summary>
+            <div class="faq-answer">
+              <p>Bundesnetzagentur SMARD publishes native 15-minute Day-Ahead series for both DE-LU and FR under an explicit CC BY 4.0 license with unauthenticated chunked JSON access and clear commercial reuse terms. By contrast, Fraunhofer Energy-Charts throttles public API clients at 2 requests per minute and restricts commercial reuse on select non-SMARD price feeds.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/solutions/energy-quants-vpp/">
+            <strong>Solution: Energy Quants and VPP</strong>
+            <span>Programmatic REST, JSON, and MCP access to 15-minute spreads and BESS pipelines.</span>
+          </a>
+          <a class="related-link-card" href="/de/redispatch/">
+            <strong>Guide (DE): Redispatch 2.0 Daten und Abregelung</strong>
+            <span>How German transmission congestion interacts with BESS siting and curtailment.</span>
+          </a>
+          <a class="related-link-card" href="/mcp/">
+            <strong>GridCarta MCP Server</strong>
+            <span>Call compare_bess_spreads directly from Claude or Cursor agents.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">15-MIN SPREAD TELEMETRY · FR AND DE-LU</p>
+            <h2>Pull daily 2h and 4h FR/DE BESS spreads via API or MCP</h2>
+            <p>Evaluate the rolling 90-day 15-minute dataset in our V0 sandbox or request pilot access for historical backfills since 2022.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=guide-bess-spreads#pilot-request-box">Request pilot spread feed</a>
+            <a class="btn-secondary" href="/api/">Inspect /v1/market/spreads spec</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

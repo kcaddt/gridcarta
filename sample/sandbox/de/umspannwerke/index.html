@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (&gt;= 1 MW) in Deutschland."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA" />
+    <meta property="og:description" content="Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (&gt;= 1 MW) in Deutschland." />
+    <meta property="og:url" content="https://gridcarta.com/de/umspannwerke/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA" />
+    <meta name="twitter:description" content="Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (&gt;= 1 MW) in Deutschland." />
+    <link rel="canonical" href="https://gridcarta.com/de/umspannwerke/" />
+    <link rel="alternate" hreflang="en" href="https://gridcarta.com/en/substations/" />
+    <link rel="alternate" hreflang="fr" href="https://gridcarta.com/fr/postes-sources/" />
+    <link rel="alternate" hreflang="de" href="https://gridcarta.com/de/umspannwerke/" />
+    <link rel="alternate" hreflang="x-default" href="https://gridcarta.com/en/substations/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://gridcarta.com/de/umspannwerke/#page",
+      "url": "https://gridcarta.com/de/umspannwerke/",
+      "name": "Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA",
+      "headline": "Umspannwerke und BESS-Netzanschluss in Deutschland: Standortsuche und MaStR-Großspeicher-Pipeline",
+      "description": "Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (>= 1 MW) in Deutschland.",
+      "inLanguage": "de-DE",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/de/umspannwerke/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Grid Observatory",
+          "item": "https://gridcarta.com/#sandbox"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Umspannwerke und BESS DE",
+          "item": "https://gridcarta.com/de/umspannwerke/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Gibt es eine offizielle API für freie Netzkapazitäten an allen deutschen Umspannwerken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Da die deutsche Stromverteilung auf vier Übertragungsnetzbetreiber und rund 850 Verteilnetzbetreiber aufgeteilt ist, existiert kein einheitliches bundesweites Open-Data-Register für freie Transformator-MW pro Umspannwerk. Verbindliche Kapazitätszusagen erfolgen erst über ein formelles Netzanschlussbegehren beim zuständigen Netzbetreiber."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie unterscheidet GridCarta Großspeicher von privaten Heimspeichern im MaStR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GridCarta filtert die MaStR-Stromspeicherdaten auf eine Mindestleistung von 1,0 MW (1.000 kW Nettonennleistung) für Einheiten in Betrieb und in Planung und verwirft sämtliche Einträge natürlicher Personen bereits vor der Speicherung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Rolle spielt der Abstand zum Umspannwerk beim Netzanschluss von Batteriespeichern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geringe Entfernungen (oft im Bereich bis rund 200 Meter) zu einem 110-kV- bis 380-kV-Umspannwerk senken die Kosten für die Kabeltrasse drastisch und können unter den gesetzlichen Voraussetzungen eine bauplanungsrechtliche Privilegierung im Außenbereich nach § 35 BauGB unterstützen."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Zurück zum Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Brotkrümelnavigation">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/#sandbox">Grid Observatory</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">Umspannwerke und BESS DE</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">STANDORTLEITFADEN · DEUTSCHLAND BESS</p>
+          <h1 class="seo-title">Umspannwerke und BESS-Netzanschluss in Deutschland: Standortsuche und MaStR-Großspeicher-Pipeline</h1>
+          <p class="seo-lead">Für Großbatteriespeicher in Deutschland entscheidet nicht mehr die Batterietechnik, sondern die freie Anschlusskapazität am Umspannwerk. Dieser Leitfaden erklärt die deutsche Netzstruktur, das Reifegradverfahren und wie die gefilterte MaStR-Pipeline (&gt;= 1 MW) Engpässe sichtbar macht.</p>
+          <div class="seo-meta-row">
+            <span>Stand <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Archiv 2026-12-18 · DE + FR</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">5,110.9 MW</span>
+            <span class="seo-kpi-label">Installierte gewerbliche Großspeicher-Leistung (&gt;= 1 MW) im MaStR-Archiv</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">Geplante gewerbliche Großspeicher-Pipeline (&gt;= 1 MW) im MaStR-Archiv</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">721</span>
+            <span class="seo-kpi-label">Geplante Großspeicher-Einheiten (&gt;= 1 MW, ohne natürliche Personen)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">161.73 EUR/MWh</span>
+            <span class="seo-kpi-label">Mittlerer 2h-Day-Ahead-Spread in DE-LU im rollierenden 90-Tage-Fenster</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. Warum die Nähe zum Umspannwerk den deutschen BESS-Markt dominiert</h2>
+          <p>Großbatteriespeicher (Standalone-BESS ab 1 MW bis deutlich über 100 MW) benötigen leistungsstarke Netzverknüpfungspunkte auf der Hoch- und Höchstspannungsebene (110 kV, 220 kV oder 380 kV), um hohe Lade- und Entladeleistungen verlustarm und ohne übermäßige Kabeltrassenkosten abzuwickeln. Grundstücke im unmittelbaren Umfeld bestehender Umspannwerke (häufig im Radius von rund 200 Metern) sind deshalb extrem knapp und stark umkämpft.</p>
+          <p>Zusätzlich spielt das Bauplanungsrecht eine Schlüsselrolle: Für Großspeicher im Außenbereich kann unter gesetzlichen Voraussetzungen eine Privilegierung nach § 35 BauGB in Umspannwerksnähe greifen, was Genehmigungszeiten gegenüber einem regulären Bebauungsplanverfahren deutlich verkürzen kann. Gleichzeitig übersteigt das Volumen der eingereichten Netzanschlussbegehren bei Übertragungs- und Verteilnetzbetreibern die real verfügbaren Schaltfelder und Transformatorreserven bei Weitem.</p>
+          <p>Um spekulative Warteschlangen-Blockaden abzubauen, setzen deutsche Übertragungsnetzbetreiber zunehmend auf das sogenannte Reifegradverfahren statt auf ein reines Windhundprinzip. Für Großanschlüsse (insbesondere ab 100 MW) müssen Projektentwickler konkrete Reifegradkriterien nachweisen sowie signifikante Bearbeitungsgebühren und Sicherheitsleistungen stellen.</p>
+          <ul class="prose-list">
+            <li>Standortfaktor Umspannwerk: kurze Anschlussleitung zu 110-kV- oder 380-kV-Schaltanlagen senkt Investitionskosten und Genehmigungsrisiken erheblich.</li>
+            <li>Flexible Netzanschlussvereinbarungen: zunehmend prüfen Netzbetreiber und Entwickler kappbare oder zeitlich steuerbare Anschlusskonzepte, wenn volle Dauerleistung im Umspannwerk nicht frei ist.</li>
+            <li>Warteschlangen-Reform: Reifegradprüfungen verdrängen unvorbereitete Flächenreservierungen zugunsten baureifer BESS- und Rechenzentrumsprojekte.</li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. Warum es in Deutschland keine zentrale Netzkapazitätskarte wie in Frankreich gibt</h2>
+          <p>Entwickler, die aus Frankreich die zentrale Plattform Caparéseau gewohnt sind, stellen beim Markteintritt in Deutschland schnell fest: Es existiert keine bundesweite öffentliche Datenbank mit tagesaktuellen freien Megawatt pro Umspannwerk. Ursache ist die dezentrale Netzstruktur aus vier Übertragungsnetzbetreibern (Amprion, TenneT, 50Hertz, TransnetBW) und rund 850 Verteilnetzbetreibern.</p>
+          <p>Einzelne Betreiber wie TransnetBW veröffentlichen interaktive Netzanschlusskarten mit Orientierungswerten, während OpenStreetMap-basierte Karten (etwa flosm) oder kommerzielle Kartentools (wie Gridscouter) physische Standorte von Umspannwerken und Leitungen darstellen. Eine verbindliche Aussage über die tatsächlich noch freie Anschlussleistung an einem konkreten Transformator erhalten Projektierer jedoch ausschließlich über eine formelle Netzanschlussanfrage (Netzanschlussbegehren) beim zuständigen Netzbetreiber.</p>
+          <p>Aus genau diesem Grund erfindet GridCarta keine synthetischen MW-Restkapazitäten für deutsche Umspannwerke. Im einheitlichen Datenmodell bleibt das Feld hosting_capacity für deutsche Netzknoten explizit null, während der Fokus auf belastbaren, amtlichen Wettbewerbs- und Marktdaten liegt: der gefilterten MaStR-Großspeicher-Pipeline und den 15-Minuten-SMARD-Preisspreads.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Prüfkriterium im BESS-Screening</th><th>Verfügbarkeit in Deutschland</th><th>Abbildung in GridCarta V0</th></tr></thead>
+              <tbody>
+              <tr><td>Physische Lage der Umspannwerke</td><td>OpenStreetMap, VDE-Karten und einzelne TSO/DSO-Karten</td><td>Regionale Netzknoten mit explizitem coordinates.precision-Enum</td></tr>
+              <tr><td>Verbindliche freie MW am Transformator</td><td>Kein bundesweites Open-Data-Register (~850 VNB)</td><td>hosting_capacity explizit null (keine erfundenen Schätzwerte)</td></tr>
+              <tr><td>Wettbewerbs-Pipeline (In Betrieb / In Planung)</td><td>Bundesnetzagentur Marktstammdatenregister (DL-DE-BY-2.0)</td><td>Gewerbliche BESS &gt;= 1 MW: 5,110.9 MW aktiv, 13,655.1 MW geplant</td></tr>
+              <tr><td>Veränderungen im Zeitverlauf (Deltas)</td><td>Im MaStR-Webportal nur als aktueller Zustand sichtbar</td><td>Tägliche Snapshot-Diffs: NEW_PLANNED_BESS, STATUS_TRANSITION, CAPACITY_CHANGE</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">3. Marktstammdatenregister (MaStR) sauber für Großspeicher &gt;= 1 MW filtern</h2>
+          <p>Das Marktstammdatenregister (MaStR) der Bundesnetzagentur ist die verbindliche amtliche Quelle für sämtliche Stromerzeugungs- und Speicheranlagen in Deutschland. Für professionelle Marktanalysen birgt der Rohdatenbestand jedoch zwei typische Fallstricke: Erstens machen Millionen privater Photovoltaik-Heimspeicher über 99 Prozent der Einträge aus, zweitens enthält das Register personenbezogene Einträge natürlicher Personen, deren Weiterverarbeitung im B2B-Umfeld unnötige DSGVO-Risiken erzeugt.</p>
+          <p>GridCarta filtert die MaStR-Datenquelle (Energieträger Speicher, Status In Betrieb und In Planung) strikt auf eine Nettonennleistung von mindestens 1.000 kW (1,0 MW) und schließt sämtliche Datensätze natürlicher Personen sowie personenbezogene Anrede- oder E-Mail-Muster vor der Archivierung vollständig aus. Das Ergebnis ist ein bereinigtes gewerbliches Großspeicher-Register mit aktuell 5,110.9 MW in Betrieb und 13,655.1 MW in Planung (721 geplante Einheiten) als Grundlage für regionale Wettbewerbsanalysen.</p>
+          <p>Durch die tägliche Archivierung erkennt der Diff-Mechanismus zudem sofort, sobald neue Großspeicher-Projekte im MaStR erscheinen (NEW_PLANNED_BESS), geplante Einheiten in Betrieb gehen (STATUS_TRANSITION) oder Nennleistungen angepasst werden (CAPACITY_CHANGE).</p>
+          <aside class="callout-rail"><p>Datenschutz- und Qualitätsregel: GridCarta verarbeitet für Deutschland ausschließlich juristische Personen und gewerbliche Großspeicher ab 1,0 MW (DL-DE-BY-2.0). Private Heimspeicher, Balkonkraftwerke und personenbezogene Betreibernamen werden bereits bei der Erfassung verworfen.</p></aside>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">4. Standortentscheidung für BESS und Rechenzentren im FR-DE-Vergleich</h2>
+          <p>Für europäische Entwickler und Infrastrukturfonds stellt sich zunehmend nicht nur die Frage, welches Umspannwerk innerhalb Deutschlands attraktiv ist, sondern wie sich Kapital allokieren lässt zwischen Deutschland (2h-Day-Ahead-Spread von 161.73 EUR/MWh und 12.75 negativen Stunden im 90-Tage-Fenster bei einer Preisdifferenz DE-LU minus FR von +12.74 EUR/MWh, jedoch stark zersplitterter DSO-Landschaft) und Frankreich (zentralisierte Caparéseau-Transparenz über 3,116 Postes Sources bei einem 2h-Spread von 163.52 EUR/MWh und 6.75 negativen Stunden).</p>
+          <p>Mit einem einheitlichen JSON-Schema für beide Märkte können Teams ihre Standort-Pipelines automatisiert gegen reale Marktspreads und regionale Wettbewerbsdichte spiegeln, bevor aufwendige Netzanschlussverträge und Gutachten beauftragt werden.</p>
+          <ul class="prose-list">
+            <li><a href="/de/redispatch/">Leitfaden (DE): Redispatch 2.0 Daten und Abregelung</a></li>
+            <li><a href="/fr/postes-sources/">Leitfaden (FR): Französische Postes Sources und Caparéseau S3REnR</a></li>
+            <li><a href="/mcp/">GridCarta MCP-Server für KI-gestützte Standortanalyse</a></li>
+          </ul>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Regionale MaStR-Großspeicher-Hubs nach Bundesland</h2>
+          <p>Aggregierte regionale Auswertungen für Bundesländer mit mindestens 5 erfassten Netzknoten im V0-Datensatz (Indexierung ab 8 Knoten).</p>
+          <div class="hub-card-grid">
+            <a class="hub-card" href="/de/umspannwerke/bayern/">
+              <span class="hub-card-eyebrow">21 NETZKNOTEN</span>
+              <span class="hub-card-title">Bayern</span>
+              <span class="hub-card-meta">Geplant: 1,421 MW · Aktiv: 691 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/nordrhein-westfalen/">
+              <span class="hub-card-eyebrow">11 NETZKNOTEN</span>
+              <span class="hub-card-title">Nordrhein-Westfalen</span>
+              <span class="hub-card-meta">Geplant: 1,338 MW · Aktiv: 619 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/niedersachsen/">
+              <span class="hub-card-eyebrow">8 NETZKNOTEN</span>
+              <span class="hub-card-title">Niedersachsen</span>
+              <span class="hub-card-meta">Geplant: 323 MW · Aktiv: 372 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/brandenburg/">
+              <span class="hub-card-eyebrow">7 NETZKNOTEN</span>
+              <span class="hub-card-title">Brandenburg</span>
+              <span class="hub-card-meta">Geplant: 2,488 MW · Aktiv: 336 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/sachsen/">
+              <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
+              <span class="hub-card-title">Sachsen</span>
+              <span class="hub-card-meta">Geplant: 2,915 MW · Aktiv: 314 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/sachsen-anhalt/">
+              <span class="hub-card-eyebrow">5 NETZKNOTEN</span>
+              <span class="hub-card-title">Sachsen-Anhalt</span>
+              <span class="hub-card-meta">Geplant: 634 MW · Aktiv: 449 MW</span>
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Häufige Fragen</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Gibt es eine offizielle API für freie Netzkapazitäten an allen deutschen Umspannwerken?</summary>
+            <div class="faq-answer">
+              <p>Nein. Da die deutsche Stromverteilung auf vier Übertragungsnetzbetreiber und rund 850 Verteilnetzbetreiber aufgeteilt ist, existiert kein einheitliches bundesweites Open-Data-Register für freie Transformator-MW pro Umspannwerk. Verbindliche Kapazitätszusagen erfolgen erst über ein formelles Netzanschlussbegehren beim zuständigen Netzbetreiber.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Wie unterscheidet GridCarta Großspeicher von privaten Heimspeichern im MaStR?</summary>
+            <div class="faq-answer">
+              <p>GridCarta filtert die MaStR-Stromspeicherdaten auf eine Mindestleistung von 1,0 MW (1.000 kW Nettonennleistung) für Einheiten in Betrieb und in Planung und verwirft sämtliche Einträge natürlicher Personen bereits vor der Speicherung.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Welche Rolle spielt der Abstand zum Umspannwerk beim Netzanschluss von Batteriespeichern?</summary>
+            <div class="faq-answer">
+              <p>Geringe Entfernungen (oft im Bereich bis rund 200 Meter) zu einem 110-kV- bis 380-kV-Umspannwerk senken die Kosten für die Kabeltrasse drastisch und können unter den gesetzlichen Voraussetzungen eine bauplanungsrechtliche Privilegierung im Außenbereich nach § 35 BauGB unterstützen.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Weiterführende Ressourcen</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/de/redispatch/">
+            <strong>Leitfaden (DE): Redispatch 2.0 Daten</strong>
+            <span>Engpassmanagement nach § 13a EnWG, Netztransparenz-API und Abregelung.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/bess-developers/">
+            <strong>Lösung: BESS Developers (EN)</strong>
+            <span>Standortscreening für Batteriespeicher in Frankreich und Deutschland.</span>
+          </a>
+          <a class="related-link-card" href="/api/">
+            <strong>GridCarta REST-API (/v1/queues/bess)</strong>
+            <span>Programmatischer Zugriff auf die bereinigte gewerbliche BESS-Pipeline.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">PILOTZUGANG · DEUTSCHE BESS-PIPELINE</p>
+            <h2>MaStR-Großspeicher-Deltas und DE-LU-Spreads automatisiert abrufen</h2>
+            <p>Prüfen Sie den öffentlichen V0-Datensatz oder fordern Sie Pilot-Zugangsdaten für tägliche MaStR-Statusänderungen und Cross-Border-Analysen an.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=guide-de-umspannwerke#pilot-request-box">Pilot-Zugang anfragen</a>
+            <a class="btn-secondary" href="/#sandbox">V0-Sandbox öffnen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Rechtliches und Datenquellen">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

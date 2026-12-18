@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Identify high-voltage FR and DE substation corridors for AI data centers using Capareseau S3REnR headroom, competing BESS queues, and power-price telemetry."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="Europe Data Center Grid Connection Capacity Data · GRIDCARTA" />
+    <meta property="og:description" content="Identify high-voltage FR and DE substation corridors for AI data centers using Capareseau S3REnR headroom, competing BESS queues, and power-price telemetry." />
+    <meta property="og:url" content="https://gridcarta.com/en/solutions/data-center-siting/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Europe Data Center Grid Connection Capacity Data · GRIDCARTA" />
+    <meta name="twitter:description" content="Identify high-voltage FR and DE substation corridors for AI data centers using Capareseau S3REnR headroom, competing BESS queues, and power-price telemetry." />
+    <link rel="canonical" href="https://gridcarta.com/en/solutions/data-center-siting/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Europe Data Center Grid Connection Capacity Data · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gridcarta.com/en/solutions/data-center-siting/#page",
+      "url": "https://gridcarta.com/en/solutions/data-center-siting/",
+      "name": "Europe Data Center Grid Connection Capacity Data · GRIDCARTA",
+      "headline": "Pre-screen French and German power corridors for AI and hyperscale data centers",
+      "description": "Identify high-voltage FR and DE substation corridors for AI data centers using Capareseau S3REnR headroom, competing BESS queues, and power-price telemetry.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/solutions/data-center-siting/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://gridcarta.com/#use-cases"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data Center Siting",
+          "item": "https://gridcarta.com/en/solutions/data-center-siting/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Capareseau remaining_available_mw equal guaranteed withdrawal capacity for a data center?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Capareseau publishes S3REnR hosting capacity designed around renewable generation injection and storage frameworks. For data centers, GridCarta uses S3REnR fill rates, queue MW, planned reinforcement notes, and nearby BESS buildouts as early congestion and transformer-demand signals before formal RTE withdrawal studies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does GridCarta track Germany and France rather than FLAP-D hubs like London or Dublin in V0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GridCarta V0 focuses exclusively on France and Germany because both markets combine high AI data center spillover demand with structured open public registries (Capareseau, ODRE, MaStR, SMARD). Additional European markets such as Spain and Italy are post-validation expansion targets and are not fabricated in V0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are substation coordinates handled where French operators restrict exact geolocation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every node record carries an explicit coordinates.precision enum (EXACT_SUBSTATION, MUNICIPALITY_CENTROID, DISTRICT_CENTROID, REGION_CENTROID, or UNKNOWN) so GIS pipelines never confuse an administrative centroid with a physical fence-line coordinate."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/#use-cases">Solutions</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">Data Center Siting</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">SOLUTIONS · AI AND HYPERSCALE DATA CENTERS</p>
+          <h1 class="seo-title">Pre-screen French and German power corridors for AI and hyperscale data centers</h1>
+          <p class="seo-lead">With FLAP-D connection queues stretching 5 to 10 years, power availability dictates site viability. GridCarta tracks French high-voltage substation congestion, competing utility BESS clusters in France and Germany, and 15-minute wholesale price signals.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · FR + DE</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">3,116</span>
+            <span class="seo-kpi-label">French Capareseau substations with HTB/HTA queue pressure and reinforcement notes</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">37,696.3 MW</span>
+            <span class="seo-kpi-label">Tracked French S3REnR generation and storage queue competing for transformer bays</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">Planned German utility BESS pipeline (&gt;= 1 MW) signaling substation congestion pressure</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">+12.74 EUR/MWh</span>
+            <span class="seo-kpi-label">Rolling 90-day mean DE-LU minus FR wholesale Day-Ahead price differential</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Power queues and competing utility BESS now gate European data center campuses</h2>
+          <p>Across Frankfurt and Paris, substation transformer capacity and multi-year switchgear lead times have replaced land acquisition as the binding constraint on 50 MW to 200 MW AI campuses. Both France and Germany have pivoted away from purely chronological connection queues toward maturity-gated allocation: Germany's Reifegradverfahren for large transmission requests and France's shift toward first ready, first served alongside pre-identified industrial powered sites.</p>
+          <p>Data center siting teams face a silent competitor at every extra-high-voltage substation: utility-scale battery storage developers filing gigawatts of connection requests at the exact same 110 kV to 400 kV nodes. Screening a candidate parcel without monitoring nearby S3REnR saturation, operator planned-works notes, and planned MaStR BESS clusters risks months of wasted land-option diligence.</p>
+          <ul class="prose-list">
+            <li>Substation congestion triage in France: surface fill_rate_pct, remaining_available_mw, queue_s3renr_mw, and sanitized RTE/Enedis planned_works_note fields across 3,116 substations.</li>
+            <li>Competing BESS density in Germany: track operating (5,110.9 MW) and planned (13,655.1 MW) corporate storage units &gt;= 1 MW in MaStR to spot overloaded 110 kV and 380 kV corridors early.</li>
+            <li>Wholesale baseload and volatility spread: compare rolling 90-day FR vs DE-LU Day-Ahead prices (+12.74 EUR/MWh mean differential) alongside negative-price hour counts (6.75 h FR vs 12.75 h DE-LU) for hybrid campus BESS sizing.</li>
+            <li>Coordinate precision transparency: every node explicitly declares coordinates.precision (EXACT_SUBSTATION, MUNICIPALITY_CENTROID, or DISTRICT_CENTROID) in respect of French critical-infrastructure geolocation restrictions.</li>
+          </ul>
+          <aside class="callout-rail"><p>Scope clarity: Capareseau S3REnR metrics measure renewable injection and storage hosting frameworks rather than direct withdrawal capacity for data centers. GridCarta pairs those congestion proxies with competing BESS queues and wholesale prices for Stage 0 corridor screening prior to formal RTE or German TSO connection applications.</p></aside>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">France vs Germany grid-connection intelligence for 50-200 MW campuses</h2>
+          <p>Cross-border campus site selection requires comparing fundamentally different regulatory regimes side by side before committing exclusivity deposits or engineering budgets.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Siting factor</th><th>France (RTE / Enedis)</th><th>Germany (4 TSOs / ~850 DSOs)</th></tr></thead>
+              <tbody>
+              <tr><td>Transmission operator structure</td><td>Single national TSO (RTE) plus Enedis and local ELD distributors</td><td>Four regional TSOs (Amprion, TenneT, 50Hertz, TransnetBW) plus ~850 DSOs</td></tr>
+              <tr><td>Queue allocation direction</td><td>Transition to first ready, first served and state-backed industrial connection-ready zones</td><td>Maturity-gated Reifegradverfahren with strict technical gates and financial securities for &gt;= 100 MW</td></tr>
+              <tr><td>What GridCarta V0 delivers</td><td>Daily Capareseau substation headroom, queue MW, planned works notes, ODRE storage join, and daily delta events</td><td>Corporate MaStR &gt;= 1 MW BESS cluster density, status-transition diffs, and 15-min DE-LU price telemetry</td></tr>
+              <tr><td>Wholesale power baseline (90d)</td><td>FR Day-Ahead: 6.75 negative hours; 163.52 EUR/MWh 2h spread</td><td>DE-LU Day-Ahead: 12.75 negative hours; +12.74 EUR/MWh DE-FR spread delta</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">Built for real estate, energy procurement, and GIS siting teams</h2>
+          <p>Unlike bespoke engineering consultancies that deliver static PDF memos weeks after a brief, GridCarta provides repeatable machine-readable JSON, CSV, and OpenAPI/MCP interfaces that plug directly into internal GIS layers and site-ranking scorecards. Every record preserves official upstream provenance URLs and open licenses.</p>
+          <p>GridCarta is strictly an early-stage market and infrastructure intelligence feed. Final withdrawal capacity, bay availability, and connection timelines must always be confirmed directly with RTE, Enedis, or the relevant German TSO or DSO.</p>
+          <ul class="prose-list">
+            <li><a href="/en/guides/eu-grid-hosting-capacity-data/">Read the European grid hosting capacity data guide</a></li>
+            <li><a href="/fr/postes-sources/">Review French postes sources and S3REnR queue mechanics (FR)</a></li>
+          </ul>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">Does Capareseau remaining_available_mw equal guaranteed withdrawal capacity for a data center?</summary>
+            <div class="faq-answer">
+              <p>No. Capareseau publishes S3REnR hosting capacity designed around renewable generation injection and storage frameworks. For data centers, GridCarta uses S3REnR fill rates, queue MW, planned reinforcement notes, and nearby BESS buildouts as early congestion and transformer-demand signals before formal RTE withdrawal studies.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why does GridCarta track Germany and France rather than FLAP-D hubs like London or Dublin in V0?</summary>
+            <div class="faq-answer">
+              <p>GridCarta V0 focuses exclusively on France and Germany because both markets combine high AI data center spillover demand with structured open public registries (Capareseau, ODRE, MaStR, SMARD). Additional European markets such as Spain and Italy are post-validation expansion targets and are not fabricated in V0.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">How are substation coordinates handled where French operators restrict exact geolocation?</summary>
+            <div class="faq-answer">
+              <p>Every node record carries an explicit coordinates.precision enum (EXACT_SUBSTATION, MUNICIPALITY_CENTROID, DISTRICT_CENTROID, REGION_CENTROID, or UNKNOWN) so GIS pipelines never confuse an administrative centroid with a physical fence-line coordinate.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/guides/eu-grid-hosting-capacity-data/">
+            <strong>Guide: European Grid Hosting Capacity Data</strong>
+            <span>Comparing pan-EU TSO/DSO portals, Capareseau S3REnR, and German DSO fragmentation.</span>
+          </a>
+          <a class="related-link-card" href="/en/solutions/bess-developers/">
+            <strong>Solution: BESS Developers</strong>
+            <span>How utility battery developers evaluate the same French and German high-voltage nodes.</span>
+          </a>
+          <a class="related-link-card" href="/mcp/">
+            <strong>GridCarta MCP Server</strong>
+            <span>Query substation congestion, daily deltas, and wholesale price spreads from AI siting agents.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">PILOT ACCESS · DATA CENTER SITING</p>
+            <h2>Benchmark FR and DE grid corridors before signing land options</h2>
+            <p>Access structured Capareseau congestion snapshots, planned German BESS cluster density, and 15-minute wholesale price telemetry via JSON, CSV, API, or MCP.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=solutions-dc#pilot-request-box">Request pilot data access</a>
+            <a class="btn-secondary" href="/#sandbox">Explore the V0 interactive grid map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

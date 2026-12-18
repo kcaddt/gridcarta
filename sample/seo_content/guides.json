@@ -1,0 +1,836 @@
+{
+  "placeholder_tokens": {
+    "snapshot_date": "ISO date (YYYY-MM-DD) of the latest archived V0 snapshot.",
+    "fr_substations_total": "Total French substations published in the daily national Capareseau CSV archive.",
+    "fr_available_mw_total": "Aggregate remaining available S3REnR hosting capacity (MW) across archived French substations.",
+    "fr_queue_s3renr_mw_total": "Aggregate French S3REnR connection queue (MW) across archived substations.",
+    "fr_bess_operating_mw": "Operating French corporate utility-scale BESS capacity (MW) from ODRE.",
+    "de_bess_operating_mw": "Operating German corporate utility-scale BESS capacity (MW, >= 1 MW) from MaStR.",
+    "de_bess_pipeline_mw": "Planned German corporate utility-scale BESS pipeline (MW, >= 1 MW) from MaStR.",
+    "de_bess_pipeline_count": "Count of planned German corporate utility-scale BESS units (>= 1 MW) in MaStR.",
+    "fr_neg_hours_90d": "Equivalent negative Day-Ahead hours in FR over the rolling 90-day SMARD 15-min window.",
+    "de_neg_hours_90d": "Equivalent negative Day-Ahead hours in DE-LU over the rolling 90-day SMARD 15-min window.",
+    "fr_neg_intervals_90d": "Count of 15-minute intervals below 0 EUR/MWh in FR over the rolling 90-day window.",
+    "de_neg_intervals_90d": "Count of 15-minute intervals below 0 EUR/MWh in DE-LU over the rolling 90-day window.",
+    "de_spread_2h": "Mean daily 2-hour Day-Ahead BESS spread (EUR/MWh) in DE-LU over the rolling 90-day window.",
+    "fr_spread_2h": "Mean daily 2-hour Day-Ahead BESS spread (EUR/MWh) in FR over the rolling 90-day window.",
+    "de_spread_4h": "Mean daily 4-hour Day-Ahead BESS spread (EUR/MWh) in DE-LU over the rolling 90-day window.",
+    "fr_spread_4h": "Mean daily 4-hour Day-Ahead BESS spread (EUR/MWh) in FR over the rolling 90-day window.",
+    "de_minus_fr_spread": "Mean DE-LU minus FR Day-Ahead price differential (EUR/MWh) over the rolling 90-day window.",
+    "days_tracked": "Count of distinct daily archival snapshots currently recorded in observed_deltas."
+  },
+  "pages": [
+    {
+      "slug": "en/guides/eu-grid-hosting-capacity-data",
+      "lang": "en",
+      "schema_type": "Article",
+      "eyebrow": "TECHNICAL GUIDE · EUROPEAN GRID OBSERVATORY",
+      "title": "EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA",
+      "meta_description": "How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs.",
+      "h1": "European grid hosting capacity data: comparing France, Germany, and EU transparency portals",
+      "lead": "Revised EU Electricity Market Design rules require transmission and distribution operators to publish grid hosting capacity, yet actual substation data remains fragmented across national portals. This guide explains what is publicly downloadable in France and Germany, where portals stop, and how to normalize cross-border screening.",
+      "breadcrumb_parent": {
+        "label": "Grid Observatory",
+        "href": "/#sandbox"
+      },
+      "breadcrumb_label": "EU Grid Hosting Capacity Data",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{fr_substations_total}}",
+          "label": "French substations published in the daily national Capareseau archive"
+        },
+        {
+          "value": "{{fr_available_mw_total}} MW",
+          "label": "Aggregate remaining available S3REnR hosting capacity across tracked FR nodes"
+        },
+        {
+          "value": "{{de_bess_pipeline_mw}} MW",
+          "label": "Planned German corporate utility BESS pipeline (>= 1 MW) in MaStR"
+        },
+        {
+          "value": "{{days_tracked}}",
+          "label": "Daily archival snapshot(s) logged for point-in-time delta tracking"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. What EU Grid Action Plan transparency rules actually require",
+          "paragraphs": [
+            "Across continental Europe, high-voltage grid access has become the primary bottleneck for utility-scale battery energy storage systems (BESS), utility solar and wind origination, and hyperscale AI data centers. Multi-year transformer lead times and speculative queue congestion mean that identifying substations with genuine technical headroom before signing land options can save 12 to 24 months of wasted project development spend.",
+            "To reduce opacity, the revised European Electricity Market Design (Regulation (EU) 2024/1747 Articles 50 and 57, together with Directive (EU) 2024/1711 Article 31) requires Transmission System Operators (TSOs) and Distribution System Operators (DSOs) to publish clear, regularly updated information on available hosting capacity and connection request status. Under Action 6 of the European Commission Grid Action Plan, ENTSO-E and the EU DSO Entity launched Capacitypedia on tsodsoplatform.eu as a centralized pan-European gateway.",
+            "In practice, however, Capacitypedia functions as an interactive directory linking outward to heterogeneous national web pages, PDFs, and regional maps. It does not expose a unified programmatic REST API, a single normalized substation identifier across member states, or a historical time-series showing which substations opened or saturated over recent weeks. Every developer or fund operating across borders still has to reconcile sharply different national disclosure regimes."
+          ],
+          "bullets": [
+            "Regulation (EU) 2024/1747 Articles 50 and 57 mandate transparent TSO publication of connection capacity and queue status, but implementation cadence and file schemas remain national.",
+            "Directive (EU) 2024/1711 Article 31 extends hosting-capacity visibility obligations to DSOs, yet countries with hundreds of municipal distributors lag centralized national models.",
+            "Pan-European visual maps rarely store overwritten historical editions, making point-in-time headroom delta detection impossible without systematic daily archival."
+          ]
+        },
+        {
+          "heading": "2. France vs Germany: centralized Capareseau headroom against fragmented German DSOs",
+          "paragraphs": [
+            "Nowhere is the structural asymmetry in European grid data clearer than between Europe's two largest power markets: France and Germany. Treating both countries as if they published identical substation headroom tables leads directly to fabricated screening models.",
+            "France operates a highly centralized structure: one national transmission operator (RTE), one dominant distribution operator (Enedis covering roughly 95 percent of mainland distribution), and local ELD utilities. Together they publish Capareseau, a unified national portal covering {{fr_substations_total}} substations (postes sources) under the regional S3REnR framework (Schema Regional de Raccordement au Reseau des Energies Renouvelables). Every day, Capareseau refreshes reserved MW, remaining allocatable MW, S3REnR queue MW, remaining available MW, fill rate percentage, regional quote-part fees in kEUR/MW, and brief planned reinforcement works notes.",
+            "Germany operates the inverse architecture: four regional transmission operators (Amprion, TenneT, 50Hertz, and TransnetBW) sitting above roughly 850 distribution system operators. While individual operators such as TransnetBW publish visual connection maps, Germany has no single national Capareseau-equivalent public dataset reporting remaining free MW per 110 kV or 380 kV transformer. Instead, Germany maintains the Bundesnetzagentur Marktstammdatenregister (MaStR) under DL-DE-BY-2.0, which logs every commissioned and planned generation and storage asset nationwide. Filtering MaStR strictly to corporate utility-scale batteries (>= 1 MW) surfaces {{de_bess_operating_mw}} MW operating and {{de_bess_pipeline_mw}} MW planned across {{de_bess_pipeline_count}} planned units, offering an empirical congestion proxy alongside 15-minute SMARD market telemetry."
+          ],
+          "table": {
+            "headers": [
+              "Data layer",
+              "France (Capareseau + ODRE)",
+              "Germany (MaStR + SMARD + TSOs)",
+              "GridCarta harmonization rule"
+            ],
+            "rows": [
+              [
+                "Substation headroom (MW)",
+                "Published daily across {{fr_substations_total}} substations ({{fr_available_mw_total}} MW aggregate available)",
+                "Fragmented across ~850 DSOs; no unified public MW-headroom feed",
+                "Populate hosting_capacity on FR nodes; set explicitly null on DE nodes"
+              ],
+              [
+                "Connection queue signal",
+                "S3REnR queue MW ({{fr_queue_s3renr_mw_total}} MW tracked) plus RTE HTB storage queues",
+                "MaStR In Planung units >= 1 MW ({{de_bess_pipeline_mw}} MW) plus TSO Reifegradverfahren",
+                "Normalize operating and planned corporate BESS under storage_pipeline"
+              ],
+              [
+                "Historical delta log",
+                "Capareseau overwrites daily with zero public history",
+                "MaStR shows current status without change feed",
+                "Archive daily snapshots from t0 to emit typed diff events"
+              ],
+              [
+                "Geolocation precision",
+                "Subject to French critical-infrastructure precision adjustments",
+                "District or municipality granularity for many planned MaStR units",
+                "Always declare coordinates.precision enum per node"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3. Comparing pan-European portals, map tools, and programmatic APIs",
+          "paragraphs": [
+            "Development, GIS, and quantitative teams evaluating European hosting-capacity data typically choose among four categories of sources, each built for a different workflow. Understanding their commercial and technical constraints prevents building a fragile pipeline or overpaying for static deliverables.",
+            "Public portals such as Capacitypedia, Capareseau, ODRE, MaStR, and SMARD are authoritative and free, but each uses a distinct schema, refresh mechanism, and authentication model. Commercial GIS map applications such as Gridscouter deliver fast visual screening across 17 European countries, yet gate machine-readable API access behind Enterprise contracts and omit historical hosting-capacity diffs and 15-minute wholesale spreads. Historical archive brokers such as GridChecker confirm strong market demand for saved TSO/DSO editions, but deliver consolidated spreadsheets by email within one working day under strict anti-automation terms rather than offering a self-serve REST API or MCP endpoint."
+          ],
+          "bullets": [
+            "Public national portals (Capareseau, ODRE, MaStR, SMARD): zero license fee under open licenses, but require cross-border ETL, PII filtering on MaStR, and daily snapshot archival to reconstruct deltas.",
+            "Pan-EU link directories (Capacitypedia on tsodsoplatform.eu): useful for discovering national links across EU-27, but offer no unified schema, no API, and no point-in-time diff history.",
+            "UI-first siting maps (Gridscouter, flosm): strong visual exploration of 110 kV+ lines and substations, but not built as programmatic time-series or AI-agent data feeds.",
+            "Normalized API and MCP infrastructure (GridCarta): harmonizes French Capareseau headroom deltas, French ODRE and German MaStR corporate BESS pipelines, and 15-minute SMARD spreads behind one OpenAPI 3.1 and MCP contract."
+          ],
+          "callout": "Archival realism: no platform can retroactively conjure daily Capareseau snapshots from before archival began unless it archived them live. GridCarta records days_tracked and first_snapshot_utc explicitly in observed_deltas so analysts always verify exact temporal depth."
+        },
+        {
+          "heading": "4. Practical architecture for cross-border FR and DE node screening",
+          "paragraphs": [
+            "A disciplined European siting pipeline separates four layers rather than collapsing them into an opaque proprietary score: physical hosting-capacity headroom (where published), competing utility storage queues, wholesale bidding-zone market spreads, and machine-verifiable source provenance. Keeping those layers distinct allows BESS developers, data center site selectors, and solar origination teams to apply their own thresholds without losing traceability back to RTE, Enedis, or Bundesnetzagentur.",
+            "In France, joining Capareseau daily snapshots with the ODRE national production and storage registry on normalized substation codes (postesource) reveals where operating storage clusters already sit behind congested S3REnR zones. In Germany, filtering MaStR to corporate entities above 1.0 MW eliminates residential solar-battery noise and natural-person GDPR risk while capturing real utility pipeline momentum. Pairing both countries with rolling 90-day 15-minute SMARD Day-Ahead prices ({{fr_neg_hours_90d}} negative hours in FR versus {{de_neg_hours_90d}} in DE-LU; {{fr_spread_2h}} versus {{de_spread_2h}} EUR/MWh 2-hour spread) grounds every physical node in wholesale economics."
+          ],
+          "links": [
+            {
+              "label": "Compare France and Germany 15-min BESS arbitrage spreads",
+              "href": "/en/guides/germany-france-bess-arbitrage-spreads/"
+            },
+            {
+              "label": "Inspect French postes sources and S3REnR data mechanics (FR)",
+              "href": "/fr/postes-sources/"
+            },
+            {
+              "label": "Inspect German substation siting and MaStR BESS pipelines (DE)",
+              "href": "/de/umspannwerke/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is there a single official European API for substation hosting capacity?",
+          "answer": "No. While EU Electricity Market Design rules and Capacitypedia (tsodsoplatform.eu) encourage transparent hosting-capacity publication, Capacitypedia acts as a directory linking to national TSO and DSO portals. Programmatic cross-border workflows still require harmonizing national feeds such as French Capareseau and German MaStR."
+        },
+        {
+          "question": "Why does France expose substation-level hosting capacity while Germany does not?",
+          "answer": "France's transmission and distribution network is concentrated under RTE and Enedis, enabling the unified national Capareseau S3REnR publication across more than 3,000 substations. Germany's distribution network is split across roughly 850 DSOs without a centralized public substation headroom registry, so cross-border platforms rely on MaStR utility-scale queues and regional grid signals for Germany."
+        },
+        {
+          "question": "Can public hosting-capacity maps replace a formal TSO or DSO grid connection study?",
+          "answer": "No. Public hosting-capacity snapshots and MaStR pipeline analytics are Stage 0 screening tools designed to rank candidate substations and avoid clearly saturated zones. Binding grid connection capacity, reinforcement fees, and energization dates require an official operator study (PTF with RTE or Enedis in France, or Netzanschlusspruefung in Germany)."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Guide: Germany vs France BESS Arbitrage Spreads",
+          "href": "/en/guides/germany-france-bess-arbitrage-spreads/",
+          "description": "15-minute Day-Ahead spread mechanics, negative-price hours, and DE-FR cross-border arbitrage."
+        },
+        {
+          "label": "Solution: BESS Developers",
+          "href": "/en/solutions/bess-developers/",
+          "description": "Combining daily Capareseau deltas, MaStR queues, and wholesale spreads for battery siting."
+        },
+        {
+          "label": "GridCarta REST API Specification",
+          "href": "/api/",
+          "description": "OpenAPI 3.1 endpoints returning normalized GridNodeTelemetry v1 payloads."
+        }
+      ],
+      "cta": {
+        "eyebrow": "CROSS-BORDER GRID DATA · FR AND DE",
+        "heading": "Screen French and German nodes in one JSON schema",
+        "copy": "Explore the live V0 sandbox dataset or request pilot API and MCP credentials for daily hosting-capacity deltas and corporate BESS queues.",
+        "primary_label": "Request pilot data access",
+        "primary_href": "/?from=guide-hosting-capacity#pilot-request-box",
+        "secondary_label": "Open live V0 sandbox",
+        "secondary_href": "/#sandbox"
+      }
+    },
+    {
+      "slug": "en/guides/germany-france-bess-arbitrage-spreads",
+      "lang": "en",
+      "schema_type": "Article",
+      "eyebrow": "MARKET ANALYSIS · EUROPEAN BESS ECONOMICS",
+      "title": "Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA",
+      "meta_description": "How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany.",
+      "h1": "Germany vs France BESS arbitrage spreads: 15-minute negative prices and revenue stacks",
+      "lead": "As frequency-containment reserves saturate across Western Europe, wholesale energy arbitrage has moved to the center of utility-scale battery investment cases. This guide documents deterministic 15-minute Day-Ahead spread methodology across FR and DE-LU using open SMARD data.",
+      "breadcrumb_parent": {
+        "label": "Grid Observatory",
+        "href": "/#sandbox"
+      },
+      "breadcrumb_label": "DE vs FR BESS Spreads",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{de_spread_2h}} EUR/MWh",
+          "label": "Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in DE-LU (15-min SMARD)"
+        },
+        {
+          "value": "{{fr_spread_2h}} EUR/MWh",
+          "label": "Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in FR (15-min SMARD)"
+        },
+        {
+          "value": "{{de_neg_hours_90d}} h / {{fr_neg_hours_90d}} h",
+          "label": "Rolling 90-day negative Day-Ahead hours (DE-LU vs FR)"
+        },
+        {
+          "value": "{{de_minus_fr_spread}} EUR/MWh",
+          "label": "Rolling 90-day mean DE-LU minus FR wholesale price differential"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. Why negative electricity prices became structural in both France and Germany",
+          "paragraphs": [
+            "Negative wholesale electricity prices on EPEX SPOT are no longer isolated storm events. Rapid photovoltaic buildouts across both Germany and France create predictable midday surpluses between roughly 11:00 and 16:00 local time, especially during spring, summer, weekends, and public holidays when industrial load dips. Inflexible must-run generation, legacy support tariffs, and thermal ramp-cost constraints push day-ahead clearing prices below zero so generators avoid even higher shutdown penalties.",
+            "In France, where baseload nuclear generation historically moderated volatility, utility and distributed solar expansion combined with nuclear modulation limits drove a sharp jump in negative Day-Ahead hours through 2025 and into 2026, including extreme holiday troughs approaching the European day-ahead price floor. In Germany, wind surpluses in the North and solar peaks in the South keep negative-price frequency elevated alongside steep evening ramps when PV drops off and gas-fired peakers set the marginal clearing price.",
+            "Over GridCarta's latest rolling 90-day window ending {{snapshot_date}} (sourced from Bundesnetzagentur SMARD native 15-minute series under CC BY 4.0), DE-LU logged {{de_neg_hours_90d}} equivalent negative hours ({{de_neg_intervals_90d}} quarter-hour intervals) while FR logged {{fr_neg_hours_90d}} equivalent negative hours ({{fr_neg_intervals_90d}} quarter-hour intervals)."
+          ],
+          "bullets": [
+            "Midday troughs plus evening thermal peaks create daily price curves directly monetizable by 2-hour and 4-hour lithium-iron-phosphate (LFP) batteries.",
+            "Cross-border coupling between DE-LU and FR links both markets, yet physical interconnector congestion sustains a measurable price differential ({{de_minus_fr_spread}} EUR/MWh rolling 90-day DE-LU minus FR mean).",
+            "For solar asset owners, midday negative hours erode capture prices directly; for standalone or co-located BESS owners, those exact intervals lower charging cost or generate paid charging windows."
+          ]
+        },
+        {
+          "heading": "2. The October 2025 15-minute ISP shift and why hourly averages understate BESS value",
+          "paragraphs": [
+            "On 25 October 2025, European Day-Ahead power auctions transitioned from 60-minute blocks to native 15-minute Imbalance Settlement Periods (ISP). That structural change immediately increased visible short-term price granularity around sunrise solar ramps, midday troughs, and steep evening sunset ramps.",
+            "Analysts who continue evaluating BESS arbitrage on 60-minute averages systematically smooth away intra-hour spikes and dips that a fast-responding battery captures in real dispatch. At the same time, statutory reporting rules still use hourly averages in specific contexts: under Germany's EEG section 51 and section 100 compensation rules, an hour counts as negative when the arithmetic mean of its four constituent quarter-hours falls below zero, whereas raw quarter-hour counts measure every individual 15-minute interval below zero.",
+            "GridCarta eliminates methodological ambiguity by storing native 15-minute UTC timestamps and reporting both negative_price_intervals_count (raw quarter-hours below 0 EUR/MWh) and negative_price_hours (exact interval count divided by 4) alongside deterministic daily spread metrics."
+          ],
+          "table": {
+            "headers": [
+              "Rolling 90-day Day-Ahead metric (SMARD 15-min)",
+              "Germany / Luxembourg (DE-LU)",
+              "France (FR)",
+              "Arbitrage interpretation"
+            ],
+            "rows": [
+              [
+                "Negative 15-min intervals (< 0 EUR/MWh)",
+                "{{de_neg_intervals_90d}} intervals",
+                "{{fr_neg_intervals_90d}} intervals",
+                "Frequency of zero-cost or paid charging windows"
+              ],
+              [
+                "Equivalent negative hours (intervals / 4)",
+                "{{de_neg_hours_90d}} hours",
+                "{{fr_neg_hours_90d}} hours",
+                "Comparable to legacy hourly statistics on a uniform basis"
+              ],
+              [
+                "Mean daily 2h BESS spread (top 8 minus bottom 8)",
+                "{{de_spread_2h}} EUR/MWh",
+                "{{fr_spread_2h}} EUR/MWh",
+                "Gross single-cycle benchmark for 2-hour utility BESS"
+              ],
+              [
+                "Mean daily 4h BESS spread (top 16 minus bottom 16)",
+                "{{de_spread_4h}} EUR/MWh",
+                "{{fr_spread_4h}} EUR/MWh",
+                "Gross single-cycle benchmark for 4-hour duration BESS"
+              ],
+              [
+                "Mean DE-LU minus FR wholesale differential",
+                "{{de_minus_fr_spread}} EUR/MWh",
+                "Baseline zone",
+                "Structural thermal-vs-nuclear level gap across the border"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3. Deterministic 2-hour and 4-hour BESS spread calculation",
+          "paragraphs": [
+            "Commercial revenue-forecast vendors frequently publish proprietary dispatch indices whose assumptions around cycling limits, intraday liquidity, and balancing-market capture cannot be audited externally. Before layering trading optimization assumptions, development and underwriting teams need a clean, reproducible wholesale baseline.",
+            "For every UTC calendar day with sufficient 15-minute settlement intervals, GridCarta sorts the day's clearing prices and computes the gross 2-hour spread as the arithmetic mean of the 8 highest 15-minute prices minus the arithmetic mean of the 8 lowest 15-minute prices. The 4-hour spread follows the exact same formula using the 16 highest minus 16 lowest intervals. Over the rolling 90-day window ending {{snapshot_date}}, DE-LU averages {{de_spread_2h}} EUR/MWh (2h) and {{de_spread_4h}} EUR/MWh (4h), compared with {{fr_spread_2h}} EUR/MWh (2h) and {{fr_spread_4h}} EUR/MWh (4h) in FR.",
+            "These benchmarks intentionally represent gross Day-Ahead theoretical single-cycle spreads before round-trip efficiency losses (typically 84 to 88 percent AC-to-AC for modern LFP containers), auxiliary consumption, grid-access charges (such as German Netzentgelt rules or French TURPE), battery degradation, and intraday continuous trading uplift. Treating them as an auditable floor lets investment committees compare France and Germany cleanly across seasons."
+          ],
+          "callout": "Revenue-stack shift: as FCR and aFRR capacity markets saturate with newly commissioned batteries across Germany ({{de_bess_operating_mw}} MW operating, {{de_bess_pipeline_mw}} MW planned in MaStR) and France ({{fr_bess_operating_mw}} MW operating in ODRE), merchant Day-Ahead and intraday arbitrage spreads represent a growing share of bankable BESS cash flows."
+        },
+        {
+          "heading": "4. Connecting wholesale spreads back to physical substation siting",
+          "paragraphs": [
+            "Because both France and Germany operate single national bidding zones (FR and DE-LU), every battery within a country settles Day-Ahead energy against the same zonal clearing price. Yet physical project returns diverge sharply by substation for three reasons: connection timeline (waiting 4 years behind a saturated S3REnR queue destroys IRR), connection capex (regional S3REnR quote-parts or custom Offre MOP works in France; transformer proximity in Germany), and local curtailment or Redispatch 2.0 exposure.",
+            "Combining rolling 15-minute SMARD spreads with French Capareseau substation headroom deltas and German MaStR corporate pipeline tracking bridges the gap between power-market analysts and physical grid-origination teams. For desks requiring automated frequency-reserve data, GridCarta also supports optional credential-gated ENTSO-E balancing (aFRR/mFRR) and Netztransparenz Redispatch 2.0 adapters in pilot deployments."
+          ],
+          "links": [
+            {
+              "label": "Inspect GridCarta REST API /v1/market/spreads endpoint",
+              "href": "/api/"
+            },
+            {
+              "label": "Read the German Redispatch 2.0 and curtailment guide (DE)",
+              "href": "/de/redispatch/"
+            },
+            {
+              "label": "Explore BESS developer solutions",
+              "href": "/en/solutions/bess-developers/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why are 2-hour BESS spreads higher than 4-hour spreads per MWh discharged?",
+          "answer": "A 2-hour battery concentrates its charging into the 8 deepest trough intervals and its discharging into the 8 sharpest evening peak intervals of the day. Extending to 4 hours (16 charge and 16 discharge intervals) captures lower-spread shoulder intervals, reducing the average EUR/MWh spread while increasing total daily MWh throughput and gross daily EUR/MW revenue."
+        },
+        {
+          "question": "Does a gross Day-Ahead spread equal actual net BESS arbitrage revenue?",
+          "answer": "No. Gross Day-Ahead spreads exclude AC-to-AC round-trip efficiency losses, grid tariffs, auxiliary loads, cycling degradation, and forecast error. Conversely, real-world BESS optimizers often stack intraday continuous trading, France's capacity mechanism, and ancillary services (FCR, aFRR) on top of Day-Ahead baselines."
+        },
+        {
+          "question": "Why does GridCarta source FR and DE-LU Day-Ahead prices from SMARD rather than Energy-Charts?",
+          "answer": "Bundesnetzagentur SMARD publishes native 15-minute Day-Ahead series for both DE-LU and FR under an explicit CC BY 4.0 license with unauthenticated chunked JSON access and clear commercial reuse terms. By contrast, Fraunhofer Energy-Charts throttles public API clients at 2 requests per minute and restricts commercial reuse on select non-SMARD price feeds."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Solution: Energy Quants and VPP",
+          "href": "/en/solutions/energy-quants-vpp/",
+          "description": "Programmatic REST, JSON, and MCP access to 15-minute spreads and BESS pipelines."
+        },
+        {
+          "label": "Guide (DE): Redispatch 2.0 Daten und Abregelung",
+          "href": "/de/redispatch/",
+          "description": "How German transmission congestion interacts with BESS siting and curtailment."
+        },
+        {
+          "label": "GridCarta MCP Server",
+          "href": "/mcp/",
+          "description": "Call compare_bess_spreads directly from Claude or Cursor agents."
+        }
+      ],
+      "cta": {
+        "eyebrow": "15-MIN SPREAD TELEMETRY · FR AND DE-LU",
+        "heading": "Pull daily 2h and 4h FR/DE BESS spreads via API or MCP",
+        "copy": "Evaluate the rolling 90-day 15-minute dataset in our V0 sandbox or request pilot access for historical backfills since 2022.",
+        "primary_label": "Request pilot spread feed",
+        "primary_href": "/?from=guide-bess-spreads#pilot-request-box",
+        "secondary_label": "Inspect /v1/market/spreads spec",
+        "secondary_href": "/api/"
+      }
+    },
+    {
+      "slug": "de/redispatch",
+      "lang": "de",
+      "schema_type": "Article",
+      "eyebrow": "FACHLEITFADEN · DEUTSCHES STROMNETZ",
+      "title": "Redispatch 2.0 Daten, Netztransparenz und BESS · GRIDCARTA",
+      "meta_description": "Redispatch 2.0 Daten (§ 13a EnWG), Netztransparenz OAuth2-API, SMARD-Zeitreihen, Windkraft-Abregelung und Bedeutung für Großspeicher (BESS).",
+      "h1": "Redispatch 2.0 Daten und Abregelung: Netztransparenz-API, SMARD und Chancen für Großspeicher",
+      "lead": "Seit der Einführung von Redispatch 2.0 (§§ 13 und 13a EnWG) fallen auch Erneuerbare-Energien-Anlagen und Speicher ab 100 kW unter das einheitliche Engpassmanagement. Dieser Leitfaden erklärt Datenquellen (Netztransparenz, SMARD), API-Hürden und den Zusammenhang mit negativen Strompreisen und Großspeichern.",
+      "breadcrumb_parent": {
+        "label": "Grid Observatory",
+        "href": "/#sandbox"
+      },
+      "breadcrumb_label": "Redispatch 2.0 Daten",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "100 kW",
+          "label": "Gesetzliche Schwelle für Redispatch-2.0-Anlagen nach § 13a EnWG"
+        },
+        {
+          "value": "{{de_neg_hours_90d}} Std.",
+          "label": "Negative Day-Ahead-Stunden in DE-LU im rollierenden 90-Tage-Fenster (SMARD 15-Min.)"
+        },
+        {
+          "value": "{{de_spread_2h}} EUR/MWh",
+          "label": "Mittlerer täglicher 2h-BESS-Spread in DE-LU im 90-Tage-Fenster"
+        },
+        {
+          "value": "{{de_bess_pipeline_mw}} MW",
+          "label": "Geplante Großspeicher-Pipeline (>= 1 MW) im MaStR als Engpass-Indikator"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. Regulatorischer Rahmen: §§ 13, 13a und 14 EnWG im Überblick",
+          "paragraphs": [
+            "Mit dem Netzausbaubeschleunigungsgesetz (NABEG 2.0) und der Umsetzung zum 1. Oktober 2021 hat Deutschland das frühere Einspeisemanagement (EisMan) und den konventionellen Redispatch im einheitlichen Regime Redispatch 2.0 zusammengefasst. Rechtsgrundlage bilden die §§ 13, 13a und 14 des Energiewirtschaftsgesetzes (EnWG). Ziel ist es, Netzengpässe im Übertragungs- und Verteilnetz vorausschauend statt erst im akuten Krisenfall zu beheben.",
+            "Betroffen sind grundsätzlich alle Stromerzeugungsanlagen und Stromspeicher ab einer Nennleistung von 100 kW sowie kleinere Anlagen, sofern sie jederzeit durch den Netzbetreiber fernsteuerbar sind. Operativ trennt der Prozess klar zwischen dem Einsatzverantwortlichen (EIV), der Fahrpläne, Nichtverfügbarkeiten und Stammdaten liefert, und dem Betreiber der technischen Ressource (BTR). Je nach Anlagentyp erfolgt der Datenaustausch über das Planwertmodell (verbindliche Fahrpläne, typisch für größere und steuerbare Anlagen sowie Speicher) oder das Prognosemodell (Netzbetreiber erstellt Erzeugungsprognose, häufig bei Wind- und PV-Parks).",
+            "Für Projektentwickler, Direktvermarkter und Fonds entscheidet Redispatch 2.0 über zwei zentrale Größen: die physische Abregelung von Windkraft- und Solaranlagen in engpassbelasteten Netzgebieten (insbesondere im Norden und Osten bei 50Hertz und TenneT) sowie den finanziellen und energetischen Ausgleich nach § 13a EnWG."
+          ],
+          "bullets": [
+            "Anwendungsbereich: Erzeugungsanlagen, KWK-Anlagen und Batteriespeicher ab 100 kW sowie fernsteuerbare Bestandsanlagen.",
+            "Bilanzierungsmodelle: Planwertmodell (EIV liefert Fahrpläne) gegenüber Prognosemodell (Netzbetreiber prognostiziert Einspeisung).",
+            "Ausgleichsmechanismus: Energetischer Ausgleich über Bilanzkreise und finanzieller Ausgleich der entgangenen Erlöse bzw. Mehrkosten nach § 13a EnWG."
+          ]
+        },
+        {
+          "heading": "2. Offizielle Datenquellen: Netztransparenz-API (OAuth2) vs. SMARD",
+          "paragraphs": [
+            "Wer Redispatch-2.0-Daten für Standortbewertungen, PPA-Risikomodelle oder BESS-Businesscases automatisiert auswerten will, stößt schnell auf eine geteilte Infrastruktur zwischen den vier deutschen Übertragungsnetzbetreibern (Amprion, TenneT, 50Hertz, TransnetBW) und der Bundesnetzagentur.",
+            "Die gemeinsame Plattform Netztransparenz.de veröffentlicht offizielle Redispatch-Maßnahmen, Ausfallarbeit und Abrechnungsgrößen (darunter auch Daten zur BDEW-Übergangslösung mit ID1- und reBAP-Referenzen) sowohl als manuelle CSV-Downloads als auch über eine ASP.NET-Core-Web-API unter https://ds.netztransparenz.de/api/v1/data. Der automatisierte Maschinen-Zugriff erfordert jedoch eine Registrierung im Netztransparenz-Extranet sowie die Einrichtung von OAuth-2.0-Client-Credentials (Client_ID und Client_Secret gegen den Token-Endpunkt identity.netztransparenz.de). Zudem liefert die Schnittstelle Zeitreihen standardmäßig im deutschen CSV-Format statt in einem länderübergreifend normalisierten JSON- oder Parquet-Schema.",
+            "Ergänzend stellt die Bundesnetzagentur über SMARD.de (Lizenz CC BY 4.0) frei zugängliche 15-Minuten-Marktdaten zu Day-Ahead-Preisen (DE-LU und FR), Gesamtlast, Wind Onshore, Wind Offshore und Photovoltaik bereit. Diese offenen Zeitreihen bilden die belastbare Grundlage für negative Strompreise ({{de_neg_hours_90d}} Stunden im 90-Tage-Fenster) und Arbitrage-Spreads ({{de_spread_2h}} EUR/MWh 2h-Spread), enthalten aber keine feinkörnige Einzelmaßnahmen-Historie pro Verteilnetzbetreiber."
+          ],
+          "table": {
+            "headers": [
+              "Datenquelle",
+              "Authentifizierung und Format",
+              "Inhaltlicher Schwerpunkt",
+              "Status in GridCarta V0"
+            ],
+            "rows": [
+              [
+                "Netztransparenz.de Web-API",
+                "OAuth 2.0 Client Credentials (Extranet-Konto), CSV-Ausgabe",
+                "Angeforderte Wirkleistungsanpassungen, Redispatch-Maßnahmen, Kosten und Abrechnung",
+                "Optionaler OAuth2-Adapter vorbereitet (wird ohne Zugangsdaten sauber übersprungen)"
+              ],
+              [
+                "Bundesnetzagentur SMARD.de",
+                "Offene unauthentifizierte JSON-Chunks (CC BY 4.0)",
+                "15-Minuten-Day-Ahead-Preise (DE-LU und FR), Last, Wind Onshore/Offshore, Solar",
+                "Aktiv im V0-Archiv für negative Strompreise und tägliche 2h/4h-BESS-Spreads"
+              ],
+              [
+                "Bundesnetzagentur MaStR",
+                "Öffentliche Schnittstelle und Bulk-Export (DL-DE-BY-2.0)",
+                "Standorte und Status von Großspeichern >= 1 MW (In Betrieb und In Planung)",
+                "Aktiv im V0-Archiv (strikte Filterung ohne natürliche Personen)"
+              ],
+              [
+                "ENTSO-E Transparency Platform",
+                "API-Security-Token (400 Req./Min.), XML-Antworten",
+                "Grenzüberschreitende Flüsse, Regelenergie (aFRR/mFRR), Kraftwerksausfälle",
+                "Optionaler Token-Adapter für Pilot-Deployments"
+              ]
+            ]
+          },
+          "callout": "V0-Transparenzhinweis: Das öffentliche GridCarta-V0-Archiv läuft ausschließlich auf zugangsfreien offenen Quellen (SMARD, MaStR, Caparéseau, ODRÉ). Der Netztransparenz-OAuth2-Adapter für Live-Redispatch-2.0-Daten wird erst aktiviert, wenn im Rahmen eines Piloten eigene Extranet-Credentials hinterlegt werden."
+        },
+        {
+          "heading": "3. Abregelung von Windkraftanlagen und die Rolle von Großspeichern (BESS)",
+          "paragraphs": [
+            "In windstarken Regionen Norddeutschlands treffen hohe Einspeiseleistungen regelmäßig auf unzureichende Nord-Süd-Übertragungskapazitäten. Die Folge sind wiederkehrende Abregelungen von Windkraftanlagen im Redispatch sowie eine zunehmende Zahl negativer Day-Ahead-Viertelstunden ({{de_neg_intervals_90d}} Viertelstunden im rollierenden 90-Tage-Fenster). Für Erneuerbare-Energien-Betreiber greift zusätzlich die EEG-Regelung (§ 51 EEG), wonach bei negativen Stundenmitteln am Spotmarkt der Vergütungsanspruch entfällt.",
+            "Genau an dieser Schnittstelle entstehen strategische Standortvorteile für Großbatteriespeicher (BESS). Ein netzdienlich positionierter Speicher nahe stark belasteter Umspannwerke kann überschüssigen Wind- und Solarstrom aufnehmen, bevor Abregelung notwendig wird, oder in Zeiten niedriger und negativer Börsenpreise laden und in abendlichen Lastspitzen entladen. Umgekehrt unterliegen auch Großspeicher ab 100 kW selbst den technischen Anforderungen aus Redispatch 2.0, sodass Netzbetreiber Lade- und Entladefahrpläne im Engpassfall anpassen können.",
+            "Projektentwickler und Finanzierer müssen daher beide Seiten gleichzeitig prüfen: einerseits das wirtschaftliche Spread-Potenzial der Gebotszone DE-LU ({{de_spread_2h}} EUR/MWh im 2h-Schnitt und {{de_spread_4h}} EUR/MWh im 4h-Schnitt), andererseits die regionale Dichte bereits geplanter Großspeicher ({{de_bess_pipeline_mw}} MW im MaStR), die um dieselben Netzverknüpfungspunkte konkurrieren."
+          ],
+          "bullets": [
+            "Engpass-Korridore erkennen: Kombination aus 15-Minuten-Wind-/Solar-Erzeugung (SMARD), negativen Preisstunden und regionaler BESS-Pipeline (MaStR).",
+            "Wirtschaftliche Auswirkung auf EEG-Anlagen: Unterscheidung zwischen physischer Redispatch-Abregelung (mit Ausgleich nach § 13a EnWG) und marktbedingter Nicht-Vergütung bei negativen Börsenpreisen (§ 51 EEG).",
+            "Cross-Border-Vergleich: Direktvergleich der deutschen DE-LU-Dynamik mit dem französischen Markt ({{fr_neg_hours_90d}} negative Stunden, {{fr_spread_2h}} EUR/MWh 2h-Spread)."
+          ]
+        },
+        {
+          "heading": "4. Automatisierte Auswertung statt manueller CSV-Downloads",
+          "paragraphs": [
+            "In vielen Energieunternehmen laden Analysten noch heute monatlich manuelle CSV-Pakete von Netztransparenz.de herunter, konvertieren deutsche Dezimalkommas und Zeitzonen (MEZ/MESZ-Umstellung) in Tabellenkalkulationen und führen sie mühsam mit SMARD-Preisen und MaStR-Listen zusammen. Diese manuellen Abläufe sind fehleranfällig und blockieren reproduzierbare Portfolio-Analysen.",
+            "GridCarta vereinheitlicht die Zeitstempel konsequent auf UTC mit nativer 15-Minuten-Auflösung, trennt verbindliche offene Basisdaten sauber von optionalen OAuth2-Feeds und liefert über REST-API sowie MCP-Tools ein konsistentes Datenmodell für Deutschland und Frankreich."
+          ],
+          "links": [
+            {
+              "label": "Leitfaden: Großspeicher am Umspannwerk und MaStR-Pipeline (DE)",
+              "href": "/de/umspannwerke/"
+            },
+            {
+              "label": "Analyse: Deutschland vs. Frankreich BESS-Arbitrage-Spreads (EN)",
+              "href": "/en/guides/germany-france-bess-arbitrage-spreads/"
+            },
+            {
+              "label": "GridCarta REST-API und OpenAPI-3.1-Spezifikation",
+              "href": "/api/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Was ist Redispatch 2.0 und welche Anlagen sind betroffen?",
+          "answer": "Redispatch 2.0 ist das seit Oktober 2021 nach §§ 13 und 13a EnWG geltende deutsche Engpassmanagement. Es verpflichtet Netzbetreiber sowie Betreiber von Erzeugungsanlagen, KWK-Anlagen und Stromspeichern ab 100 kW Leistung (sowie jederzeit fernsteuerbare Kleinanlagen), Netzengpässe vorausschauend durch angepasste Fahrpläne und finanzielle bzw. energetische Ausgleichsmechanismen zu beheben."
+        },
+        {
+          "question": "Wie greift man programmatisch auf Redispatch-2.0-Daten von Netztransparenz.de zu?",
+          "answer": "Netztransparenz.de bietet unter ds.netztransparenz.de/api/v1/data eine öffentliche Web-API an, die über OAuth 2.0 Client Credentials abgesichert ist. Nach Registrierung im Netztransparenz-Extranet lassen sich Client_ID und Client_Secret erzeugen, um Redispatch-Zeitreihen im CSV-Format automatisiert abzurufen."
+        },
+        {
+          "question": "Enthält der öffentliche GridCarta-V0-Snapshot bereits Live-Daten von Netztransparenz.de?",
+          "answer": "Nein. Der kostenlose V0-Snapshot nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald im Rahmen eines Piloten Zugangsdaten hinterlegt werden."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Leitfaden (DE): Umspannwerke und Großspeicher-Netzanschluss",
+          "href": "/de/umspannwerke/",
+          "description": "§ 35 BauGB, MaStR-Großspeicher-Pipeline (>= 1 MW) und Netzanschlussbegehren in Deutschland."
+        },
+        {
+          "label": "Lösung: Energy Quants und VPP (EN)",
+          "href": "/en/solutions/energy-quants-vpp/",
+          "description": "Einheitliche REST- und MCP-Schnittstelle für FR/DE-Spreads und Speicher-Pipelines."
+        },
+        {
+          "label": "GridCarta REST-API Dokumentation",
+          "href": "/api/",
+          "description": "Endpunkte, Schema-Referenz und Beispiele für den automatisierten Datenabruf."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOTZUGANG · DEUTSCHE NETZDATEN",
+        "heading": "Redispatch-Kontext, MaStR-Pipeline und 15-Min.-Spreads kombinieren",
+        "copy": "Testen Sie das harmonisierte FR+DE-Datenmodell im V0-Sandbox-Snapshot oder fordern Sie Pilot-Zugangsdaten inklusive optionaler Netztransparenz-Anbindung an.",
+        "primary_label": "Pilot-Zugang anfragen",
+        "primary_href": "/?from=guide-de-redispatch#pilot-request-box",
+        "secondary_label": "API-Spezifikation ansehen",
+        "secondary_href": "/api/"
+      }
+    },
+    {
+      "slug": "de/umspannwerke",
+      "lang": "de",
+      "schema_type": "Article",
+      "eyebrow": "STANDORTLEITFADEN · DEUTSCHLAND BESS",
+      "title": "Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA",
+      "meta_description": "Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (>= 1 MW) in Deutschland.",
+      "h1": "Umspannwerke und BESS-Netzanschluss in Deutschland: Standortsuche und MaStR-Großspeicher-Pipeline",
+      "lead": "Für Großbatteriespeicher in Deutschland entscheidet nicht mehr die Batterietechnik, sondern die freie Anschlusskapazität am Umspannwerk. Dieser Leitfaden erklärt die deutsche Netzstruktur, das Reifegradverfahren und wie die gefilterte MaStR-Pipeline (>= 1 MW) Engpässe sichtbar macht.",
+      "breadcrumb_parent": {
+        "label": "Grid Observatory",
+        "href": "/#sandbox"
+      },
+      "breadcrumb_label": "Umspannwerke und BESS DE",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{de_bess_operating_mw}} MW",
+          "label": "Installierte gewerbliche Großspeicher-Leistung (>= 1 MW) im MaStR-Archiv"
+        },
+        {
+          "value": "{{de_bess_pipeline_mw}} MW",
+          "label": "Geplante gewerbliche Großspeicher-Pipeline (>= 1 MW) im MaStR-Archiv"
+        },
+        {
+          "value": "{{de_bess_pipeline_count}}",
+          "label": "Geplante Großspeicher-Einheiten (>= 1 MW, ohne natürliche Personen)"
+        },
+        {
+          "value": "{{de_spread_2h}} EUR/MWh",
+          "label": "Mittlerer 2h-Day-Ahead-Spread in DE-LU im rollierenden 90-Tage-Fenster"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. Warum die Nähe zum Umspannwerk den deutschen BESS-Markt dominiert",
+          "paragraphs": [
+            "Großbatteriespeicher (Standalone-BESS ab 1 MW bis deutlich über 100 MW) benötigen leistungsstarke Netzverknüpfungspunkte auf der Hoch- und Höchstspannungsebene (110 kV, 220 kV oder 380 kV), um hohe Lade- und Entladeleistungen verlustarm und ohne übermäßige Kabeltrassenkosten abzuwickeln. Grundstücke im unmittelbaren Umfeld bestehender Umspannwerke (häufig im Radius von rund 200 Metern) sind deshalb extrem knapp und stark umkämpft.",
+            "Zusätzlich spielt das Bauplanungsrecht eine Schlüsselrolle: Für Großspeicher im Außenbereich kann unter gesetzlichen Voraussetzungen eine Privilegierung nach § 35 BauGB in Umspannwerksnähe greifen, was Genehmigungszeiten gegenüber einem regulären Bebauungsplanverfahren deutlich verkürzen kann. Gleichzeitig übersteigt das Volumen der eingereichten Netzanschlussbegehren bei Übertragungs- und Verteilnetzbetreibern die real verfügbaren Schaltfelder und Transformatorreserven bei Weitem.",
+            "Um spekulative Warteschlangen-Blockaden abzubauen, setzen deutsche Übertragungsnetzbetreiber zunehmend auf das sogenannte Reifegradverfahren statt auf ein reines Windhundprinzip. Für Großanschlüsse (insbesondere ab 100 MW) müssen Projektentwickler konkrete Reifegradkriterien nachweisen sowie signifikante Bearbeitungsgebühren und Sicherheitsleistungen stellen."
+          ],
+          "bullets": [
+            "Standortfaktor Umspannwerk: kurze Anschlussleitung zu 110-kV- oder 380-kV-Schaltanlagen senkt Investitionskosten und Genehmigungsrisiken erheblich.",
+            "Flexible Netzanschlussvereinbarungen: zunehmend prüfen Netzbetreiber und Entwickler kappbare oder zeitlich steuerbare Anschlusskonzepte, wenn volle Dauerleistung im Umspannwerk nicht frei ist.",
+            "Warteschlangen-Reform: Reifegradprüfungen verdrängen unvorbereitete Flächenreservierungen zugunsten baureifer BESS- und Rechenzentrumsprojekte."
+          ]
+        },
+        {
+          "heading": "2. Warum es in Deutschland keine zentrale Netzkapazitätskarte wie in Frankreich gibt",
+          "paragraphs": [
+            "Entwickler, die aus Frankreich die zentrale Plattform Caparéseau gewohnt sind, stellen beim Markteintritt in Deutschland schnell fest: Es existiert keine bundesweite öffentliche Datenbank mit tagesaktuellen freien Megawatt pro Umspannwerk. Ursache ist die dezentrale Netzstruktur aus vier Übertragungsnetzbetreibern (Amprion, TenneT, 50Hertz, TransnetBW) und rund 850 Verteilnetzbetreibern.",
+            "Einzelne Betreiber wie TransnetBW veröffentlichen interaktive Netzanschlusskarten mit Orientierungswerten, während OpenStreetMap-basierte Karten (etwa flosm) oder kommerzielle Kartentools (wie Gridscouter) physische Standorte von Umspannwerken und Leitungen darstellen. Eine verbindliche Aussage über die tatsächlich noch freie Anschlussleistung an einem konkreten Transformator erhalten Projektierer jedoch ausschließlich über eine formelle Netzanschlussanfrage (Netzanschlussbegehren) beim zuständigen Netzbetreiber.",
+            "Aus genau diesem Grund erfindet GridCarta keine synthetischen MW-Restkapazitäten für deutsche Umspannwerke. Im einheitlichen Datenmodell bleibt das Feld hosting_capacity für deutsche Netzknoten explizit null, während der Fokus auf belastbaren, amtlichen Wettbewerbs- und Marktdaten liegt: der gefilterten MaStR-Großspeicher-Pipeline und den 15-Minuten-SMARD-Preisspreads."
+          ],
+          "table": {
+            "headers": [
+              "Prüfkriterium im BESS-Screening",
+              "Verfügbarkeit in Deutschland",
+              "Abbildung in GridCarta V0"
+            ],
+            "rows": [
+              [
+                "Physische Lage der Umspannwerke",
+                "OpenStreetMap, VDE-Karten und einzelne TSO/DSO-Karten",
+                "Regionale Netzknoten mit explizitem coordinates.precision-Enum"
+              ],
+              [
+                "Verbindliche freie MW am Transformator",
+                "Kein bundesweites Open-Data-Register (~850 VNB)",
+                "hosting_capacity explizit null (keine erfundenen Schätzwerte)"
+              ],
+              [
+                "Wettbewerbs-Pipeline (In Betrieb / In Planung)",
+                "Bundesnetzagentur Marktstammdatenregister (DL-DE-BY-2.0)",
+                "Gewerbliche BESS >= 1 MW: {{de_bess_operating_mw}} MW aktiv, {{de_bess_pipeline_mw}} MW geplant"
+              ],
+              [
+                "Veränderungen im Zeitverlauf (Deltas)",
+                "Im MaStR-Webportal nur als aktueller Zustand sichtbar",
+                "Tägliche Snapshot-Diffs: NEW_PLANNED_BESS, STATUS_TRANSITION, CAPACITY_CHANGE"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3. Marktstammdatenregister (MaStR) sauber für Großspeicher >= 1 MW filtern",
+          "paragraphs": [
+            "Das Marktstammdatenregister (MaStR) der Bundesnetzagentur ist die verbindliche amtliche Quelle für sämtliche Stromerzeugungs- und Speicheranlagen in Deutschland. Für professionelle Marktanalysen birgt der Rohdatenbestand jedoch zwei typische Fallstricke: Erstens machen Millionen privater Photovoltaik-Heimspeicher über 99 Prozent der Einträge aus, zweitens enthält das Register personenbezogene Einträge natürlicher Personen, deren Weiterverarbeitung im B2B-Umfeld unnötige DSGVO-Risiken erzeugt.",
+            "GridCarta filtert die MaStR-Datenquelle (Energieträger Speicher, Status In Betrieb und In Planung) strikt auf eine Nettonennleistung von mindestens 1.000 kW (1,0 MW) und schließt sämtliche Datensätze natürlicher Personen sowie personenbezogene Anrede- oder E-Mail-Muster vor der Archivierung vollständig aus. Das Ergebnis ist ein bereinigtes gewerbliches Großspeicher-Register mit aktuell {{de_bess_operating_mw}} MW in Betrieb und {{de_bess_pipeline_mw}} MW in Planung ({{de_bess_pipeline_count}} geplante Einheiten) als Grundlage für regionale Wettbewerbsanalysen.",
+            "Durch die tägliche Archivierung erkennt der Diff-Mechanismus zudem sofort, sobald neue Großspeicher-Projekte im MaStR erscheinen (NEW_PLANNED_BESS), geplante Einheiten in Betrieb gehen (STATUS_TRANSITION) oder Nennleistungen angepasst werden (CAPACITY_CHANGE)."
+          ],
+          "callout": "Datenschutz- und Qualitätsregel: GridCarta verarbeitet für Deutschland ausschließlich juristische Personen und gewerbliche Großspeicher ab 1,0 MW (DL-DE-BY-2.0). Private Heimspeicher, Balkonkraftwerke und personenbezogene Betreibernamen werden bereits bei der Erfassung verworfen."
+        },
+        {
+          "heading": "4. Standortentscheidung für BESS und Rechenzentren im FR-DE-Vergleich",
+          "paragraphs": [
+            "Für europäische Entwickler und Infrastrukturfonds stellt sich zunehmend nicht nur die Frage, welches Umspannwerk innerhalb Deutschlands attraktiv ist, sondern wie sich Kapital allokieren lässt zwischen Deutschland (2h-Day-Ahead-Spread von {{de_spread_2h}} EUR/MWh und {{de_neg_hours_90d}} negativen Stunden im 90-Tage-Fenster bei einer Preisdifferenz DE-LU minus FR von {{de_minus_fr_spread}} EUR/MWh, jedoch stark zersplitterter DSO-Landschaft) und Frankreich (zentralisierte Caparéseau-Transparenz über {{fr_substations_total}} Postes Sources bei einem 2h-Spread von {{fr_spread_2h}} EUR/MWh und {{fr_neg_hours_90d}} negativen Stunden).",
+            "Mit einem einheitlichen JSON-Schema für beide Märkte können Teams ihre Standort-Pipelines automatisiert gegen reale Marktspreads und regionale Wettbewerbsdichte spiegeln, bevor aufwendige Netzanschlussverträge und Gutachten beauftragt werden."
+          ],
+          "links": [
+            {
+              "label": "Leitfaden (DE): Redispatch 2.0 Daten und Abregelung",
+              "href": "/de/redispatch/"
+            },
+            {
+              "label": "Leitfaden (FR): Französische Postes Sources und Caparéseau S3REnR",
+              "href": "/fr/postes-sources/"
+            },
+            {
+              "label": "GridCarta MCP-Server für KI-gestützte Standortanalyse",
+              "href": "/mcp/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Gibt es eine offizielle API für freie Netzkapazitäten an allen deutschen Umspannwerken?",
+          "answer": "Nein. Da die deutsche Stromverteilung auf vier Übertragungsnetzbetreiber und rund 850 Verteilnetzbetreiber aufgeteilt ist, existiert kein einheitliches bundesweites Open-Data-Register für freie Transformator-MW pro Umspannwerk. Verbindliche Kapazitätszusagen erfolgen erst über ein formelles Netzanschlussbegehren beim zuständigen Netzbetreiber."
+        },
+        {
+          "question": "Wie unterscheidet GridCarta Großspeicher von privaten Heimspeichern im MaStR?",
+          "answer": "GridCarta filtert die MaStR-Stromspeicherdaten auf eine Mindestleistung von 1,0 MW (1.000 kW Nettonennleistung) für Einheiten in Betrieb und in Planung und verwirft sämtliche Einträge natürlicher Personen bereits vor der Speicherung."
+        },
+        {
+          "question": "Welche Rolle spielt der Abstand zum Umspannwerk beim Netzanschluss von Batteriespeichern?",
+          "answer": "Geringe Entfernungen (oft im Bereich bis rund 200 Meter) zu einem 110-kV- bis 380-kV-Umspannwerk senken die Kosten für die Kabeltrasse drastisch und können unter den gesetzlichen Voraussetzungen eine bauplanungsrechtliche Privilegierung im Außenbereich nach § 35 BauGB unterstützen."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Leitfaden (DE): Redispatch 2.0 Daten",
+          "href": "/de/redispatch/",
+          "description": "Engpassmanagement nach § 13a EnWG, Netztransparenz-API und Abregelung."
+        },
+        {
+          "label": "Lösung: BESS Developers (EN)",
+          "href": "/en/solutions/bess-developers/",
+          "description": "Standortscreening für Batteriespeicher in Frankreich und Deutschland."
+        },
+        {
+          "label": "GridCarta REST-API (/v1/queues/bess)",
+          "href": "/api/",
+          "description": "Programmatischer Zugriff auf die bereinigte gewerbliche BESS-Pipeline."
+        }
+      ],
+      "cta": {
+        "eyebrow": "PILOTZUGANG · DEUTSCHE BESS-PIPELINE",
+        "heading": "MaStR-Großspeicher-Deltas und DE-LU-Spreads automatisiert abrufen",
+        "copy": "Prüfen Sie den öffentlichen V0-Datensatz oder fordern Sie Pilot-Zugangsdaten für tägliche MaStR-Statusänderungen und Cross-Border-Analysen an.",
+        "primary_label": "Pilot-Zugang anfragen",
+        "primary_href": "/?from=guide-de-umspannwerke#pilot-request-box",
+        "secondary_label": "V0-Sandbox öffnen",
+        "secondary_href": "/#sandbox"
+      }
+    },
+    {
+      "slug": "fr/postes-sources",
+      "lang": "fr",
+      "schema_type": "Article",
+      "eyebrow": "GUIDE TECHNIQUE · RÉSEAU ÉLECTRIQUE FRANCE",
+      "title": "Postes sources, Caparéseau et S3REnR 2026 · GRIDCARTA",
+      "meta_description": "Capacité d'accueil des postes sources RTE et Enedis sur Caparéseau, quote-part S3REnR, file d'attente raccordement BESS, registre ODRÉ et suivi des deltas.",
+      "h1": "Postes sources, Caparéseau et S3REnR : suivre les capacités d'accueil et la file d'attente BESS en France",
+      "lead": "En France, la faisabilité d'un projet de stockage batterie (BESS), solaire, éolien ou data center se joue à l'échelle du poste source. Ce guide détaille la lecture de Caparéseau, le calcul de la quote-part S3REnR, le croisement avec le registre ODRÉ et l'intérêt d'un archivage quotidien des deltas.",
+      "breadcrumb_parent": {
+        "label": "Observatoire réseau",
+        "href": "/#sandbox"
+      },
+      "breadcrumb_label": "Postes sources et S3REnR",
+      "published_date": "2026-12-18",
+      "kpis": [
+        {
+          "value": "{{fr_substations_total}}",
+          "label": "Postes sources français suivis dans l'archive quotidienne Caparéseau"
+        },
+        {
+          "value": "{{fr_available_mw_total}} MW",
+          "label": "Capacité restante disponible cumulée sur les postes sources archivés"
+        },
+        {
+          "value": "{{fr_queue_s3renr_mw_total}} MW",
+          "label": "Puissance cumulée en file d'attente S3REnR sur les postes suivis"
+        },
+        {
+          "value": "{{fr_neg_hours_90d}} h",
+          "label": "Heures à prix spot négatifs en France sur 90 jours glissants (SMARD 15 min)"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "1. Rôle du poste source et fonctionnement du S3REnR (RTE, Enedis et ELD)",
+          "paragraphs": [
+            "Le poste source constitue l'interface physique stratégique entre le réseau public de transport haute et très haute tension (HTB, géré par RTE) et les réseaux publics de distribution moyenne tension (HTA, gérés par Enedis sur environ 95 pour cent du territoire métropolitain et par les Entreprises Locales de Distribution sur le solde). C'est à ce noeud précis que se concentrent aujourd'hui les contraintes de raccordement pour les parcs photovoltaïques, les parcs éoliens, les batteries stationnaires (BESS) et les grands projets industriels ou data centers.",
+            "Pour mutualiser les coûts de renforcement des réseaux amont liés à la transition énergétique, le Code de l'énergie a institué les Schémas Régionaux de Raccordement au Réseau des Énergies Renouvelables (S3REnR). Chaque schéma régional définit une capacité globale réservée, un programme d'ouvrages à créer ou renforcer et une quote-part régionale exprimée en milliers d'euros par mégawatt (kEUR/MW) que chaque producteur acquitte lors de son raccordement.",
+            "Le portail public Caparéseau, publié conjointement par RTE, Enedis et les ELD, rend ces indicateurs consultables poste source par poste source sur l'ensemble des {{fr_substations_total}} postes sources recensés. Il distingue la capacité réservée au titre du S3REnR, la capacité restant à affecter, la puissance en file d'attente S3REnR, la capacité restante disponible, le taux de remplissage et les éventuelles notes de travaux programmés."
+          ],
+          "bullets": [
+            "Capacité réservée S3REnR : enveloppe totale dédiée à l'accueil des énergies renouvelables sur le poste source ou la zone considérée.",
+            "File d'attente S3REnR : somme des projets en cours d'instruction qui consomment déjà une partie de l'enveloppe théorique ({{fr_queue_s3renr_mw_total}} MW cumulés dans l'archive).",
+            "Quote-part S3REnR (kEUR/MW) : contribution financière mutualisée fixée par région et révisée lors des adaptations ou révisions de schéma régional.",
+            "Capacité restante disponible : marge résiduelle mobilisable avant saturation du schéma régional ({{fr_available_mw_total}} MW cumulés sur les postes archivés)."
+          ]
+        },
+        {
+          "heading": "2. Spécificités du raccordement BESS, saturation HTB et Offre MOP",
+          "paragraphs": [
+            "Le développement rapide du stockage par batterie de grande puissance (BESS) en France modifie profondément la dynamique des files d'attente chez RTE et Enedis. Contrairement à une centrale solaire ou éolienne strictement productrice, une batterie fonctionne en double flux (injection et soutirage). Selon son profil de pilotage et la configuration locale du réseau, un actif BESS ne génère pas systématiquement les mêmes besoins de renforcement qu'un producteur pur, mais son instruction reste étroitement liée à la disponibilité des transformateurs HTB/HTA et des cellules haute tension.",
+            "Face à l'afflux massif de demandes de raccordement stockage et data centers sur le réseau de transport, la logique historique du premier arrivé, premier servi cède progressivement la place à des critères de maturité de projet (premier prêt, premier servi) afin d'évincer les réservations spéculatives. En parallèle, lorsque le S3REnR d'un poste source est saturé ou que les délais de travaux mutualisés dépassent la fenêtre de bancabilité d'un projet, les développeurs examinent fréquemment le recours à une Offre de Mise en Oeuvre Particulière (Offre MOP), qui permet de financer directement un renforcement dédié en dehors du calendrier mutualisé.",
+            "L'économie de ces projets reste par ailleurs soutenue par la montée des prix spot négatifs en France : sur les 90 derniers jours glissants au {{snapshot_date}}, la zone France totalise {{fr_neg_hours_90d}} heures négatives ({{fr_neg_intervals_90d}} quarts d'heure) et un spread journalier moyen 2 heures de {{fr_spread_2h}} EUR/MWh (contre {{de_spread_2h}} EUR/MWh en Allemagne)."
+          ],
+          "table": {
+            "headers": [
+              "Indicateur analysé",
+              "Source officielle française",
+              "Usage en prospection BESS, EnR et data center"
+            ],
+            "rows": [
+              [
+                "Capacité restante et taux de remplissage",
+                "Caparéseau (RTE, Enedis et ELD)",
+                "Écarter immédiatement les postes saturés à plus de 100 pour cent et repérer les marges disponibles"
+              ],
+              [
+                "Quote-part S3REnR régionale",
+                "Caparéseau (paramètres régionaux S3REnR)",
+                "Intégrer le coût de raccordement amont (kEUR/MW) dès le modèle financier initial"
+              ],
+              [
+                "Parc stockage déjà raccordé par poste",
+                "ODRÉ (Registre national, Licence Ouverte Etalab v2.0)",
+                "Mesurer la concurrence stockage locale ({{fr_bess_operating_mw}} MW actifs) sur le même code poste source"
+              ],
+              [
+                "Évolution quotidienne (deltas)",
+                "Archivage quotidien GridCarta depuis t0 ({{days_tracked}} jour(s) suivis)",
+                "Détecter les ouvertures de capacité, hausses de file d'attente et révisions de quote-part"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "3. Pourquoi Caparéseau seul ne suffit pas : écrasement quotidien et croisement ODRÉ",
+          "paragraphs": [
+            "Aussi utile soit-il pour une consultation ponctuelle sur carte, le portail Caparéseau présente trois limites opérationnelles pour les équipes qui suivent des dizaines de postes sources chaque semaine. Premièrement, le fichier national publié est écrasé quotidiennement sans historique des éditions précédentes : il est impossible de savoir si une capacité disponible de 15 MW vient de s'ouvrir suite à un abandon de projet ou si elle se vide rapidement depuis trois mois.",
+            "Deuxièmement, Caparéseau ne détaille pas les installations de stockage déjà raccordées derrière chaque poste. Ce détail figure sur la plateforme Open Data Réseaux Énergies (ODRÉ), dans le Registre national des installations de production et de stockage d'électricité (article L.142-9-1 du Code de l'énergie, Licence Ouverte Etalab v2.0). Troisièmement, les données de localisation précise des ouvrages électriques font l'objet d'ajustements de sécurité publique : tout outil SIG doit documenter explicitement si une coordonnée correspond au poste exact ou au centroïde communal.",
+            "GridCarta résout ces trois points en normalisant le code poste source pour joindre Caparéseau et ODRÉ, en conservant un indicateur explicite de précision géographique (coordinates.precision), et en archivant chaque instantané quotidien afin d'émettre des événements structurés (HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE et WORKS_UPDATED)."
+          ],
+          "callout": "Transparence sur la profondeur historique : Caparéseau ne publie pas d'archive rétrospective officielle. L'historique de deltas GridCarta se construit donc jour après jour à compter du lancement de l'archive V0 ({{days_tracked}} jour(s) archivés au {{snapshot_date}}), tandis que les millésimes ODRÉ et les séries 15 minutes SMARD offrent déjà un recul pluriannuel."
+        },
+        {
+          "heading": "4. Intégration dans vos workflows SIG, API REST et agents IA",
+          "paragraphs": [
+            "Les équipes foncières, les directions développement EnR et les investisseurs BESS peuvent exploiter les données françaises de GridCarta soit dans le bac à sable interactif, soit en téléchargeant le jeu JSON harmonisé, soit via l'API REST OpenAPI 3.1 et le serveur MCP en lecture seule (accès pilote sur demande).",
+            "Chaque fiche poste source embarque sa traçabilité complète (provenance.sources) vers Caparéseau, ODRÉ (Etalab v2.0) et SMARD (CC BY 4.0), sans aucune donnée personnelle. Les indicateurs publiés servent au pré-filtrage territorial et ne se substituent jamais à une Proposition Technique et Financière (PTF) ni à une étude exploratoire officielle de RTE ou d'Enedis."
+          ],
+          "links": [
+            {
+              "label": "Comparer les spreads BESS France et Allemagne (EN)",
+              "href": "/en/guides/germany-france-bess-arbitrage-spreads/"
+            },
+            {
+              "label": "Voir le guide européen des capacités d'accueil (EN)",
+              "href": "/en/guides/eu-grid-hosting-capacity-data/"
+            },
+            {
+              "label": "Consulter la spécification API REST GridCarta",
+              "href": "/api/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Qu'est-ce que le S3REnR et à quoi correspond la quote-part régionale ?",
+          "answer": "Le Schéma Régional de Raccordement au Réseau des Énergies Renouvelables (S3REnR) planifie les créations et renforcements de postes sources et de lignes nécessaires pour accueillir les renouvelables dans chaque région. La quote-part (exprimée en kEUR/MW) représente la contribution financière mutualisée payée par les producteurs pour financer ces ouvrages communs."
+        },
+        {
+          "question": "Comment connaître l'historique d'évolution de la capacité d'accueil d'un poste source ?",
+          "answer": "Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens à partir du lancement V0 et génère un journal structuré des deltas détectés."
+        },
+        {
+          "question": "La capacité restante affichée sur Caparéseau vaut-elle garantie de raccordement pour une batterie BESS ou un data center ?",
+          "answer": "Non. Les chiffres Caparéseau portent sur l'enveloppe S3REnR de production et constituent un indicateur de pré-screening. Le stockage fonctionne en double flux (injection et soutirage) et un data center en soutirage pur : seule une étude officielle de RTE ou d'Enedis (et, le cas échéant, une PTF) engage le gestionnaire de réseau."
+        }
+      ],
+      "related_links": [
+        {
+          "label": "Solution : Développeurs BESS (EN)",
+          "href": "/en/solutions/bess-developers/",
+          "description": "Croiser capacité Caparéseau, concurrence MaStR et spreads 15 minutes FR et DE."
+        },
+        {
+          "label": "Solution : Origination EnR (EN)",
+          "href": "/en/solutions/renewable-origination/",
+          "description": "Suivi automatisé des quotes-parts S3REnR, saturations de postes et prix négatifs."
+        },
+        {
+          "label": "Serveur MCP GridCarta",
+          "href": "/mcp/",
+          "description": "Interroger les postes sources et deltas quotidiens depuis Claude ou Cursor."
+        }
+      ],
+      "cta": {
+        "eyebrow": "ACCÈS PILOTE · POSTES SOURCES FRANCE",
+        "heading": "Suivre automatiquement les deltas Caparéseau et S3REnR",
+        "copy": "Explorez les postes sources français dans la démo V0 ou demandez un accès pilote au flux quotidien de deltas Caparéseau, registre ODRÉ et spreads 15 minutes.",
+        "primary_label": "Demander un accès pilote",
+        "primary_href": "/?from=guide-fr-postes-sources#pilot-request-box",
+        "secondary_label": "Explorer la carte V0",
+        "secondary_href": "/#sandbox"
+      }
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+    />
+    <meta
+      name="description"
+      content="Empirical FR vs DE grid study (2026-12-18): 3,116 FR substations, 13,655.1 MW planned DE BESS, and 15-min spreads."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#102a43" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="GRIDCARTA" />
+    <meta property="og:title" content="FR vs DE BESS Spreads and Grid Congestion 2026 · GRIDCARTA" />
+    <meta property="og:description" content="Empirical FR vs DE grid study (2026-12-18): 3,116 FR substations, 13,655.1 MW planned DE BESS, and 15-min spreads." />
+    <meta property="og:url" content="https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/" />
+    <meta property="og:image" content="https://gridcarta.com/assets/study-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FR vs DE BESS Spreads and Grid Congestion 2026 · GRIDCARTA" />
+    <meta name="twitter:description" content="Empirical FR vs DE grid study (2026-12-18): 3,116 FR substations, 13,655.1 MW planned DE BESS, and 15-min spreads." />
+    <link rel="canonical" href="https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>FR vs DE BESS Spreads and Grid Congestion 2026 · GRIDCARTA</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gridcarta.com/#organization",
+      "name": "GRIDCARTA",
+      "alternateName": [
+        "GridCarta",
+        "gridcarta.com"
+      ],
+      "url": "https://gridcarta.com/",
+      "logo": "https://gridcarta.com/favicon.svg"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/#article",
+      "url": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/",
+      "headline": "France vs Germany BESS Arbitrage Spreads and Grid Congestion (2026 Study)",
+      "name": "FR vs DE BESS Spreads and Grid Congestion 2026 · GRIDCARTA",
+      "description": "Empirical FR vs DE grid study (2026-12-18): 3,116 FR substations, 13,655.1 MW planned DE BESS, and 15-min spreads.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://gridcarta.com/assets/study-cover.png",
+      "author": {
+        "@id": "https://gridcarta.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://gridcarta.com/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/#dataset",
+      "name": "GridCarta FR and DE Grid Congestion and 15-Minute BESS Spreads (2026)",
+      "description": "Empirical FR vs DE grid study (2026-12-18): 3,116 FR substations, 13,655.1 MW planned DE BESS, and 15-min spreads.",
+      "url": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@id": "https://gridcarta.com/#organization"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://gridcarta.com/data/opendata/gridcarta_fr_de_global_kpis_2026.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://gridcarta.com/data/opendata/gridcarta_fr_regions_s3renr_2026.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://gridcarta.com/data/opendata/gridcarta_de_bundeslaender_bess_2026.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://gridcarta.com/data/opendata/gridcarta_fr_de_daily_spreads_90d.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://gridcarta.com/data/study_fr_de_bess_2026_aggregate.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "GridCarta",
+          "item": "https://gridcarta.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Substations Observatory",
+          "item": "https://gridcarta.com/en/substations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FR vs DE BESS Study 2026",
+          "item": "https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What upstream datasets back the GridCarta 2026 FR vs DE study?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All figures derive strictly from four official open datasets archived on 2026-12-18: Capareseau (3,116 French substations), ODRE national storage registry (Etalab v2.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0, strictly corporate units >= 1.0 MW with zero natural-person PII), and Bundesnetzagentur SMARD.de 15-minute Day-Ahead series (CC BY 4.0)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are autumn/winter negative price hours lower than full-year totals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rolling 90-day metrics ending in December capture the autumn and early-winter period when solar midday surpluses are seasonally lower and evening thermal ramps are steeper, driving high daily 2-hour spreads (163.52 EUR/MWh FR and 161.73 EUR/MWh DE-LU) alongside fewer negative hours than spring/summer peaks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download the raw aggregated CSV tables for independent verification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Four single-grain UTF-8 tidy CSVs (global KPIs, French regions S3REnR, German Bundeslaender BESS pipeline, and 90-day daily FR/DE spreads) plus the full JSON aggregate are published directly under /data/opendata/ with open-license provenance."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="seo-page">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <a class="brand-wordmark" href="/">
+            <svg
+              class="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>GRIDCARTA</span>
+          </a>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+        </div>
+        <a class="topbar-contact-link" href="/">← Back to Explorer</a>
+      </div>
+    </header>
+
+    <main class="seo-main">
+      <div class="container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><a href="/en/substations/">Substations Observatory</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">/</li>
+        <li class="breadcrumb-item"><span aria-current="page">FR vs DE BESS Study 2026</span></li>
+        </ol>
+      </nav>
+
+      <div class="seo-top-band">
+        <header class="seo-hero">
+          <p class="eyebrow">EMPIRICAL STUDY · FR AND DE POWER GRIDS 2026</p>
+          <h1 class="seo-title">France vs Germany BESS Arbitrage Spreads and Grid Congestion (2026 Study)</h1>
+          <p class="seo-lead">Empirical cross-border benchmark archived 2026-12-18 combining 3,116 French Capareseau substations, 18,766.0 MW of corporate German MaStR batteries (&gt;= 1 MW), and native 15-minute SMARD Day-Ahead price spreads.</p>
+          <div class="seo-meta-row">
+            <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Snapshot 2026-12-18 · Open-Data Exports Included</span>
+          </div>
+        </header>
+        <div class="seo-kpi-strip">
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">3,116</span>
+            <span class="seo-kpi-label">French Capareseau substations (37,696.3 MW queue)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-label">Planned DE corporate BESS (&gt;= 1 MW, 721 units)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">161.73 / 163.52 EUR</span>
+            <span class="seo-kpi-label">90-day mean daily 2h BESS spread (DE-LU vs FR, 15-min SMARD)</span>
+          </div>
+          <div class="seo-kpi-cell">
+            <span class="seo-kpi-value">12.75 h / 6.75 h</span>
+            <span class="seo-kpi-label">90-day negative Day-Ahead hours (DE-LU vs FR, 15-min intervals)</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="prose-article">
+        <section class="seo-section">
+          <h2 class="seo-section-heading">1. National Structural Baseline: France S3REnR vs Germany MaStR</h2>
+          <p>Across France's 3,116 archived Capareseau substations, S3REnR schemes represent 72,492.5 MW of reserved hosting capacity, 37,696.3 MW currently in the S3REnR connection queue, and 25,871.9 MW of remaining available headroom. Joining the ODRE national production and storage registry on normalized substation codes identifies 748 storage units totaling 1,573.1 MW across 470 matched substations.</p>
+          <p>In Germany, where roughly 850 DSOs prevent a single federal substation headroom feed, filtering the Bundesnetzagentur MaStR strictly to corporate battery storage units &gt;= 1.0 MW (excluding pumped hydro and natural-person records) surfaces 5,110.9 MW operating across 618 units and 13,655.1 MW planned across 721 units (18,766.0 MW combined across 305 regional hubs).</p>
+          <figure class="bar-chart-card">
+            <figcaption class="bar-chart-title">Sampled French Capareseau S3REnR Queue Pressure by Region (MW, 120-Node V0 Cohort)</figcaption>
+            <svg class="bar-chart-svg" viewBox="0 0 760 256" role="img" aria-label="Sampled French Capareseau S3REnR Queue Pressure by Region (MW, 120-Node V0 Cohort)">
+            <g>
+              <text class="bar-svg-label" x="0" y="26">Nouvelle-Aquitaine</text>
+              <rect class="bar-svg-track" x="240" y="14" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="14" width="390" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="26">4,673 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="56">Centre-Val de Loire</text>
+              <rect class="bar-svg-track" x="240" y="44" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="44" width="94" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="56">1,130 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="86">Grand Est</text>
+              <rect class="bar-svg-track" x="240" y="74" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="74" width="41" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="86">489 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="116">Auvergne-Rhône-Alpes</text>
+              <rect class="bar-svg-track" x="240" y="104" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="104" width="38" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="116">455 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="146">Bourgogne-Franche-Comté</text>
+              <rect class="bar-svg-track" x="240" y="134" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="134" width="30" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="146">359 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="176">Hauts-de-France</text>
+              <rect class="bar-svg-track" x="240" y="164" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="164" width="16" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="176">194 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="206">Normandie</text>
+              <rect class="bar-svg-track" x="240" y="194" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="194" width="10" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="206">122 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="236">Provence-Alpes-Côte d’Azur</text>
+              <rect class="bar-svg-track" x="240" y="224" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-queue" x="240" y="224" width="9" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="236">103 MW</text>
+            </g>
+            </svg>
+          </figure>
+          <figure class="bar-chart-card">
+            <figcaption class="bar-chart-title">Sampled German Corporate BESS Fleet by Bundesland (&gt;= 1 MW, Operating + Planned MW)</figcaption>
+            <svg class="bar-chart-svg" viewBox="0 0 760 256" role="img" aria-label="Sampled German Corporate BESS Fleet by Bundesland (&gt;= 1 MW, Operating + Planned MW)">
+            <g>
+              <text class="bar-svg-label" x="0" y="26">Sachsen</text>
+              <rect class="bar-svg-track" x="240" y="14" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="14" width="390" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="26">3,230 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="56">Brandenburg</text>
+              <rect class="bar-svg-track" x="240" y="44" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="44" width="341" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="56">2,824 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="86">Bayern</text>
+              <rect class="bar-svg-track" x="240" y="74" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="74" width="255" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="86">2,111 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="116">Nordrhein-Westfalen</text>
+              <rect class="bar-svg-track" x="240" y="104" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="104" width="236" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="116">1,957 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="146">Sachsen-Anhalt</text>
+              <rect class="bar-svg-track" x="240" y="134" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="134" width="131" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="146">1,083 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="176">Mecklenburg-Vorpommern</text>
+              <rect class="bar-svg-track" x="240" y="164" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="164" width="93" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="176">772 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="206">Schleswig-Holstein</text>
+              <rect class="bar-svg-track" x="240" y="194" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="194" width="87" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="206">724 MW</text>
+            </g>
+            <g>
+              <text class="bar-svg-label" x="0" y="236">Niedersachsen</text>
+              <rect class="bar-svg-track" x="240" y="224" width="390" height="14" rx="2" />
+              <rect class="bar-svg-fill-spread" x="240" y="224" width="84" height="14" rx="2" />
+              <text class="bar-svg-val" x="642" y="236">695 MW</text>
+            </g>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">2. Rolling 90-Day 15-Minute Day-Ahead Spreads (FR vs DE-LU)</h2>
+          <p>Using native 15-minute SMARD quarterhour series aligned in UTC, both markets posted steep gross daily arbitrage spreads over the 90-day autumn/winter window ending 2026-12-18. France averaged 163.52 EUR/MWh (2-hour top-8 minus bottom-8 intervals) and 144.77 EUR/MWh (4-hour), closely matching Germany/Luxembourg at 161.73 EUR/MWh (2-hour) and 143.15 EUR/MWh (4-hour), while DE-LU traded +12.74 EUR/MWh above FR on average.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Rolling 90-Day Metric (15-Min SMARD UTC)</th><th>France (FR)</th><th>Germany (DE-LU)</th></tr></thead>
+              <tbody>
+              <tr><td>Observation window (UTC)</td><td>2026-09-21 to 2026-12-19</td><td>2026-09-20 to 2026-12-18</td></tr>
+              <tr><td>Negative 15-min intervals (&lt; 0 EUR/MWh)</td><td>27</td><td>51</td></tr>
+              <tr><td>Equivalent negative hours</td><td>6.75 h</td><td>12.75 h</td></tr>
+              <tr><td>Min / Max Day-Ahead price (EUR/MWh)</td><td>-2.03 / 864.94</td><td>-2.99 / 994.19</td></tr>
+              <tr><td>Mean daily 2h BESS spread (EUR/MWh)</td><td>163.52 EUR/MWh</td><td>161.73 EUR/MWh</td></tr>
+              <tr><td>Mean daily 4h BESS spread (EUR/MWh)</td><td>144.77 EUR/MWh</td><td>143.15 EUR/MWh</td></tr>
+              <tr><td>Mean DE-LU minus FR wholesale spread</td><td>Baseline zone</td><td>+12.74 EUR/MWh</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout-rail"><p>Methodology note: daily spreads measure gross wholesale Day-Ahead potential before round-trip efficiency losses, grid tariffs, or battery degradation. Capareseau daily delta history begins at V0 archival launch (1 snapshot day(s) recorded as of 2026-12-18).</p></aside>
+        </section>
+
+        <section class="seo-section">
+          <h2 class="seo-section-heading">3. Downloadable Open-Data Tidy CSVs and JSON Aggregate</h2>
+          <p>All four single-grain tidy CSV files use UTF-8 without BOM, LF line endings, comma delimiters, period decimals, and ASCII snake_case headers under 63 bytes for immediate ingestion into DuckDB, pandas, R, or data.gouv.fr Tabular Explorer.</p>
+          <ul class="prose-list">
+            <li><a href="/data/opendata/gridcarta_fr_de_global_kpis_2026.csv">Global FR and DE KPIs CSV (gridcarta_fr_de_global_kpis_2026.csv)</a></li>
+            <li><a href="/data/opendata/gridcarta_fr_regions_s3renr_2026.csv">French Regional S3REnR Summary CSV (gridcarta_fr_regions_s3renr_2026.csv)</a></li>
+            <li><a href="/data/opendata/gridcarta_de_bundeslaender_bess_2026.csv">German Bundeslaender Corporate BESS CSV (gridcarta_de_bundeslaender_bess_2026.csv)</a></li>
+            <li><a href="/data/opendata/gridcarta_fr_de_daily_spreads_90d.csv">90-Day Daily 15-Min FR vs DE Spreads CSV (gridcarta_fr_de_daily_spreads_90d.csv)</a></li>
+            <li><a href="/data/study_fr_de_bess_2026_aggregate.json">Complete JSON Study Aggregate (study_fr_de_bess_2026_aggregate.json)</a></li>
+          </ul>
+        </section>
+      </article>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">What upstream datasets back the GridCarta 2026 FR vs DE study?</summary>
+            <div class="faq-answer">
+              <p>All figures derive strictly from four official open datasets archived on 2026-12-18: Capareseau (3,116 French substations), ODRE national storage registry (Etalab v2.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0, strictly corporate units &gt;= 1.0 MW with zero natural-person PII), and Bundesnetzagentur SMARD.de 15-minute Day-Ahead series (CC BY 4.0).</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why are autumn/winter negative price hours lower than full-year totals?</summary>
+            <div class="faq-answer">
+              <p>Rolling 90-day metrics ending in December capture the autumn and early-winter period when solar midday surpluses are seasonally lower and evening thermal ramps are steeper, driving high daily 2-hour spreads (163.52 EUR/MWh FR and 161.73 EUR/MWh DE-LU) alongside fewer negative hours than spring/summer peaks.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can I download the raw aggregated CSV tables for independent verification?</summary>
+            <div class="faq-answer">
+              <p>Yes. Four single-grain UTF-8 tidy CSVs (global KPIs, French regions S3REnR, German Bundeslaender BESS pipeline, and 90-day daily FR/DE spreads) plus the full JSON aggregate are published directly under /data/opendata/ with open-license provenance.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="seo-section">
+        <h2 class="seo-section-heading">Related resources</h2>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="/en/substations/">
+            <strong>European Substations Observatory</strong>
+            <span>Cross-border FR Capareseau and DE MaStR regional directory.</span>
+          </a>
+          <a class="related-link-card" href="/en/queues/bess/">
+            <strong>FR and DE Utility BESS Queues</strong>
+            <span>Top corporate German BESS clusters and French ODRE/S3REnR queue rankings.</span>
+          </a>
+          <a class="related-link-card" href="/api/">
+            <strong>GridCarta REST API and OpenAPI 3.1</strong>
+            <span>Programmatic JSON access to nodes, daily deltas, spreads, and BESS queues.</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </main>
+    <section class="seo-cta-band">
+      <div class="container">
+        <div class="seo-cta-box">
+          <div class="seo-cta-copy">
+            <p class="eyebrow">OPEN-DATA BENCHMARK · PILOT ACCESS</p>
+            <h2>Automate daily FR and DE grid-delta and spread tracking</h2>
+            <p>Request pilot credentials for daily Capareseau and MaStR diffs, 15-minute SMARD backfills since 2022, REST API endpoints, and read-only MCP tools.</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn-primary" href="/?from=study-2026#pilot-request-box">Request pilot data access</a>
+            <a class="btn-secondary" href="/#sandbox">Explore interactive V0 map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-copy">
+            <svg
+              class="footer-mark"
+              width="16"
+              height="16"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="6" fill="#102A43" />
+              <path
+                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
+                stroke="#FFFFFF"
+                stroke-width="2.8"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+          </div>
+          <nav class="footer-links" aria-label="Legal and provenance links">
+            <a href="/en/substations/">Substations</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/queues/bess/">BESS Queues</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/api/">API</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/mcp/">MCP</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/privacy">Privacy</a>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a href="/sources">Sources</a>
+          </nav>
+        </div>
+        <p class="footer-note">
+          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
+          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
+          and <strong>Caparéseau Public Reuse</strong>.<br />
+          Automated telemetry for screening only. Binding grid-connection offers are issued solely
+          by the competent TSO or DSO.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
