@@ -334,7 +334,7 @@ class GcsArchiveSink:
         """Initialize a GCS JSON API archive sink.
 
         Args:
-            bucket: Target GCS bucket name (e.g., ``gridcarta-lakehouse-marble-fund``).
+            bucket: Target GCS bucket name (e.g., ``gridcarta-lakehouse``).
             prefix: Optional bucket-level object prefix applied transparently to all
                 reads, writes, and listings.
             allow_gcloud_fallback: Fall back to ``gcloud auth print-access-token`` when

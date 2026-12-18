@@ -6,7 +6,7 @@
 > [!NOTE]
 > **Scope & Governance (`GEMINI.md` Time-Asymmetric Moat Exception):**
 > - Niche `D2` (`02-gridcarta-grid` / `gridcarta.com`) operates under `ARCHIVING_V0` to accumulate irreversible daily hosting-capacity and grid-queue deltas (`bronze/` -> `silver/` -> `gold/`) at `< 5 EUR/mo`.
-> - All GCP resources live strictly in project **`marble-fund`** (`projectNumber: 880548813542`) and carry the mandatory **`gridcarta-`** prefix (`gridcarta-lakehouse-marble-fund`, `gridcarta-collector@marble-fund.iam.gserviceaccount.com`, `gridcarta-containers`, `gridcarta-collector-job`, `gridcarta-daily-sync`, `gridcarta-weekly-sync`, `gridcarta-entsoe-api-token`, `gridcarta-netztransparenz-client-id`, `gridcarta-netztransparenz-client-secret`).
+> - All GCP resources live strictly in project **`marble-fund`** (`projectNumber: 880548813542`) and carry the mandatory **`gridcarta-`** prefix (`gridcarta-lakehouse`, `gridcarta-collector@marble-fund.iam.gserviceaccount.com`, `gridcarta-containers`, `gridcarta-collector-job`, `gridcarta-daily-sync`, `gridcarta-weekly-sync`, `gridcarta-entsoe-api-token`, `gridcarta-netztransparenz-client-id`, `gridcarta-netztransparenz-client-secret`).
 > - **Zero PII:** Only corporate/industrial utility-scale (`>= 1 MW`) grid and market telemetry is ingested.
 
 ---
@@ -70,21 +70,17 @@ Based on GridCarta's requirements (low-cost EU cold archival of immutable `bronz
 
 ### Proposed Configurations
 
-* **Bucket Name**: `gs://gridcarta-lakehouse-marble-fund` (**✅ Available** — verified `not found: 404` via global `gcloud storage buckets describe` on `2026-12-18`)
+* **Bucket Name**: `gs://gridcarta-lakehouse` (**✅ Available** — verified `not found: 404` via global `gcloud storage buckets describe` on `2026-12-18`)
 * **Project**: `marble-fund` (`880548813542`)
 * **Location**: `europe-west1` (Belgium, Regional — co-located with Cloud Run Job `gridcarta-collector-job` and Artifact Registry `gridcarta-containers` to achieve zero inter-region egress and maintain EU data residency)
-* **Storage Class**: `STANDARD` (Default; explicit OLM transitions govern `bronze/` while `silver/` and `gold/` remain `STANDARD`; Autoclass is intentionally **disabled** because GCS forbids combining Autoclass with `SetStorageClass` / `matchesStorageClass` lifecycle rules)
+* **Storage Class**: Pure `STANDARD` (`< 0.5 GB/yr` compressed gzipped volume = `~$0.01/mo`; `NEARLINE`/`COLDLINE` lifecycle transitions intentionally omitted to avoid retrieval fees and minimum-duration penalties when replaying `bronze/` into DuckDB/BigQuery/ClickHouse)
 * **Uniform Bucket-Level Access (UBLA)**: Enabled (`--uniform-bucket-level-access`) (✅ Secure Default)
 * **Public Access Prevention (PAP)**: Enforced (`--public-access-prevention`) (✅ Secure Default — lakehouse is strictly private; static public sandbox deploys separately via Cloudflare Workers)
 * **Encryption Enforcement**: CSEK Restricted (`gmekEnforcement: NotRestricted`, `cmekEnforcement: NotRestricted`, `csekEnforcement: FullyRestricted`, Google-managed encryption key default for `< 5 EUR/mo` V0 budget; CMEK can be added upon graduation) (✅ Secure Default)
 * **Soft Delete**: Enabled (`7d`, `--soft-delete-duration=7d`) (✅ Secure Default)
 * **Retention Lock (Bucket Lock / Object Lock)**: Not enabled in `ARCHIVING_V0` lab mode. *(Caution: if ever added post-graduation, locking a Bucket Lock or Object Lock policy is **permanent and irreversible** — no administrator or Google Cloud Support can shorten or remove a locked retention policy until expiration.)*
 * **Use-case specific settings**:
-  * **Object Lifecycle Management (`niches/02-gridcarta-grid/infra/gcs_lifecycle.json`)**:
-    * `AbortIncompleteMultipartUpload` after `7` days (all prefixes).
-    * `bronze/` prefix: transition `STANDARD` -> `NEARLINE` at `90` days; transition `STANDARD`/`NEARLINE` -> `COLDLINE` at `365` days.
-    * `silver/` and `gold/` prefixes: excluded from transition rules, remaining `STANDARD` indefinitely.
-    * **Prefix invariant:** Keep `GRIDCARTA_ARCHIVE_PREFIX` empty (`""`) on the Cloud Run Job so keys start literally with `bronze/`, `silver/`, `gold/` and match `matchesPrefix: ["bronze/"]`.
+  * **No `NEARLINE`/`COLDLINE` Lifecycle Policy:** Kept in pure `STANDARD` across `bronze/`, `silver/`, and `gold/` (`GRIDCARTA_ARCHIVE_PREFIX` stays empty `""` so objects land cleanly under `bronze/`, `silver/`, `gold/`).
   * **Governance Labels**: `product=gridcarta,niche=02-gridcarta-grid,env=v0-archive,cost-center=daas-labs`.
     * *Important `gcloud` constraint:* **Bucket labels cannot be set during bucket creation via `gcloud storage buckets create`** and MUST be applied immediately afterward in a single `gcloud storage buckets update --update-labels=...` command.
 * **Other Recommendations (Monitoring, Logging & Storage Intelligence)**:
@@ -107,7 +103,7 @@ Based on GridCarta's requirements (low-cost EU cold archival of immutable `bronz
 export PROJECT_ID="marble-fund"
 export REGION="europe-west1"
 export GCLOUD_ACCOUNT="<your-gcp-account-email>"
-export BUCKET="gridcarta-lakehouse-marble-fund"
+export BUCKET="gridcarta-lakehouse"
 export SA_NAME="gridcarta-collector"
 export SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 export AR_REPO="gridcarta-containers"
@@ -130,7 +126,7 @@ cat <<'EOF' > /tmp/gridcarta_encryption_enforcement.json
 EOF
 ```
 
-2. Create `gs://gridcarta-lakehouse-marble-fund` with all secure defaults and the `bronze/` lifecycle policy in one command:
+2. Create `gs://gridcarta-lakehouse` with pure `STANDARD` storage and secure defaults in one command:
 
 ```bash
 CLOUDSDK_METRICS_ENVIRONMENT="${CLOUDSDK_METRICS_ENVIRONMENT:+$CLOUDSDK_METRICS_ENVIRONMENT }gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-bucket-architect)" \
@@ -142,8 +138,7 @@ gcloud storage buckets create "gs://${BUCKET}" \
     --uniform-bucket-level-access \
     --public-access-prevention \
     --soft-delete-duration=7d \
-    --encryption-enforcement-file=/tmp/gridcarta_encryption_enforcement.json \
-    --lifecycle-file=niches/02-gridcarta-grid/infra/gcs_lifecycle.json
+    --encryption-enforcement-file=/tmp/gridcarta_encryption_enforcement.json
 ```
 
 3. Apply governance labels (cannot be set during `create` via `gcloud`) and clean up the temporary JSON file:
@@ -160,7 +155,7 @@ rm -f /tmp/gridcarta_encryption_enforcement.json
 
 ### Step 3.2 — Create Least-Privilege Service Account (`gridcarta-collector`)
 
-Create the dedicated service account with **zero project-wide IAM roles** and grant `roles/storage.objectUser` scoped strictly to `gs://gridcarta-lakehouse-marble-fund`:
+Create the dedicated service account with **zero project-wide IAM roles** and grant `roles/storage.objectUser` scoped strictly to `gs://gridcarta-lakehouse`:
 
 ```bash
 CLOUDSDK_METRICS_ENVIRONMENT="${CLOUDSDK_METRICS_ENVIRONMENT:+$CLOUDSDK_METRICS_ENVIRONMENT }gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-bucket-architect)" \
@@ -261,7 +256,7 @@ gcloud run jobs create "${JOB_NAME}" \
     --labels=product=gridcarta,niche=02-gridcarta-grid
 ```
 
-*(Note: `GRIDCARTA_ARCHIVE_PREFIX` is intentionally omitted so objects write directly under `bronze/`, `silver/`, and `gold/`, matching `matchesPrefix: ["bronze/"]` in `infra/gcs_lifecycle.json`.)*
+*(Note: `GRIDCARTA_ARCHIVE_PREFIX` is intentionally omitted so objects write directly under `bronze/`, `silver/`, and `gold/`.)*
 
 ### Step 3.6 — Create Cloud Scheduler Jobs (`gridcarta-daily-sync` & `gridcarta-weekly-sync`)
 
@@ -459,10 +454,10 @@ gcloud run jobs executions list \
 
 1. **Cloud Monitoring:** Create alert policies in `marble-fund` (`europe-west1`) watching:
    - `run.googleapis.com/job/completed_execution_count` (`job_name="gridcarta-collector-job"`, `result="failed"`) -> alert on `>= 1` failed execution in 24h.
-   - `storage.googleapis.com/storage/object_count` (`bucket_name="gridcarta-lakehouse-marble-fund"`) -> alert if daily count decreases unexpectedly.
-2. **Storage Insights Inventory Reports:** Once object counts exceed several thousand files, enable a weekly Storage Insights inventory report on `gs://gridcarta-lakehouse-marble-fund` (output to a separate `gridcarta-insights-marble-fund` prefix/bucket) to verify `bronze/` Nearline/Coldline transitions and daily snapshot completeness.
+   - `storage.googleapis.com/storage/object_count` (`bucket_name="gridcarta-lakehouse"`) -> alert if daily count decreases unexpectedly.
+2. **Storage Insights Inventory Reports:** Once object counts exceed several thousand files, enable a weekly Storage Insights inventory report on `gs://gridcarta-lakehouse` to verify daily snapshot completeness.
 3. **Estimated Monthly Cost (`ARCHIVING_V0` Compliance — Target `< 5 EUR/mo`):**
-   - **Cloud Storage (`europe-west1`):** `< 5 GB` compressed gzipped JSON/CSV in Year 1 -> `~0.10 EUR/mo` (`STANDARD` `$0.020/GB-mo`, `bronze/` stepping down to `NEARLINE` at 90d / `COLDLINE` at 365d).
+   - **Cloud Storage (`europe-west1`):** `< 0.5 GB` compressed gzipped JSON/CSV in Year 1 -> `~0.01 EUR/mo` (pure `STANDARD` `$0.020/GB-mo`, zero retrieval fees on replay).
    - **Cloud Run Jobs (`1 vCPU`, `512 MiB`):** ~35 executions/mo × ~2–3 min -> well within the GCP Free Tier (`240,000 vCPU-sec` / `450,000 GiB-sec` per month) -> `0.00 EUR/mo`.
    - **Cloud Scheduler:** `2` jobs -> within the GCP Free Tier (`3` jobs/billing account) -> `0.00 EUR/mo` (or `~0.20 USD/mo` if free tier is already used by another workload in `marble-fund`).
    - **Artifact Registry:** Single `< 150 MB` `python:3.12-slim` image -> within `0.5 GB` free tier -> `0.00 EUR/mo`.
