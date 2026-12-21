@@ -150,6 +150,9 @@ def _seed_isolated_sandbox(tmp_path: Path, name: str = "sandbox") -> Path:
     (sandbox_dir / "data").mkdir(parents=True)
     (sandbox_dir / "schemas").mkdir(parents=True)
     (sandbox_dir / "data" / "sample_grid_v0.json").write_bytes(SAMPLE_DATA_PATH.read_bytes())
+    heatmap_src = SANDBOX_DIR / "data" / "market_heatmap_v0.json"
+    if heatmap_src.is_file():
+        (sandbox_dir / "data" / "market_heatmap_v0.json").write_bytes(heatmap_src.read_bytes())
     (sandbox_dir / "schemas" / "openapi.json").write_bytes(
         (SANDBOX_DIR / "schemas" / "openapi.json").read_bytes()
     )
@@ -536,6 +539,8 @@ def test_flagship_study_has_two_svg_charts_article_dataset_jsonld_and_csv_links(
     ).read_text(encoding="utf-8")
 
     assert study_html.count('<svg class="bar-chart-svg"') == 2
+    assert study_html.count('<svg class="heatmap-svg"') == 2
+    assert study_html.count('class="hm-cell"') == 576
     assert (
         'property="og:image" content="https://gridcarta.com/assets/study-cover.png"' in study_html
     )

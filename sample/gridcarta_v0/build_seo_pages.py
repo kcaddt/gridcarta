@@ -33,7 +33,7 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -219,6 +219,7 @@ class ObservatoryData:
     tokens: dict[str, str]
     fr_regions: tuple[RegionRollup, ...]
     de_regions: tuple[RegionRollup, ...]
+    heatmaps: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -497,7 +498,11 @@ def _build_region_rollups(
     return tuple(rollups)
 
 
-def compute_observatory_data(bundle: Mapping[str, Any]) -> ObservatoryData:
+def compute_observatory_data(
+    bundle: Mapping[str, Any],
+    *,
+    heatmaps: Mapping[str, Any] | None = None,
+) -> ObservatoryData:
     """Compute all token maps and regional rollups from ``sample_grid_v0.json``."""
     tokens = compute_token_map(bundle)
     summary = dict(bundle["summary"])
@@ -508,6 +513,11 @@ def compute_observatory_data(bundle: Mapping[str, Any]) -> ObservatoryData:
     }
     nodes = tuple(dict(node) for node in bundle["nodes"])
     snapshot_utc = str(summary["snapshot_utc"])
+    normalized_heatmaps: dict[str, dict[str, Any]] = {
+        str(zone): dict(payload)
+        for zone, payload in (heatmaps or {}).items()
+        if isinstance(payload, Mapping)
+    }
     return ObservatoryData(
         snapshot_date=snapshot_utc[:10],
         snapshot_utc=snapshot_utc,
@@ -519,6 +529,7 @@ def compute_observatory_data(bundle: Mapping[str, Any]) -> ObservatoryData:
         tokens=tokens,
         fr_regions=_build_region_rollups(nodes, "FR"),
         de_regions=_build_region_rollups(nodes, "DE"),
+        heatmaps=normalized_heatmaps,
     )
 
 
@@ -727,6 +738,89 @@ def _render_bar_chart(title: str, data: Sequence[BarDatum]) -> str:
         f'role="img" aria-label="{_esc_attr(title)}">\n'
         + "\n".join(svg_rows)
         + "\n            </svg>\n"
+        "          </figure>"
+    )
+
+
+def _heatmap_fill_rgb(value: float | None, min_val: float, max_val: float) -> str:
+    """Map a wholesale price (EUR/MWh) onto the locked 5-stop Navy-Silver-Coral color scale."""
+    if value is None:
+        return "#0b172b"
+    span = max(1.0, max_val - min_val)
+    t = max(0.0, min(1.0, (value - min_val) / span))
+    stops: tuple[tuple[float, tuple[int, int, int]], ...] = (
+        (0.0, (13, 39, 77)),
+        (0.28, (29, 78, 216)),
+        (0.56, (96, 165, 250)),
+        (0.80, (203, 213, 225)),
+        (1.0, (251, 113, 133)),
+    )
+    for idx in range(len(stops) - 1):
+        t0, c0 = stops[idx]
+        t1, c1 = stops[idx + 1]
+        if t0 <= t <= t1:
+            u = (t - t0) / max(0.0001, t1 - t0)
+            r = round(c0[0] + (c1[0] - c0[0]) * u)
+            g = round(c0[1] + (c1[1] - c0[1]) * u)
+            b = round(c0[2] + (c1[2] - c0[2]) * u)
+            return f"rgb({r}, {g}, {b})"
+    return "rgb(251, 113, 133)"
+
+
+def _render_study_heatmap_svg(title: str, hm_data: Mapping[str, Any]) -> str:
+    """Render a zero-JS, CSP-safe 12-month by 24-hour UTC wholesale price heatmap SVG."""
+    months = [str(m) for m in hm_data.get("months", ())]
+    matrix = hm_data.get("matrix_eur_mwh", ())
+    min_val = float(hm_data.get("min_cell_eur_mwh", 30.0))
+    max_val = float(hm_data.get("max_cell_eur_mwh", 240.0))
+
+    pad_left = 40.0
+    pad_top = 24.0
+    cell_w = 26.5
+    cell_h = 20.0
+    gap = 1.5
+
+    parts: list[str] = []
+    for hour in range(0, 24, 2):
+        cx = pad_left + hour * cell_w + cell_w * 0.5
+        parts.append(
+            f'              <text x="{cx:.1f}" y="14" text-anchor="middle" '
+            f'class="hm-axis-label">{hour:02d}h</text>'
+        )
+
+    for m_idx, month_label in enumerate(months):
+        y = pad_top + m_idx * cell_h
+        parts.append(
+            f'              <text x="{pad_left - 8:.1f}" y="{y + cell_h * 0.68:.1f}" '
+            f'text-anchor="end" class="hm-axis-label">{_esc_text(month_label)}</text>'
+        )
+        row = matrix[m_idx] if m_idx < len(matrix) else ()
+        for hour in range(24):
+            raw_val = row[hour] if hour < len(row) else None
+            val = float(raw_val) if isinstance(raw_val, (int, float)) else None
+            fill = _heatmap_fill_rgb(val, min_val, max_val)
+            x = pad_left + hour * cell_w
+            tip = (
+                f"{month_label} · {hour:02d}:00–{hour:02d}:59 UTC: {val:.1f} EUR/MWh"
+                if val is not None
+                else f"{month_label} · {hour:02d}:00 UTC: n/a"
+            )
+            parts.append(
+                f'              <rect x="{x:.1f}" y="{y:.1f}" '
+                f'width="{cell_w - gap:.1f}" height="{cell_h - gap:.1f}" rx="2" '
+                f'fill="{fill}" class="hm-cell"><title>{_esc_text(tip)}</title></rect>'
+            )
+
+    return (
+        '          <figure class="bar-chart-card">\n'
+        f'            <figcaption class="bar-chart-title">{_esc_text(title)}</figcaption>\n'
+        '            <svg class="heatmap-svg" viewBox="0 0 700 292" role="img" '
+        f'aria-label="{_esc_attr(title)}">\n' + "\n".join(parts) + "\n            </svg>\n"
+        '            <div class="heatmap-legend-bar tabular">\n'
+        f"              <span>{min_val:.1f} EUR/MWh (solar trough)</span>\n"
+        '              <span class="heatmap-gradient-swatch" aria-hidden="true"></span>\n'
+        f"              <span>{max_val:.1f} EUR/MWh (evening peak)</span>\n"
+        "            </div>\n"
         "          </figure>"
     )
 
@@ -1311,6 +1405,22 @@ def render_flagship_study_page(
         ],
     )
 
+    study_heatmaps_html = ""
+    hm_cards: list[str] = []
+    for zone_key, zone_title in (
+        ("FR", "France (FR) · 12×24h UTC Mean Day-Ahead Price (2022–2026)"),
+        ("DE-LU", "Germany (DE-LU) · 12×24h UTC Mean Day-Ahead Price (2022–2026)"),
+    ):
+        hm_payload = obs.heatmaps.get(zone_key)
+        if hm_payload:
+            hm_cards.append(_render_study_heatmap_svg(zone_title, hm_payload))
+    if hm_cards:
+        study_heatmaps_html = (
+            '          <div class="study-heatmap-grid">\n'
+            + "\n".join(hm_cards)
+            + "\n          </div>\n"
+        )
+
     fr_mkt = obs.market_signals_90d["FR"]
     de_mkt = obs.market_signals_90d["DE-LU"]
     spread_table = _render_table(
@@ -1467,6 +1577,7 @@ def render_flagship_study_page(
                 f"EUR/MWh (2-hour) and {obs.tokens['de_spread_4h']} EUR/MWh (4-hour), while "
                 f"DE-LU traded {obs.tokens['de_minus_fr_spread']} EUR/MWh above FR on average."
                 "</p>\n"
+                f"{study_heatmaps_html}"
                 f"{spread_table}\n"
                 '          <aside class="callout-rail"><p>'
                 "Methodology note: daily spreads measure gross wholesale Day-Ahead potential "
@@ -2435,10 +2546,10 @@ def _write_tidy_csv(
     rows: Sequence[Mapping[str, object]],
 ) -> Path:
     """Write a UTF-8 (no BOM), LF-terminated, comma-delimited, ASCII-header tidy CSV."""
-    for field in fieldnames:
-        if len(field.encode("ascii")) > 63 or not _ASCII_SNAKE_HEADER_RE.fullmatch(field):
+    for col_name in fieldnames:
+        if len(col_name.encode("ascii")) > 63 or not _ASCII_SNAKE_HEADER_RE.fullmatch(col_name):
             raise SeoBuildError(
-                f"Invalid tidy CSV header (must be ASCII snake_case <= 63B): {field!r}"
+                f"Invalid tidy CSV header (must be ASCII snake_case <= 63B): {col_name!r}"
             )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="") as handle:
@@ -2943,7 +3054,14 @@ def build_all(
             raise FileNotFoundError(f"Missing required schema artifact: {spec_path}")
         json.loads(spec_path.read_text(encoding="utf-8"))
 
-    obs = compute_observatory_data(bundle)
+    heatmap_path = dataset_path.with_name("market_heatmap_v0.json")
+    heatmaps_map: Mapping[str, Any] | None = None
+    if heatmap_path.is_file():
+        hm_raw = json.loads(heatmap_path.read_text(encoding="utf-8"))
+        if isinstance(hm_raw, Mapping) and isinstance(hm_raw.get("heatmaps"), Mapping):
+            heatmaps_map = hm_raw["heatmaps"]
+
+    obs = compute_observatory_data(bundle, heatmaps=heatmaps_map)
 
     rendered_pages: list[tuple[PageMeta, str]] = []
     for filename in ("verticals.json", "guides.json"):

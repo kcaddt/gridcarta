@@ -253,6 +253,11 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
     assert "60-day" not in visible_home, "Visible '60-day' mention forbidden in index.html"
     assert not re.search(r"\bv0\b", visible_home), "Visible 'V0' mention forbidden in index.html"
 
+    # Heatmap lives exclusively in the 2026 study; homepage exposes Free API Key vs Full Access
+    assert 'id="spreads"' not in html, "Homepage must not embed the 12x24h heatmap section"
+    assert 'id="heatmap-svg"' not in html, "Homepage must not embed #heatmap-svg"
+    assert 'id="access"' in html, "Homepage must expose the Free tier vs Full access section"
+
     # Valid Schema.org JSON-LD graph
     ld_matches = re.findall(
         r'<script type="application/ld\+json">(.*?)</script>',

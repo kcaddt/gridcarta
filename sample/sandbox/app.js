@@ -380,7 +380,7 @@ from gridcarta import GridCarta
 gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")`,
-    note: "Python SDK, REST API & MCP — Unified FR & DE contract",
+    note: "Python SDK & REST API — Free API key or Full access",
   },
   rest: {
     code: `# Identical JSON contract across France & Germany
@@ -456,170 +456,7 @@ function initCodeTabs() {
 }
 
 /* ============================================================================
- * 3. INTERACTIVE 12x24h SMARD WHOLESALE PRICE HEATMAP
- * ============================================================================ */
-
-function heatmapColor(value, minVal, maxVal) {
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    return "#0b172b";
-  }
-  const span = Math.max(1, maxVal - minVal);
-  const t = Math.max(0, Math.min(1, (value - minVal) / span));
-  // 5-stop Navy -> Cobalt -> Ice-Blue -> Silver-White -> Coral Peak
-  const stops = [
-    [0.0, [13, 39, 77]],
-    [0.28, [29, 78, 216]],
-    [0.56, [96, 165, 250]],
-    [0.8, [203, 213, 225]],
-    [1.0, [251, 113, 133]],
-  ];
-  for (let i = 0; i < stops.length - 1; i += 1) {
-    const [t0, c0] = stops[i];
-    const [t1, c1] = stops[i + 1];
-    if (t >= t0 && t <= t1) {
-      const u = (t - t0) / Math.max(0.0001, t1 - t0);
-      const r = Math.round(c0[0] + (c1[0] - c0[0]) * u);
-      const g = Math.round(c0[1] + (c1[1] - c0[1]) * u);
-      const b = Math.round(c0[2] + (c1[2] - c0[2]) * u);
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-  }
-  return "rgb(251, 113, 133)";
-}
-
-function initHeatmap(heatmapBundle, datasetBundle) {
-  const svg = document.getElementById("heatmap-svg");
-  const tabs = document.querySelectorAll("[data-hm-zone]");
-  if (!svg || !heatmapBundle || !heatmapBundle.heatmaps) {
-    return;
-  }
-
-  let activeZone = "FR";
-
-  function renderZone(zone) {
-    activeZone = zone;
-    const hm = heatmapBundle.heatmaps[zone];
-    if (!hm) {
-      return;
-    }
-    const sig = datasetBundle?.market_signals_90d?.[zone];
-    const minVal = typeof hm.min_cell_eur_mwh === "number" ? hm.min_cell_eur_mwh : 30;
-    const maxVal = typeof hm.max_cell_eur_mwh === "number" ? hm.max_cell_eur_mwh : 240;
-
-    tabs.forEach((btn) => {
-      const act = btn.dataset.hmZone === zone;
-      btn.classList.toggle("is-active", act);
-      btn.setAttribute("aria-selected", act ? "true" : "false");
-    });
-
-    const minLabel = document.getElementById("hm-min-label");
-    const maxLabel = document.getElementById("hm-max-label");
-    if (minLabel) {
-      minLabel.textContent = `${fmtNum(minVal, 1)} €/MWh (solar trough)`;
-    }
-    if (maxLabel) {
-      maxLabel.textContent = `${fmtNum(maxVal, 1)} €/MWh (evening peak)`;
-    }
-
-    const setTxt = (id, value) => {
-      const node = document.getElementById(id);
-      if (node) {
-        node.textContent = value;
-      }
-    };
-
-    const spread2h = sig ? `${fmtNum(sig.mean_daily_2h_bess_spread_eur_mwh, 1)} €/MWh` : "—";
-    const spread4h = sig ? `${fmtNum(sig.mean_daily_4h_bess_spread_eur_mwh, 1)} €/MWh` : "—";
-    const negHours = sig ? `${fmtNum(sig.negative_price_hours, 1)} h` : "—";
-    setTxt("hm-cell-label", `${zone} · Hover any hour cell`);
-    setTxt("hm-cell-val", spread2h);
-    setTxt("hm-cell-sub", "90d mean daily 2h BESS spread");
-    setTxt("hm-stat-2h", spread2h);
-    setTxt("hm-stat-4h", spread4h);
-    setTxt("hm-stat-neg", negHours);
-    setTxt("hm-stat-count", fmtInt(hm.intervals_count));
-    setTxt(
-      "hm-stat-span",
-      hm.earliest_date && hm.latest_date
-        ? `${hm.earliest_date.slice(0, 4)}–${hm.latest_date.slice(0, 4)}`
-        : "2022–2026"
-    );
-
-    svg.replaceChildren();
-    const padLeft = 40;
-    const padTop = 24;
-    const cellW = 26.5;
-    const cellH = 20;
-    const gap = 1.5;
-
-    // Hour axis headers (00 .. 23 UTC)
-    for (let h = 0; h < 24; h += 2) {
-      const label = String(h).padStart(2, "0");
-      svg.appendChild(
-        svgEl(
-          "text",
-          {
-            x: (padLeft + h * cellW + cellW * 0.5).toFixed(1),
-            y: 14,
-            "text-anchor": "middle",
-            class: "hm-axis-label",
-          },
-          `${label}h`
-        )
-      );
-    }
-
-    const months = hm.months || [];
-    const matrix = hm.matrix_eur_mwh || [];
-    for (let m = 0; m < months.length; m += 1) {
-      const y = padTop + m * cellH;
-      svg.appendChild(
-        svgEl(
-          "text",
-          {
-            x: padLeft - 8,
-            y: (y + cellH * 0.68).toFixed(1),
-            "text-anchor": "end",
-            class: "hm-axis-label",
-          },
-          months[m]
-        )
-      );
-
-      const row = matrix[m] || [];
-      for (let h = 0; h < 24; h += 1) {
-        const val = row[h];
-        const rect = svgEl("rect", {
-          x: (padLeft + h * cellW).toFixed(1),
-          y: y.toFixed(1),
-          width: (cellW - gap).toFixed(1),
-          height: (cellH - gap).toFixed(1),
-          rx: "2",
-          fill: heatmapColor(val, minVal, maxVal),
-          class: "hm-cell",
-        });
-        const hrLabel = `${String(h).padStart(2, "0")}:00–${String(h).padStart(2, "0")}:59 UTC`;
-        const showCell = () => {
-          setTxt("hm-cell-label", `${zone} · ${months[m]} · ${hrLabel}`);
-          setTxt("hm-cell-val", `${fmtNum(val, 1)} €/MWh`);
-          setTxt("hm-cell-sub", "2022–2026 mean day-ahead price");
-        };
-        rect.addEventListener("mouseenter", showCell);
-        rect.addEventListener("click", showCell);
-        svg.appendChild(rect);
-      }
-    }
-  }
-
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => renderZone(btn.dataset.hmZone || "FR"));
-  });
-
-  renderZone(activeZone);
-}
-
-/* ============================================================================
- * 4. LIVE DATA HYDRATION + SAMPLE EXPLORER (renderActiveView)
+ * 3. LIVE DATA HYDRATION + PUBLIC SAMPLE EXPLORER (renderActiveView)
  * ============================================================================ */
 
 const state = {
@@ -695,7 +532,18 @@ function renderNodeInspector(node) {
   }
   box.replaceChildren();
   if (!node) {
-    box.appendChild(el("div", "inspector-sub", "No nodes match the current filter."));
+    const head = el("div", "inspector-head");
+    head.append(
+      el("h3", "inspector-title", "Outside the 200-site public sample"),
+      el(
+        "div",
+        "inspector-sub",
+        "All 3,116 French substations and 1,350 German utility BESS units are indexed in the full archive."
+      )
+    );
+    const link = el("a", "legal-inline-link", "Request full access →");
+    link.href = "#pilot-request-box";
+    box.append(head, link);
     return;
   }
 
@@ -792,6 +640,21 @@ function renderActiveView() {
     }
 
     tbody.replaceChildren();
+    if (filtered.length === 0) {
+      const tr = el("tr");
+      const td = el("td", "sample-empty-cell");
+      td.colSpan = 5;
+      td.append(
+        document.createTextNode(
+          "No match in the 200-site public sample — all 3,116 French substations and 1,350 German BESS units are available via Full access. "
+        )
+      );
+      const ctaLink = el("a", "legal-inline-link", "Request access →");
+      ctaLink.href = "#pilot-request-box";
+      td.appendChild(ctaLink);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
     for (const node of filtered.slice(0, 60)) {
       const st = classifyNodeStatus(node);
       const isSel = state.selectedNode && state.selectedNode.node_id === node.node_id;
@@ -1106,7 +969,6 @@ async function bootstrap() {
     }
 
     hydrateCoverageAndUseCases(datasetBundle, heatmapBundle);
-    initHeatmap(heatmapBundle, datasetBundle);
     renderActiveView();
   } catch {
     renderActiveView();

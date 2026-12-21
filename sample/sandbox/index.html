@@ -89,7 +89,7 @@
             "featureList": [
               "Regional European hexagonal grid overview for France and Germany",
               "Substation hosting capacity, S3REnR queues, and quote-part screening",
-              "12-month by 24-hour FR and DE-LU wholesale price heatmaps (2022–2026)",
+              "5-year native 15-minute FR and DE-LU wholesale Day-Ahead spreads (2022–2026)",
               "Daily registry change feed, formula-safe CSV export, REST API, Python SDK, and MCP contracts"
             ]
           },
@@ -161,9 +161,9 @@
         </div>
         <nav class="topbar-nav" aria-label="Primary navigation">
           <a href="#use-cases">Use cases</a>
-          <a href="#spreads">Price heatmap</a>
           <a href="#coverage">Coverage</a>
-          <a href="#preview">Live data</a>
+          <a href="#preview">Public sample</a>
+          <a href="#access">Access</a>
         </nav>
         <a class="topbar-contact-link" href="#pilot-request-box">Request access →</a>
       </div>
@@ -184,7 +184,7 @@
             </p>
             <div class="hero-actions">
               <a class="btn-primary" href="#pilot-request-box">Request access</a>
-              <a class="btn-secondary" href="#preview">Explore live data</a>
+              <a class="btn-secondary" href="#preview">Explore sample</a>
             </div>
           </div>
 
@@ -378,7 +378,7 @@ gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <div class="code-footnote">
-                    <span id="uc3-code-note">Python SDK, REST API &amp; MCP — Unified FR &amp; DE contract</span>
+                    <span id="uc3-code-note">Python SDK &amp; REST API — Free API key or Full access</span>
                     <a class="legal-inline-link" href="/api/">API &amp; Schema docs →</a>
                   </div>
                 </div>
@@ -388,99 +388,12 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
-      <!-- BAND 3 · 12x24h WHOLESALE PRICE HEATMAP (GRIDSTATUS-INSPIRED) -->
+      <!-- BAND 3 · DATABASE COVERAGE & ARCHIVE SCOPE -->
       <section
-        id="spreads"
+        id="coverage"
         class="editorial-band editorial-band-subtle"
-        aria-labelledby="spreads-heading"
+        aria-labelledby="coverage-heading"
       >
-        <div class="container">
-          <div class="section-header">
-            <div class="section-header-copy">
-              <h2 id="spreads-heading" class="section-heading">
-                Hourly wholesale spreads across France and Germany
-              </h2>
-              <p class="section-sub">
-                Five years of native 15-minute SMARD day-ahead prices (2022–2026) aggregated by
-                month and UTC hour — showing midday solar troughs versus evening discharge peaks.
-              </p>
-            </div>
-            <div class="zone-switch" role="tablist" aria-label="Bidding zone">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-hm-zone="FR"
-                class="underline-tab is-active"
-              >
-                France (FR)
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-hm-zone="DE-LU"
-                class="underline-tab"
-              >
-                Germany (DE-LU)
-              </button>
-            </div>
-          </div>
-
-          <div class="heatmap-shell">
-            <div class="heatmap-canvas-col">
-              <svg
-                id="heatmap-svg"
-                class="heatmap-svg"
-                viewBox="0 0 700 292"
-                role="img"
-                aria-label="12-month by 24-hour UTC mean wholesale electricity price heatmap"
-              ></svg>
-              <div class="heatmap-legend-bar tabular">
-                <span id="hm-min-label">38.7 €/MWh (solar trough)</span>
-                <span class="heatmap-gradient-swatch" aria-hidden="true"></span>
-                <span id="hm-max-label">227.6 €/MWh (evening peak)</span>
-              </div>
-            </div>
-
-            <aside class="heatmap-aside" aria-label="Selected hour telemetry">
-              <div class="hm-readout-box">
-                <div class="hm-readout-label" id="hm-cell-label">Mean price · Hover any cell</div>
-                <div class="hm-readout-val" id="hm-cell-val">161.1 €/MWh</div>
-                <div class="hm-readout-sub" id="hm-cell-sub">90d mean daily 2h BESS spread</div>
-              </div>
-              <div class="hm-kv-list">
-                <div class="hm-kv-row">
-                  <span>90d 2h capture spread</span>
-                  <span id="hm-stat-2h">161.1 €/MWh</span>
-                </div>
-                <div class="hm-kv-row">
-                  <span>90d 4h capture spread</span>
-                  <span id="hm-stat-4h">142.6 €/MWh</span>
-                </div>
-                <div class="hm-kv-row">
-                  <span>90d negative hours</span>
-                  <span id="hm-stat-neg">6.8 h</span>
-                </div>
-                <div class="hm-kv-row">
-                  <span>15-min intervals</span>
-                  <span id="hm-stat-count">174,332</span>
-                </div>
-                <div class="hm-kv-row">
-                  <span>Archive span</span>
-                  <span id="hm-stat-span">2022–2026</span>
-                </div>
-              </div>
-              <a class="legal-inline-link" href="/en/studies/fr-de-bess-spread-congestion-2026/">
-                Read full FR–DE 2026 study →
-              </a>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- BAND 4 · DATABASE COVERAGE & HISTORICAL DEPTH -->
-      <section id="coverage" class="editorial-band" aria-labelledby="coverage-heading">
         <div class="container">
           <div class="section-header">
             <div class="section-header-copy">
@@ -490,7 +403,15 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                 and Germany — updated automatically and preserved in an immutable archive.
               </p>
             </div>
-            <span class="section-meta-mono">Updated daily · 06:15 UTC</span>
+            <div class="coverage-header-meta">
+              <span class="section-meta-mono">Updated daily · 06:15 UTC</span>
+              <a
+                class="legal-inline-link"
+                href="/en/studies/fr-de-bess-spread-congestion-2026/"
+              >
+                2026 FR–DE spread study &amp; heatmaps →
+              </a>
+            </div>
           </div>
 
           <div class="coverage-stats">
@@ -564,10 +485,10 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
-      <!-- BAND 5 · LIVE FRANCE & GERMANY DATA EXPLORER (ISOLATED FROM SEARCH SNIPPETS) -->
+      <!-- BAND 4 · PUBLIC SAMPLE EXPLORER (ISOLATED FROM SEARCH SNIPPETS) -->
       <section
         id="preview"
-        class="editorial-band editorial-band-subtle"
+        class="editorial-band"
         aria-labelledby="preview-heading"
       >
         <div class="container">
@@ -575,12 +496,12 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
             <div class="section-header">
               <div class="section-header-copy">
                 <h2 id="preview-heading" class="section-heading">
-                  Explore live France and Germany records
+                  Explore the public France and Germany sample
                 </h2>
                 <p class="section-sub">
-                  Filter 200 representative French substations and German utility battery districts,
-                  inspect full grid metrics and official source links, or export straight to CSV
-                  and JSON.
+                  Preview 200 representative sites out of 3,777 tracked across France and Germany.
+                  Inspect real grid metrics and source provenance, or export to CSV and JSON —
+                  request an API key for full national coverage and daily diffs.
                 </p>
               </div>
               <div class="zone-switch" role="tablist" aria-label="Dataset view">
@@ -591,7 +512,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   data-sample-tab="nodes"
                   class="underline-tab is-active"
                 >
-                  Substations &amp; BESS Hubs (200)
+                  Public Sample (200 of 3,777)
                 </button>
                 <button
                   type="button"
@@ -614,12 +535,12 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   </button>
                   <button type="button" data-country="FR" class="filter-btn">France (120)</button>
                   <button type="button" data-country="DE" class="filter-btn">Germany (80)</button>
-                  <label class="sr-only" for="sample-search-input">Search substations or hubs</label>
+                  <label class="sr-only" for="sample-search-input">Search sampled substations or hubs</label>
                   <input
                     id="sample-search-input"
                     type="search"
                     class="sample-search"
-                    placeholder="Filter by name, region, operator..."
+                    placeholder="Filter 200 sampled sites..."
                   />
                 </div>
                 <div class="sample-actions">
@@ -689,14 +610,87 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
+      <!-- BAND 5 · FREE API KEY VS FULL ARCHIVE ACCESS -->
+      <section
+        id="access"
+        class="editorial-band editorial-band-subtle"
+        aria-labelledby="access-heading"
+      >
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 id="access-heading" class="section-heading">
+                Free API key or full archive access
+              </h2>
+              <p class="section-sub">
+                Start testing the unified schema and Python SDK with a free API key, or upgrade to
+                full national registries, cumulative daily diffs, and 5-year 15-minute price
+                history.
+              </p>
+            </div>
+            <a class="legal-inline-link" href="#pilot-request-box">Request access →</a>
+          </div>
+
+          <div class="usecase-output">
+            <table class="clean-table access-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Free tier (API key)</th>
+                  <th>Full access</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-primary">Grid &amp; BESS coverage</td>
+                  <td>Representative FR &amp; DE sample (200 sites)</td>
+                  <td class="cell-primary">
+                    100% national registries (3,116 FR substations · 1,350 DE BESS · expanding EU)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">Historical registry diffs</td>
+                  <td>Latest snapshot state only</td>
+                  <td class="cell-primary">
+                    Full cumulative daily &amp; weekly change log from archival baseline
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">15-min wholesale spreads</td>
+                  <td>Rolling 90-day FR &amp; DE-LU aggregates</td>
+                  <td class="cell-primary">
+                    Full native 15-min UTC history (2022–present · 1.05M+ intervals)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">Interfaces &amp; delivery</td>
+                  <td>CSV/JSON · REST API · Python SDK (rate-limited)</td>
+                  <td class="cell-primary">
+                    REST API · Python SDK · MCP server · Parquet · Daily alerts
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">Operator-gated feeds</td>
+                  <td>Open public registries only</td>
+                  <td class="cell-primary">
+                    Optional Netztransparenz Redispatch 2.0 &amp; ENTSO-E balancing adapters
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- BAND 6 · DIRECT ACCESS REQUEST -->
       <section id="pilot-request-box" class="editorial-band" aria-labelledby="pilot-heading">
         <div class="container pilot-grid">
           <div>
             <h2 id="pilot-heading" class="section-heading">Request access</h2>
             <p class="section-sub">
-              Access the full France and Germany dataset, daily registry change feed, REST API,
-              Python SDK, and MCP server. Corporate infrastructure data only — zero personal PII.
+              Request a free API key to evaluate the Python SDK and REST contract, or full access
+              to the France and Germany archive, daily registry diffs, and MCP server. Corporate
+              infrastructure data only — zero personal PII.
             </p>
           </div>
 
@@ -774,12 +768,17 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
               <div class="field-group">
                 <label class="field-label" for="contact-need">Primary Need</label>
                 <select id="contact-need" name="primary_need" class="select-input">
-                  <option value="FR+DE REST API / Python SDK">FR+DE REST API / Python SDK</option>
+                  <option value="Free API Key (SDK / REST Evaluation)">
+                    Free API Key (SDK / REST Evaluation)
+                  </option>
+                  <option value="Full Archive · REST API & Python SDK">
+                    Full Archive · REST API &amp; Python SDK
+                  </option>
                   <option value="Daily Hosting-Capacity Delta Alerts">
                     Daily Hosting-Capacity Delta Alerts
                   </option>
-                  <option value="Utility BESS Queue Screening (CSV)">
-                    Utility BESS Queue Screening (CSV)
+                  <option value="Utility BESS Queue Screening (CSV / Parquet)">
+                    Utility BESS Queue Screening (CSV / Parquet)
                   </option>
                   <option value="MCP Server / AI Workflow Integration">
                     MCP Server / AI Workflow Integration
