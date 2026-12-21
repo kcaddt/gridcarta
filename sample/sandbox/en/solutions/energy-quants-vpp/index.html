@@ -12,7 +12,7 @@
       content="Developer-first FR and DE grid data API and MCP: Capareseau S3REnR headroom deltas, corporate MaStR &gt;= 1 MW BESS queues, and 15-min SMARD Day-Ahead spreads."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="EU Power Grid, BESS Queue and Spread API · GRIDCARTA" />
@@ -50,7 +50,7 @@
       "description": "Developer-first FR and DE grid data API and MCP: Capareseau S3REnR headroom deltas, corporate MaStR >= 1 MW BESS queues, and 15-min SMARD Day-Ahead spreads.",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -119,20 +119,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -162,7 +179,7 @@
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Snapshot 2026-12-18 · FR + DE</span>
+            <span>Snapshot 2026-12-21 · FR + DE</span>
           </div>
         </header>
 
@@ -174,8 +191,8 @@
           <ul class="prose-list">
             <li>Cross-border schema parity: every French substation and German regional node conforms to GridNodeTelemetry v1 (JSON Schema 2020-12) with explicit country, bidding_zone, grid_level, coordinates.precision, and provenance.sources.</li>
             <li>Point-in-time archival deltas: daily snapshots of Capareseau (3,116 French substations) and MaStR (&gt;= 1 MW corporate storage) produce typed change events rather than overwritten state tables.</li>
-            <li>Native 15-minute ISP market analytics: aligned UTC Day-Ahead series for FR and DE-LU from SMARD (CC BY 4.0) yielding negative-price interval counts, 2-hour spreads (161.73 DE-LU vs 163.52 FR EUR/MWh), 4-hour spreads, and cross-border DE-FR differentials.</li>
-            <li>Strict corporate-only PII hygiene: MaStR natural-person records are filtered out before storage so institutional data teams can ingest utility BESS capacity (5,110.9 MW operating, 13,655.1 MW planned) without GDPR personal-data exposure.</li>
+            <li>Native 15-minute ISP market analytics: aligned UTC Day-Ahead series for FR and DE-LU from SMARD (CC BY 4.0) yielding negative-price interval counts, 2-hour spreads (156.56 DE-LU vs 161.15 FR EUR/MWh), 4-hour spreads, and cross-border DE-FR differentials.</li>
+            <li>Strict corporate-only PII hygiene: MaStR natural-person records are filtered out before storage so institutional data teams can ingest utility BESS capacity (5,154.3 MW operating, 13,735.4 MW planned) without GDPR personal-data exposure.</li>
           </ul>
         </section>
 
@@ -307,18 +324,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

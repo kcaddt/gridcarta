@@ -12,7 +12,7 @@
       content="Redispatch 2.0 Daten (§ 13a EnWG), Netztransparenz OAuth2-API, SMARD-Zeitreihen, Windkraft-Abregelung und Bedeutung für Großspeicher (BESS)."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="Redispatch 2.0 Daten, Netztransparenz und BESS · GRIDCARTA" />
@@ -50,7 +50,7 @@
       "description": "Redispatch 2.0 Daten (§ 13a EnWG), Netztransparenz OAuth2-API, SMARD-Zeitreihen, Windkraft-Abregelung und Bedeutung für Großspeicher (BESS).",
       "inLanguage": "de-DE",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -119,20 +119,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -163,7 +180,7 @@
           <div class="seo-meta-row">
             <span>Stand <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Archiv 2026-12-18 · DE + FR</span>
+            <span>Archiv 2026-12-21 · DE + FR</span>
           </div>
         </header>
         <div class="seo-kpi-strip">
@@ -172,15 +189,15 @@
             <span class="seo-kpi-label">Gesetzliche Schwelle für Redispatch-2.0-Anlagen nach § 13a EnWG</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">12.75 Std.</span>
+            <span class="seo-kpi-value">6.00 Std.</span>
             <span class="seo-kpi-label">Negative Day-Ahead-Stunden in DE-LU im rollierenden 90-Tage-Fenster (SMARD 15-Min.)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">161.73 EUR/MWh</span>
+            <span class="seo-kpi-value">156.56 EUR/MWh</span>
             <span class="seo-kpi-label">Mittlerer täglicher 2h-BESS-Spread in DE-LU im 90-Tage-Fenster</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-value">13,735.4 MW</span>
             <span class="seo-kpi-label">Geplante Großspeicher-Pipeline (&gt;= 1 MW) im MaStR als Engpass-Indikator</span>
           </div>
         </div>
@@ -203,7 +220,7 @@
           <h2 class="seo-section-heading">2. Offizielle Datenquellen: Netztransparenz-API (OAuth2) vs. SMARD</h2>
           <p>Wer Redispatch-2.0-Daten für Standortbewertungen, PPA-Risikomodelle oder BESS-Businesscases automatisiert auswerten will, stößt schnell auf eine geteilte Infrastruktur zwischen den vier deutschen Übertragungsnetzbetreibern (Amprion, TenneT, 50Hertz, TransnetBW) und der Bundesnetzagentur.</p>
           <p>Die gemeinsame Plattform Netztransparenz.de veröffentlicht offizielle Redispatch-Maßnahmen, Ausfallarbeit und Abrechnungsgrößen (darunter auch Daten zur BDEW-Übergangslösung mit ID1- und reBAP-Referenzen) sowohl als manuelle CSV-Downloads als auch über eine ASP.NET-Core-Web-API unter https://ds.netztransparenz.de/api/v1/data. Der automatisierte Maschinen-Zugriff erfordert jedoch eine Registrierung im Netztransparenz-Extranet sowie die Einrichtung von OAuth-2.0-Client-Credentials (Client_ID und Client_Secret gegen den Token-Endpunkt identity.netztransparenz.de). Zudem liefert die Schnittstelle Zeitreihen standardmäßig im deutschen CSV-Format statt in einem länderübergreifend normalisierten JSON- oder Parquet-Schema.</p>
-          <p>Ergänzend stellt die Bundesnetzagentur über SMARD.de (Lizenz CC BY 4.0) frei zugängliche 15-Minuten-Marktdaten zu Day-Ahead-Preisen (DE-LU und FR), Gesamtlast, Wind Onshore, Wind Offshore und Photovoltaik bereit. Diese offenen Zeitreihen bilden die belastbare Grundlage für negative Strompreise (12.75 Stunden im 90-Tage-Fenster) und Arbitrage-Spreads (161.73 EUR/MWh 2h-Spread), enthalten aber keine feinkörnige Einzelmaßnahmen-Historie pro Verteilnetzbetreiber.</p>
+          <p>Ergänzend stellt die Bundesnetzagentur über SMARD.de (Lizenz CC BY 4.0) frei zugängliche 15-Minuten-Marktdaten zu Day-Ahead-Preisen (DE-LU und FR), Gesamtlast, Wind Onshore, Wind Offshore und Photovoltaik bereit. Diese offenen Zeitreihen bilden die belastbare Grundlage für negative Strompreise (6.00 Stunden im 90-Tage-Fenster) und Arbitrage-Spreads (156.56 EUR/MWh 2h-Spread), enthalten aber keine feinkörnige Einzelmaßnahmen-Historie pro Verteilnetzbetreiber.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Datenquelle</th><th>Authentifizierung und Format</th><th>Inhaltlicher Schwerpunkt</th><th>Status in GridCarta V0</th></tr></thead>
@@ -220,13 +237,13 @@
 
         <section class="seo-section">
           <h2 class="seo-section-heading">3. Abregelung von Windkraftanlagen und die Rolle von Großspeichern (BESS)</h2>
-          <p>In windstarken Regionen Norddeutschlands treffen hohe Einspeiseleistungen regelmäßig auf unzureichende Nord-Süd-Übertragungskapazitäten. Die Folge sind wiederkehrende Abregelungen von Windkraftanlagen im Redispatch sowie eine zunehmende Zahl negativer Day-Ahead-Viertelstunden (51 Viertelstunden im rollierenden 90-Tage-Fenster). Für Erneuerbare-Energien-Betreiber greift zusätzlich die EEG-Regelung (§ 51 EEG), wonach bei negativen Stundenmitteln am Spotmarkt der Vergütungsanspruch entfällt.</p>
+          <p>In windstarken Regionen Norddeutschlands treffen hohe Einspeiseleistungen regelmäßig auf unzureichende Nord-Süd-Übertragungskapazitäten. Die Folge sind wiederkehrende Abregelungen von Windkraftanlagen im Redispatch sowie eine zunehmende Zahl negativer Day-Ahead-Viertelstunden (24 Viertelstunden im rollierenden 90-Tage-Fenster). Für Erneuerbare-Energien-Betreiber greift zusätzlich die EEG-Regelung (§ 51 EEG), wonach bei negativen Stundenmitteln am Spotmarkt der Vergütungsanspruch entfällt.</p>
           <p>Genau an dieser Schnittstelle entstehen strategische Standortvorteile für Großbatteriespeicher (BESS). Ein netzdienlich positionierter Speicher nahe stark belasteter Umspannwerke kann überschüssigen Wind- und Solarstrom aufnehmen, bevor Abregelung notwendig wird, oder in Zeiten niedriger und negativer Börsenpreise laden und in abendlichen Lastspitzen entladen. Umgekehrt unterliegen auch Großspeicher ab 100 kW selbst den technischen Anforderungen aus Redispatch 2.0, sodass Netzbetreiber Lade- und Entladefahrpläne im Engpassfall anpassen können.</p>
-          <p>Projektentwickler und Finanzierer müssen daher beide Seiten gleichzeitig prüfen: einerseits das wirtschaftliche Spread-Potenzial der Gebotszone DE-LU (161.73 EUR/MWh im 2h-Schnitt und 143.15 EUR/MWh im 4h-Schnitt), andererseits die regionale Dichte bereits geplanter Großspeicher (13,655.1 MW im MaStR), die um dieselben Netzverknüpfungspunkte konkurrieren.</p>
+          <p>Projektentwickler und Finanzierer müssen daher beide Seiten gleichzeitig prüfen: einerseits das wirtschaftliche Spread-Potenzial der Gebotszone DE-LU (156.56 EUR/MWh im 2h-Schnitt und 139.26 EUR/MWh im 4h-Schnitt), andererseits die regionale Dichte bereits geplanter Großspeicher (13,735.4 MW im MaStR), die um dieselben Netzverknüpfungspunkte konkurrieren.</p>
           <ul class="prose-list">
             <li>Engpass-Korridore erkennen: Kombination aus 15-Minuten-Wind-/Solar-Erzeugung (SMARD), negativen Preisstunden und regionaler BESS-Pipeline (MaStR).</li>
             <li>Wirtschaftliche Auswirkung auf EEG-Anlagen: Unterscheidung zwischen physischer Redispatch-Abregelung (mit Ausgleich nach § 13a EnWG) und marktbedingter Nicht-Vergütung bei negativen Börsenpreisen (§ 51 EEG).</li>
-            <li>Cross-Border-Vergleich: Direktvergleich der deutschen DE-LU-Dynamik mit dem französischen Markt (6.75 negative Stunden, 163.52 EUR/MWh 2h-Spread).</li>
+            <li>Cross-Border-Vergleich: Direktvergleich der deutschen DE-LU-Dynamik mit dem französischen Markt (6.75 negative Stunden, 161.15 EUR/MWh 2h-Spread).</li>
           </ul>
         </section>
 
@@ -308,18 +325,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

@@ -66,12 +66,13 @@ _EXPECTED_INDEXED_DE_HUB_SLUGS: frozenset[str] = frozenset(
     {
         "de/umspannwerke/bayern",
         "de/umspannwerke/nordrhein-westfalen",
-        "de/umspannwerke/niedersachsen",
     }
 )
 _EXPECTED_NOINDEX_DE_HUB_SLUGS: frozenset[str] = frozenset(
     {
+        "de/umspannwerke/baden-wuerttemberg",
         "de/umspannwerke/brandenburg",
+        "de/umspannwerke/niedersachsen",
         "de/umspannwerke/sachsen",
         "de/umspannwerke/sachsen-anhalt",
     }
@@ -303,8 +304,8 @@ def test_build_all_is_byte_identical_across_two_runs_in_tmp_path(tmp_path: Path)
         sandbox_dir=sandbox_b,
     )
 
-    assert len(report_a.generated_html_paths) == 30
-    assert len(report_b.generated_html_paths) == 30
+    assert len(report_a.generated_html_paths) == 31
+    assert len(report_b.generated_html_paths) == 31
     assert _hash_tree(sandbox_a) == _hash_tree(sandbox_b)
 
 
@@ -390,7 +391,7 @@ def test_regional_hub_gating_thresholds_5_and_8_with_synthetic_counts(
 
 
 def test_committed_generated_pages_match_exact_expected_counts_and_slugs() -> None:
-    """Committed sandbox holds all 30 generated SEO pages (24 indexed, 6 noindex)."""
+    """Committed sandbox holds all 31 generated SEO pages (23 indexed, 8 noindex)."""
     generated = _discover_generated_html(SANDBOX_DIR)
     actual_slugs = {path.parent.relative_to(SANDBOX_DIR).as_posix() for path in generated}
     expected_all = (
@@ -402,7 +403,7 @@ def test_committed_generated_pages_match_exact_expected_counts_and_slugs() -> No
         | _EXPECTED_NOINDEX_DE_HUB_SLUGS
     )
     assert actual_slugs == expected_all
-    assert len(actual_slugs) == 30
+    assert len(actual_slugs) == 31
 
     expected_noindex = _EXPECTED_NOINDEX_FR_HUB_SLUGS | _EXPECTED_NOINDEX_DE_HUB_SLUGS
     indexed_found: set[str] = set()
@@ -419,14 +420,14 @@ def test_committed_generated_pages_match_exact_expected_counts_and_slugs() -> No
             indexed_found.add(slug)
 
     assert noindex_found == expected_noindex
-    assert len(noindex_found) == 6
-    assert len(indexed_found) == 24
+    assert len(noindex_found) == 8
+    assert len(indexed_found) == 23
 
 
 def test_every_generated_html_page_passes_seo_csp_security_jsonld_and_faq_parity() -> None:
     """Every generated HTML page obeys title/meta caps, CSP, XSS, JSON-LD, and FAQ 1:1 parity."""
     generated = _discover_generated_html(SANDBOX_DIR)
-    assert len(generated) == 30
+    assert len(generated) == 31
 
     for page_path in generated:
         slug = page_path.parent.relative_to(SANDBOX_DIR).as_posix()
@@ -624,7 +625,7 @@ def test_sitemap_xml_robots_txt_and_llms_txt_contracts() -> None:
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root.findall("sm:url/sm:loc", ns) if el.text]
 
-    assert len(locs) == 27
+    assert len(locs) == 26
     assert len(locs) == len(set(locs))
     assert "https://gridcarta.com/" in locs
     assert "https://gridcarta.com/privacy" in locs

@@ -12,7 +12,7 @@
       content="Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (&gt;= 1 MW) in Deutschland."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="Umspannwerk, BESS Netzanschluss und MaStR 2026 · GRIDCARTA" />
@@ -54,7 +54,7 @@
       "description": "Batteriespeicher in Umspannwerksnähe, Netzanschlussbegehren, Reifegradverfahren und gefilterte MaStR-Großspeicher-Pipeline (>= 1 MW) in Deutschland.",
       "inLanguage": "de-DE",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -123,20 +123,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -167,24 +184,24 @@
           <div class="seo-meta-row">
             <span>Stand <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Archiv 2026-12-18 · DE + FR</span>
+            <span>Archiv 2026-12-21 · DE + FR</span>
           </div>
         </header>
         <div class="seo-kpi-strip">
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">5,110.9 MW</span>
+            <span class="seo-kpi-value">5,154.3 MW</span>
             <span class="seo-kpi-label">Installierte gewerbliche Großspeicher-Leistung (&gt;= 1 MW) im MaStR-Archiv</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-value">13,735.4 MW</span>
             <span class="seo-kpi-label">Geplante gewerbliche Großspeicher-Pipeline (&gt;= 1 MW) im MaStR-Archiv</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">721</span>
+            <span class="seo-kpi-value">727</span>
             <span class="seo-kpi-label">Geplante Großspeicher-Einheiten (&gt;= 1 MW, ohne natürliche Personen)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">161.73 EUR/MWh</span>
+            <span class="seo-kpi-value">156.56 EUR/MWh</span>
             <span class="seo-kpi-label">Mittlerer 2h-Day-Ahead-Spread in DE-LU im rollierenden 90-Tage-Fenster</span>
           </div>
         </div>
@@ -214,7 +231,7 @@
               <tbody>
               <tr><td>Physische Lage der Umspannwerke</td><td>OpenStreetMap, VDE-Karten und einzelne TSO/DSO-Karten</td><td>Regionale Netzknoten mit explizitem coordinates.precision-Enum</td></tr>
               <tr><td>Verbindliche freie MW am Transformator</td><td>Kein bundesweites Open-Data-Register (~850 VNB)</td><td>hosting_capacity explizit null (keine erfundenen Schätzwerte)</td></tr>
-              <tr><td>Wettbewerbs-Pipeline (In Betrieb / In Planung)</td><td>Bundesnetzagentur Marktstammdatenregister (DL-DE-BY-2.0)</td><td>Gewerbliche BESS &gt;= 1 MW: 5,110.9 MW aktiv, 13,655.1 MW geplant</td></tr>
+              <tr><td>Wettbewerbs-Pipeline (In Betrieb / In Planung)</td><td>Bundesnetzagentur Marktstammdatenregister (DL-DE-BY-2.0)</td><td>Gewerbliche BESS &gt;= 1 MW: 5,154.3 MW aktiv, 13,735.4 MW geplant</td></tr>
               <tr><td>Veränderungen im Zeitverlauf (Deltas)</td><td>Im MaStR-Webportal nur als aktueller Zustand sichtbar</td><td>Tägliche Snapshot-Diffs: NEW_PLANNED_BESS, STATUS_TRANSITION, CAPACITY_CHANGE</td></tr>
               </tbody>
             </table>
@@ -224,14 +241,14 @@
         <section class="seo-section">
           <h2 class="seo-section-heading">3. Marktstammdatenregister (MaStR) sauber für Großspeicher &gt;= 1 MW filtern</h2>
           <p>Das Marktstammdatenregister (MaStR) der Bundesnetzagentur ist die verbindliche amtliche Quelle für sämtliche Stromerzeugungs- und Speicheranlagen in Deutschland. Für professionelle Marktanalysen birgt der Rohdatenbestand jedoch zwei typische Fallstricke: Erstens machen Millionen privater Photovoltaik-Heimspeicher über 99 Prozent der Einträge aus, zweitens enthält das Register personenbezogene Einträge natürlicher Personen, deren Weiterverarbeitung im B2B-Umfeld unnötige DSGVO-Risiken erzeugt.</p>
-          <p>GridCarta filtert die MaStR-Datenquelle (Energieträger Speicher, Status In Betrieb und In Planung) strikt auf eine Nettonennleistung von mindestens 1.000 kW (1,0 MW) und schließt sämtliche Datensätze natürlicher Personen sowie personenbezogene Anrede- oder E-Mail-Muster vor der Archivierung vollständig aus. Das Ergebnis ist ein bereinigtes gewerbliches Großspeicher-Register mit aktuell 5,110.9 MW in Betrieb und 13,655.1 MW in Planung (721 geplante Einheiten) als Grundlage für regionale Wettbewerbsanalysen.</p>
+          <p>GridCarta filtert die MaStR-Datenquelle (Energieträger Speicher, Status In Betrieb und In Planung) strikt auf eine Nettonennleistung von mindestens 1.000 kW (1,0 MW) und schließt sämtliche Datensätze natürlicher Personen sowie personenbezogene Anrede- oder E-Mail-Muster vor der Archivierung vollständig aus. Das Ergebnis ist ein bereinigtes gewerbliches Großspeicher-Register mit aktuell 5,154.3 MW in Betrieb und 13,735.4 MW in Planung (727 geplante Einheiten) als Grundlage für regionale Wettbewerbsanalysen.</p>
           <p>Durch die tägliche Archivierung erkennt der Diff-Mechanismus zudem sofort, sobald neue Großspeicher-Projekte im MaStR erscheinen (NEW_PLANNED_BESS), geplante Einheiten in Betrieb gehen (STATUS_TRANSITION) oder Nennleistungen angepasst werden (CAPACITY_CHANGE).</p>
           <aside class="callout-rail"><p>Datenschutz- und Qualitätsregel: GridCarta verarbeitet für Deutschland ausschließlich juristische Personen und gewerbliche Großspeicher ab 1,0 MW (DL-DE-BY-2.0). Private Heimspeicher, Balkonkraftwerke und personenbezogene Betreibernamen werden bereits bei der Erfassung verworfen.</p></aside>
         </section>
 
         <section class="seo-section">
           <h2 class="seo-section-heading">4. Standortentscheidung für BESS und Rechenzentren im FR-DE-Vergleich</h2>
-          <p>Für europäische Entwickler und Infrastrukturfonds stellt sich zunehmend nicht nur die Frage, welches Umspannwerk innerhalb Deutschlands attraktiv ist, sondern wie sich Kapital allokieren lässt zwischen Deutschland (2h-Day-Ahead-Spread von 161.73 EUR/MWh und 12.75 negativen Stunden im 90-Tage-Fenster bei einer Preisdifferenz DE-LU minus FR von +12.74 EUR/MWh, jedoch stark zersplitterter DSO-Landschaft) und Frankreich (zentralisierte Caparéseau-Transparenz über 3,116 Postes Sources bei einem 2h-Spread von 163.52 EUR/MWh und 6.75 negativen Stunden).</p>
+          <p>Für europäische Entwickler und Infrastrukturfonds stellt sich zunehmend nicht nur die Frage, welches Umspannwerk innerhalb Deutschlands attraktiv ist, sondern wie sich Kapital allokieren lässt zwischen Deutschland (2h-Day-Ahead-Spread von 156.56 EUR/MWh und 6.00 negativen Stunden im 90-Tage-Fenster bei einer Preisdifferenz DE-LU minus FR von +14.51 EUR/MWh, jedoch stark zersplitterter DSO-Landschaft) und Frankreich (zentralisierte Caparéseau-Transparenz über 3,116 Postes Sources bei einem 2h-Spread von 161.15 EUR/MWh und 6.75 negativen Stunden).</p>
           <p>Mit einem einheitlichen JSON-Schema für beide Märkte können Teams ihre Standort-Pipelines automatisiert gegen reale Marktspreads und regionale Wettbewerbsdichte spiegeln, bevor aufwendige Netzanschlussverträge und Gutachten beauftragt werden.</p>
           <ul class="prose-list">
             <li><a href="/de/redispatch/">Leitfaden (DE): Redispatch 2.0 Daten und Abregelung</a></li>
@@ -245,34 +262,39 @@
           <p>Aggregierte regionale Auswertungen für Bundesländer mit mindestens 5 erfassten Netzknoten im V0-Datensatz (Indexierung ab 8 Knoten).</p>
           <div class="hub-card-grid">
             <a class="hub-card" href="/de/umspannwerke/bayern/">
-              <span class="hub-card-eyebrow">21 NETZKNOTEN</span>
+              <span class="hub-card-eyebrow">19 NETZKNOTEN</span>
               <span class="hub-card-title">Bayern</span>
-              <span class="hub-card-meta">Geplant: 1,421 MW · Aktiv: 691 MW</span>
+              <span class="hub-card-meta">Geplant: 1,394 MW · Aktiv: 596 MW</span>
             </a>
             <a class="hub-card" href="/de/umspannwerke/nordrhein-westfalen/">
               <span class="hub-card-eyebrow">11 NETZKNOTEN</span>
               <span class="hub-card-title">Nordrhein-Westfalen</span>
-              <span class="hub-card-meta">Geplant: 1,338 MW · Aktiv: 619 MW</span>
-            </a>
-            <a class="hub-card" href="/de/umspannwerke/niedersachsen/">
-              <span class="hub-card-eyebrow">8 NETZKNOTEN</span>
-              <span class="hub-card-title">Niedersachsen</span>
-              <span class="hub-card-meta">Geplant: 323 MW · Aktiv: 372 MW</span>
-            </a>
-            <a class="hub-card" href="/de/umspannwerke/brandenburg/">
-              <span class="hub-card-eyebrow">7 NETZKNOTEN</span>
-              <span class="hub-card-title">Brandenburg</span>
-              <span class="hub-card-meta">Geplant: 2,488 MW · Aktiv: 336 MW</span>
+              <span class="hub-card-meta">Geplant: 1,342 MW · Aktiv: 619 MW</span>
             </a>
             <a class="hub-card" href="/de/umspannwerke/sachsen/">
               <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
               <span class="hub-card-title">Sachsen</span>
-              <span class="hub-card-meta">Geplant: 2,915 MW · Aktiv: 314 MW</span>
+              <span class="hub-card-meta">Geplant: 2,849 MW · Aktiv: 322 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/brandenburg/">
+              <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
+              <span class="hub-card-title">Brandenburg</span>
+              <span class="hub-card-meta">Geplant: 2,447 MW · Aktiv: 317 MW</span>
             </a>
             <a class="hub-card" href="/de/umspannwerke/sachsen-anhalt/">
-              <span class="hub-card-eyebrow">5 NETZKNOTEN</span>
+              <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
               <span class="hub-card-title">Sachsen-Anhalt</span>
-              <span class="hub-card-meta">Geplant: 634 MW · Aktiv: 449 MW</span>
+              <span class="hub-card-meta">Geplant: 690 MW · Aktiv: 449 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/baden-wuerttemberg/">
+              <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
+              <span class="hub-card-title">Baden-Württemberg</span>
+              <span class="hub-card-meta">Geplant: 550 MW · Aktiv: 75 MW</span>
+            </a>
+            <a class="hub-card" href="/de/umspannwerke/niedersachsen/">
+              <span class="hub-card-eyebrow">6 NETZKNOTEN</span>
+              <span class="hub-card-title">Niedersachsen</span>
+              <span class="hub-card-meta">Geplant: 281 MW · Aktiv: 290 MW</span>
             </a>
           </div>
         </section>
@@ -344,18 +366,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

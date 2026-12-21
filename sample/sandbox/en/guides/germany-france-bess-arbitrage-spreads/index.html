@@ -12,7 +12,7 @@
       content="How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="Germany vs France BESS Arbitrage Spreads Guide · GRIDCARTA" />
@@ -50,7 +50,7 @@
       "description": "How 15-minute EPEX Day-Ahead settlement, negative electricity prices, and ancillary saturation drive 2h and 4h BESS arbitrage spreads across France and Germany.",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -119,20 +119,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -163,24 +180,24 @@
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Snapshot 2026-12-18 · FR + DE</span>
+            <span>Snapshot 2026-12-21 · FR + DE</span>
           </div>
         </header>
         <div class="seo-kpi-strip">
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">161.73 EUR/MWh</span>
+            <span class="seo-kpi-value">156.56 EUR/MWh</span>
             <span class="seo-kpi-label">Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in DE-LU (15-min SMARD)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">163.52 EUR/MWh</span>
+            <span class="seo-kpi-value">161.15 EUR/MWh</span>
             <span class="seo-kpi-label">Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in FR (15-min SMARD)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">12.75 h / 6.75 h</span>
+            <span class="seo-kpi-value">6.00 h / 6.75 h</span>
             <span class="seo-kpi-label">Rolling 90-day negative Day-Ahead hours (DE-LU vs FR)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">+12.74 EUR/MWh</span>
+            <span class="seo-kpi-value">+14.51 EUR/MWh</span>
             <span class="seo-kpi-label">Rolling 90-day mean DE-LU minus FR wholesale price differential</span>
           </div>
         </div>
@@ -191,10 +208,10 @@
           <h2 class="seo-section-heading">1. Why negative electricity prices became structural in both France and Germany</h2>
           <p>Negative wholesale electricity prices on EPEX SPOT are no longer isolated storm events. Rapid photovoltaic buildouts across both Germany and France create predictable midday surpluses between roughly 11:00 and 16:00 local time, especially during spring, summer, weekends, and public holidays when industrial load dips. Inflexible must-run generation, legacy support tariffs, and thermal ramp-cost constraints push day-ahead clearing prices below zero so generators avoid even higher shutdown penalties.</p>
           <p>In France, where baseload nuclear generation historically moderated volatility, utility and distributed solar expansion combined with nuclear modulation limits drove a sharp jump in negative Day-Ahead hours through 2025 and into 2026, including extreme holiday troughs approaching the European day-ahead price floor. In Germany, wind surpluses in the North and solar peaks in the South keep negative-price frequency elevated alongside steep evening ramps when PV drops off and gas-fired peakers set the marginal clearing price.</p>
-          <p>Over GridCarta's latest rolling 90-day window ending 2026-12-18 (sourced from Bundesnetzagentur SMARD native 15-minute series under CC BY 4.0), DE-LU logged 12.75 equivalent negative hours (51 quarter-hour intervals) while FR logged 6.75 equivalent negative hours (27 quarter-hour intervals).</p>
+          <p>Over GridCarta's latest rolling 90-day window ending 2026-12-21 (sourced from Bundesnetzagentur SMARD native 15-minute series under CC BY 4.0), DE-LU logged 6.00 equivalent negative hours (24 quarter-hour intervals) while FR logged 6.75 equivalent negative hours (27 quarter-hour intervals).</p>
           <ul class="prose-list">
             <li>Midday troughs plus evening thermal peaks create daily price curves directly monetizable by 2-hour and 4-hour lithium-iron-phosphate (LFP) batteries.</li>
-            <li>Cross-border coupling between DE-LU and FR links both markets, yet physical interconnector congestion sustains a measurable price differential (+12.74 EUR/MWh rolling 90-day DE-LU minus FR mean).</li>
+            <li>Cross-border coupling between DE-LU and FR links both markets, yet physical interconnector congestion sustains a measurable price differential (+14.51 EUR/MWh rolling 90-day DE-LU minus FR mean).</li>
             <li>For solar asset owners, midday negative hours erode capture prices directly; for standalone or co-located BESS owners, those exact intervals lower charging cost or generate paid charging windows.</li>
           </ul>
         </section>
@@ -208,11 +225,11 @@
             <table class="data-table">
               <thead><tr><th>Rolling 90-day Day-Ahead metric (SMARD 15-min)</th><th>Germany / Luxembourg (DE-LU)</th><th>France (FR)</th><th>Arbitrage interpretation</th></tr></thead>
               <tbody>
-              <tr><td>Negative 15-min intervals (&lt; 0 EUR/MWh)</td><td>51 intervals</td><td>27 intervals</td><td>Frequency of zero-cost or paid charging windows</td></tr>
-              <tr><td>Equivalent negative hours (intervals / 4)</td><td>12.75 hours</td><td>6.75 hours</td><td>Comparable to legacy hourly statistics on a uniform basis</td></tr>
-              <tr><td>Mean daily 2h BESS spread (top 8 minus bottom 8)</td><td>161.73 EUR/MWh</td><td>163.52 EUR/MWh</td><td>Gross single-cycle benchmark for 2-hour utility BESS</td></tr>
-              <tr><td>Mean daily 4h BESS spread (top 16 minus bottom 16)</td><td>143.15 EUR/MWh</td><td>144.77 EUR/MWh</td><td>Gross single-cycle benchmark for 4-hour duration BESS</td></tr>
-              <tr><td>Mean DE-LU minus FR wholesale differential</td><td>+12.74 EUR/MWh</td><td>Baseline zone</td><td>Structural thermal-vs-nuclear level gap across the border</td></tr>
+              <tr><td>Negative 15-min intervals (&lt; 0 EUR/MWh)</td><td>24 intervals</td><td>27 intervals</td><td>Frequency of zero-cost or paid charging windows</td></tr>
+              <tr><td>Equivalent negative hours (intervals / 4)</td><td>6.00 hours</td><td>6.75 hours</td><td>Comparable to legacy hourly statistics on a uniform basis</td></tr>
+              <tr><td>Mean daily 2h BESS spread (top 8 minus bottom 8)</td><td>156.56 EUR/MWh</td><td>161.15 EUR/MWh</td><td>Gross single-cycle benchmark for 2-hour utility BESS</td></tr>
+              <tr><td>Mean daily 4h BESS spread (top 16 minus bottom 16)</td><td>139.26 EUR/MWh</td><td>142.63 EUR/MWh</td><td>Gross single-cycle benchmark for 4-hour duration BESS</td></tr>
+              <tr><td>Mean DE-LU minus FR wholesale differential</td><td>+14.51 EUR/MWh</td><td>Baseline zone</td><td>Structural thermal-vs-nuclear level gap across the border</td></tr>
               </tbody>
             </table>
           </div>
@@ -221,9 +238,9 @@
         <section class="seo-section">
           <h2 class="seo-section-heading">3. Deterministic 2-hour and 4-hour BESS spread calculation</h2>
           <p>Commercial revenue-forecast vendors frequently publish proprietary dispatch indices whose assumptions around cycling limits, intraday liquidity, and balancing-market capture cannot be audited externally. Before layering trading optimization assumptions, development and underwriting teams need a clean, reproducible wholesale baseline.</p>
-          <p>For every UTC calendar day with sufficient 15-minute settlement intervals, GridCarta sorts the day's clearing prices and computes the gross 2-hour spread as the arithmetic mean of the 8 highest 15-minute prices minus the arithmetic mean of the 8 lowest 15-minute prices. The 4-hour spread follows the exact same formula using the 16 highest minus 16 lowest intervals. Over the rolling 90-day window ending 2026-12-18, DE-LU averages 161.73 EUR/MWh (2h) and 143.15 EUR/MWh (4h), compared with 163.52 EUR/MWh (2h) and 144.77 EUR/MWh (4h) in FR.</p>
+          <p>For every UTC calendar day with sufficient 15-minute settlement intervals, GridCarta sorts the day's clearing prices and computes the gross 2-hour spread as the arithmetic mean of the 8 highest 15-minute prices minus the arithmetic mean of the 8 lowest 15-minute prices. The 4-hour spread follows the exact same formula using the 16 highest minus 16 lowest intervals. Over the rolling 90-day window ending 2026-12-21, DE-LU averages 156.56 EUR/MWh (2h) and 139.26 EUR/MWh (4h), compared with 161.15 EUR/MWh (2h) and 142.63 EUR/MWh (4h) in FR.</p>
           <p>These benchmarks intentionally represent gross Day-Ahead theoretical single-cycle spreads before round-trip efficiency losses (typically 84 to 88 percent AC-to-AC for modern LFP containers), auxiliary consumption, grid-access charges (such as German Netzentgelt rules or French TURPE), battery degradation, and intraday continuous trading uplift. Treating them as an auditable floor lets investment committees compare France and Germany cleanly across seasons.</p>
-          <aside class="callout-rail"><p>Revenue-stack shift: as FCR and aFRR capacity markets saturate with newly commissioned batteries across Germany (5,110.9 MW operating, 13,655.1 MW planned in MaStR) and France (1,573.1 MW operating in ODRE), merchant Day-Ahead and intraday arbitrage spreads represent a growing share of bankable BESS cash flows.</p></aside>
+          <aside class="callout-rail"><p>Revenue-stack shift: as FCR and aFRR capacity markets saturate with newly commissioned batteries across Germany (5,154.3 MW operating, 13,735.4 MW planned in MaStR) and France (1,573.1 MW operating in ODRE), merchant Day-Ahead and intraday arbitrage spreads represent a growing share of bankable BESS cash flows.</p></aside>
         </section>
 
         <section class="seo-section">
@@ -304,18 +321,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

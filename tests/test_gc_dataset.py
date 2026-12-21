@@ -19,6 +19,7 @@ from gridcarta_v0 import (
 )
 from gridcarta_v0.build_dataset import (
     build_grid_dataset_bundle,
+    build_market_heatmap_bundle,
     main,
     serialize_bundle_json,
 )
@@ -530,14 +531,22 @@ def test_build_dataset_cli_writes_validated_json_file(
     )
     assert exit_code == 0
     assert out_file.exists()
+    heatmap_file = out_file.with_name("market_heatmap_v0.json")
+    assert heatmap_file.exists()
 
     written = json.loads(out_file.read_text(encoding="utf-8"))
     assert validate_dataset_bundle(written) == []
     assert_zero_pii(written)
 
+    written_heatmap = json.loads(heatmap_file.read_text(encoding="utf-8"))
+    assert_zero_pii(written_heatmap)
+    assert set(written_heatmap["heatmaps"].keys()) == {"FR", "DE-LU"}
+
     stdout_summary = json.loads(capsys.readouterr().out)
     assert stdout_summary["status"] == "OK"
     assert stdout_summary["bytes"] == out_file.stat().st_size
+    assert stdout_summary["heatmap_output"] == str(heatmap_file)
+    assert stdout_summary["heatmap_bytes"] == heatmap_file.stat().st_size
     assert stdout_summary["summary"]["selected_nodes_total"] == 4
 
 
@@ -669,3 +678,52 @@ def test_selection_caps_preserve_region_tso_diversity_and_top_bess_max_8(
     assert set(by_de_id.keys()) == {"DE-AGS-09162", "DE-AGS-12071", "DE-AGS-05111", "DE-AGS-08111"}
     assert len(by_de_id["DE-AGS-09162"]["top_bess_assets"]) == 8
     assert by_de_id["DE-AGS-09162"]["top_bess_assets"][0]["power_mw"] == pytest.approx(21.0)
+
+
+def test_smard_multi_partition_merge_preserves_backfill_history(tmp_path: Path) -> None:
+    """Daily SMARD partitions must merge onto historical backfill without truncating depth."""
+    sink = _seed_mock_lakehouse(tmp_path / "lakehouse")
+
+    # Add a newer daily partition with 1 day (2026-12-18) plus 1 revised point on Dec 17.
+    day_18_start = int(datetime(2026, 12, 18, 0, 0, tzinfo=UTC).timestamp() * 1000)
+    dec17_ts = int(datetime(2026, 12, 17, 0, 0, tzinfo=UTC).timestamp() * 1000)
+    daily_fr_pts: list[list[float | int]] = [[dec17_ts, 42.5]]
+    daily_de_pts: list[list[float | int]] = [[dec17_ts, 55.5]]
+    for q in range(96):
+        ts = day_18_start + q * 15 * 60 * 1000
+        daily_fr_pts.append([ts, 60.0 + (q % 24)])
+        daily_de_pts.append([ts, 70.0 + (q % 24)])
+
+    daily_payload = {
+        "fetched_at_utc": "2026-12-19T06:20:00Z",
+        "series": {
+            "254": {"filter_id": 254, "points": daily_fr_pts},
+            "4169": {"filter_id": 4169, "points": daily_de_pts},
+        },
+    }
+    sink.write_gzip_bytes(
+        "bronze/smard/dt=2026-12-19/series.json.gz",
+        json.dumps(daily_payload).encode("utf-8"),
+    )
+
+    bundle = build_grid_dataset_bundle(sink)
+    assert validate_dataset_bundle(bundle) == []
+    # Must retain all 3 original backfill days (Dec 15, 16, 17) + new Dec 18 = 4 days.
+    fr_dates = [row["date_utc"] for row in bundle["daily_spreads_90d"]["FR"]]
+    de_dates = [row["date_utc"] for row in bundle["daily_spreads_90d"]["DE-LU"]]
+    assert fr_dates == ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]
+    assert de_dates == ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]
+
+    heatmap = build_market_heatmap_bundle(sink, dataset_bundle=bundle)
+    assert_zero_pii(heatmap)
+    # 4 days * 96 quarter-hours per zone * 2 zones = 768 unique intervals.
+    assert heatmap["coverage"]["smard_total_intervals"] == 768
+    assert heatmap["coverage"]["smard_earliest_date"] == "2026-12-15"
+    assert heatmap["coverage"]["smard_latest_date"] == "2026-12-18"
+    for zone in ("FR", "DE-LU"):
+        matrix = heatmap["heatmaps"][zone]["matrix_eur_mwh"]
+        assert len(matrix) == 12
+        assert all(len(row) == 24 for row in matrix)
+        assert len(heatmap["heatmaps"][zone]["hourly_profile_eur_mwh"]) == 24
+    assert len(heatmap["recent_deltas"]) == 1
+    assert heatmap["recent_deltas"][0]["asset_id"] == "SEE900000000002"

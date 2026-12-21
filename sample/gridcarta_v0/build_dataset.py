@@ -62,6 +62,9 @@ from .validation import (
 SCHEMA_VERSION: Final[str] = "1.0.0"
 DEFAULT_LAKEHOUSE_DIR: Final[str] = "data/02-gridcarta-grid/lakehouse"
 DEFAULT_OUTPUT_PATH: Final[str] = "niches/02-gridcarta-grid/sample/sandbox/data/sample_grid_v0.json"
+DEFAULT_HEATMAP_OUTPUT_PATH: Final[str] = (
+    "niches/02-gridcarta-grid/sample/sandbox/data/market_heatmap_v0.json"
+)
 DEFAULT_MAX_FR_NODES: Final[int] = 120
 DEFAULT_MAX_DE_NODES: Final[int] = 80
 DEFAULT_MAX_BUNDLE_BYTES: Final[int] = 1_800_000
@@ -300,6 +303,241 @@ def _extract_smard_points(
             fetched_at = entry["fetched_at_utc"]
 
     return series_points, provenances, fetched_at
+
+
+def _load_merged_smard_series(
+    sink: ArchiveSink,
+    smard_keys: Sequence[str],
+) -> tuple[dict[int, list[tuple[int, float]]], dict[int, dict[str, Any]], str | None, int]:
+    """Merge all SMARD bronze partitions chronologically so daily runs keep full backfill depth.
+
+    Returns:
+        Tuple ``(series_by_filter, latest_provenances, latest_fetched_utc, total_unique_points)``.
+    """
+    merged_maps: dict[int, dict[int, float]] = {}
+    latest_provs: dict[int, dict[str, Any]] = {}
+    latest_fetched_utc: str | None = None
+
+    for key in sorted(smard_keys):
+        payload = _read_json_object(sink, key)
+        pts_by_fid, provs, fetched_utc = _extract_smard_points(payload)
+        for fid, pts in pts_by_fid.items():
+            bucket = merged_maps.setdefault(fid, {})
+            for ts_ms, value in pts:
+                bucket[ts_ms] = value
+        for fid, prov in provs.items():
+            latest_provs[fid] = prov
+        if fetched_utc is not None:
+            latest_fetched_utc = fetched_utc
+
+    series_points: dict[int, list[tuple[int, float]]] = {}
+    total_points = 0
+    for fid, ts_map in merged_maps.items():
+        ordered = sorted(ts_map.items(), key=lambda item: item[0])
+        series_points[fid] = ordered
+        total_points += len(ordered)
+
+    return series_points, latest_provs, latest_fetched_utc, total_points
+
+
+def _compute_month_hour_heatmap(points: Sequence[tuple[int, float]]) -> dict[str, Any]:
+    """Aggregate 15-minute UTC prices into a 12-month x 24-hour mean EUR/MWh heatmap."""
+    sums: list[list[float]] = [[0.0] * 24 for _ in range(12)]
+    counts: list[list[int]] = [[0] * 24 for _ in range(12)]
+    hour_sums: list[float] = [0.0] * 24
+    hour_counts: list[int] = [0] * 24
+
+    min_ts: int | None = None
+    max_ts: int | None = None
+    for ts_ms, price in points:
+        if min_ts is None or ts_ms < min_ts:
+            min_ts = ts_ms
+        if max_ts is None or ts_ms > max_ts:
+            max_ts = ts_ms
+        dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=UTC)
+        m_idx = dt.month - 1
+        h_idx = dt.hour
+        sums[m_idx][h_idx] += price
+        counts[m_idx][h_idx] += 1
+        hour_sums[h_idx] += price
+        hour_counts[h_idx] += 1
+
+    matrix: list[list[float | None]] = []
+    finite_cells: list[float] = []
+    for m_idx in range(12):
+        row: list[float | None] = []
+        for h_idx in range(24):
+            c = counts[m_idx][h_idx]
+            if c > 0:
+                val = round(sums[m_idx][h_idx] / c, 1)
+                row.append(val)
+                finite_cells.append(val)
+            else:
+                row.append(None)
+        matrix.append(row)
+
+    hourly_profile = [
+        round(hour_sums[h] / hour_counts[h], 1) if hour_counts[h] > 0 else None for h in range(24)
+    ]
+
+    earliest_date = (
+        datetime.fromtimestamp(min_ts / 1000.0, tz=UTC).strftime("%Y-%m-%d")
+        if min_ts is not None
+        else None
+    )
+    latest_date = (
+        datetime.fromtimestamp(max_ts / 1000.0, tz=UTC).strftime("%Y-%m-%d")
+        if max_ts is not None
+        else None
+    )
+
+    return {
+        "months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+        ],
+        "hours_utc": list(range(24)),
+        "matrix_eur_mwh": matrix,
+        "hourly_profile_eur_mwh": hourly_profile,
+        "min_cell_eur_mwh": min(finite_cells) if finite_cells else None,
+        "max_cell_eur_mwh": max(finite_cells) if finite_cells else None,
+        "intervals_count": len(points),
+        "earliest_date": earliest_date,
+        "latest_date": latest_date,
+    }
+
+
+def _extract_public_delta_feed(
+    sink: ArchiveSink,
+    *,
+    max_items: int = 25,
+) -> list[dict[str, Any]]:
+    """Collect deduplicated, zero-PII registry delta rows sorted by date and MW magnitude."""
+    items: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+
+    for delta_key in sorted(
+        k
+        for k in sink.list_keys("silver/deltas/mastr_bess/")
+        if k.endswith((".jsonl.gz", ".jsonl"))
+    ):
+        for raw in _read_jsonl_objects(sink, delta_key):
+            mastr_id = _sanitize_non_pii_text(raw.get("mastr_id")) or ""
+            unit_name = _sanitize_non_pii_text(raw.get("unit_name"), max_length=64) or mastr_id
+            region = _sanitize_non_pii_text(raw.get("bundesland"), max_length=48) or "Germany"
+            curr_date = _sanitize_non_pii_text(raw.get("curr_date")) or ""
+            event_type = str(raw.get("event_type") or "CAPACITY_CHANGE").strip().upper()
+            dedup = (curr_date, mastr_id, event_type)
+            if not mastr_id or dedup in seen_keys:
+                continue
+            seen_keys.add(dedup)
+            delta_mw = _as_float(raw.get("delta_mw"))
+            delta_val = _as_float(raw.get("delta"))
+            unit = _sanitize_non_pii_text(raw.get("unit")) or "MW"
+            prev_val = raw.get("previous_value")
+            curr_val = raw.get("current_value")
+            if event_type == "STATUS_TRANSITION":
+                transition = f"{prev_val} → {curr_val}" if prev_val and curr_val else "Commissioned"
+            elif event_type == "NEW_PLANNED_BESS":
+                transition = "New planned utility BESS"
+            else:
+                transition = "Usable energy upgraded" if unit == "MWh" else "Capacity changed"
+
+            if delta_mw is not None:
+                prefix = "+" if event_type == "NEW_PLANNED_BESS" else ""
+                delta_display = f"{prefix}{delta_mw:.2f} MW".replace(".00 MW", ".0 MW")
+                sort_mag = abs(delta_mw)
+            elif prev_val is not None and curr_val is not None and unit == "MWh":
+                delta_display = f"{float(prev_val):.0f} → {float(curr_val):.0f} MWh"
+                sort_mag = abs(delta_val or 0.0)
+            else:
+                delta_display = f"{delta_val or 0.0:.1f} {unit}"
+                sort_mag = abs(delta_val or 0.0)
+
+            items.append(
+                {
+                    "date": curr_date,
+                    "country": "DE",
+                    "source": "MaStR",
+                    "asset_id": mastr_id,
+                    "asset_name": unit_name,
+                    "region": region,
+                    "event_type": event_type,
+                    "transition": transition,
+                    "delta_display": delta_display,
+                    "sort_mag": sort_mag,
+                }
+            )
+
+    items.sort(key=lambda row: (row["date"], row["sort_mag"], row["asset_id"]), reverse=True)
+    cleaned = [{k: v for k, v in row.items() if k != "sort_mag"} for row in items[:max_items]]
+    assert_zero_pii(cleaned)
+    return cleaned
+
+
+def build_market_heatmap_bundle(
+    sink: ArchiveSink,
+    *,
+    dataset_bundle: Mapping[str, Any],
+    generated_at_utc: str | None = None,
+) -> dict[str, Any]:
+    """Build compact FR/DE 12x24h SMARD price heatmaps, delta feed, and coverage metadata."""
+    gen_utc = generated_at_utc or _utc_now_iso()
+    _, smard_keys = _find_latest_matching_key(
+        sink, "bronze/smard/", suffixes=("series.json.gz", "series.json")
+    )
+    smard_series, _, _, total_smard_points = _load_merged_smard_series(sink, smard_keys)
+
+    fr_heatmap = _compute_month_hour_heatmap(smard_series.get(254, []))
+    de_heatmap = _compute_month_hour_heatmap(smard_series.get(4169, []))
+    recent_deltas = _extract_public_delta_feed(sink, max_items=25)
+
+    all_archived_keys = sink.list_keys("")
+    capa_dates = sorted(
+        {
+            dt
+            for k in sink.list_keys("bronze/capareseau/")
+            if k.endswith(("snapshot.json.gz", "snapshot.json"))
+            and (dt := _extract_dt_from_key(k)) is not None
+        }
+    )
+    summary = dataset_bundle.get("summary", {})
+    payload: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at_utc": gen_utc,
+        "coverage": {
+            "archived_objects_count": len(all_archived_keys),
+            "days_tracked": summary.get("days_tracked", len(capa_dates)),
+            "first_snapshot_date": capa_dates[0] if capa_dates else None,
+            "latest_snapshot_date": capa_dates[-1] if capa_dates else None,
+            "smard_total_intervals": total_smard_points,
+            "smard_earliest_date": fr_heatmap["earliest_date"] or de_heatmap["earliest_date"],
+            "smard_latest_date": fr_heatmap["latest_date"] or de_heatmap["latest_date"],
+            "fr_substations_total": summary.get("fr_substations_total", 0),
+            "fr_odre_storage_units_total": summary.get("fr_odre_storage_units_total", 0),
+            "de_mastr_bess_units_total": summary.get("de_mastr_bess_units_total", 0),
+            "de_bess_pipeline_mw": summary.get("de_bess_pipeline_mw", 0.0),
+            "mastr_delta_events_count": summary.get("mastr_delta_events_count", len(recent_deltas)),
+            "capareseau_delta_events_count": summary.get("capareseau_delta_events_count", 0),
+        },
+        "heatmaps": {
+            "FR": fr_heatmap,
+            "DE-LU": de_heatmap,
+        },
+        "recent_deltas": recent_deltas,
+    }
+    assert_zero_pii(payload)
+    return payload
 
 
 def _extract_odre_datasets(
@@ -1299,7 +1537,7 @@ def build_grid_dataset_bundle(
     capa_key, capa_keys = _find_latest_matching_key(
         sink, "bronze/capareseau/", suffixes=("snapshot.json.gz", "snapshot.json")
     )
-    smard_key, _ = _find_latest_matching_key(
+    smard_key, smard_keys = _find_latest_matching_key(
         sink, "bronze/smard/", suffixes=("series.json.gz", "series.json")
     )
     odre_key, _ = _find_latest_matching_key(
@@ -1325,16 +1563,17 @@ def build_grid_dataset_bundle(
             errors=tuple(f"missing bronze/{src}" for src in missing_sources),
         )
 
-    # 1. Load bronze payloads.
+    # 1. Load bronze payloads (merging all SMARD partitions to preserve full historical depth).
     capa_payload = _read_json_object(sink, capa_key)
-    smard_payload = _read_json_object(sink, smard_key)
     odre_payload = _read_json_object(sink, odre_key)
     mastr_payload = _read_json_object(sink, mastr_key)
 
     substations_by_code, capa_prov_raw, capa_fetched_utc = _extract_capareseau_substations(
         capa_payload
     )
-    smard_series, smard_provs_raw, smard_fetched_utc = _extract_smard_points(smard_payload)
+    smard_series, smard_provs_raw, smard_fetched_utc, _ = _load_merged_smard_series(
+        sink, smard_keys
+    )
     odre_assets_by_ds, odre_provs_raw, odre_fetched_utc = _extract_odre_datasets(odre_payload)
     mastr_units_by_id, mastr_prov_raw, mastr_fetched_utc = _extract_mastr_units(mastr_payload)
 
@@ -1590,6 +1829,14 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Destination path for the validated gold JSON bundle.",
     )
     parser.add_argument(
+        "--heatmap-output",
+        default=None,
+        help=(
+            "Destination path for the companion 12x24h SMARD heatmap and delta feed JSON "
+            "(defaults to market_heatmap_v0.json next to --output)."
+        ),
+    )
+    parser.add_argument(
         "--max-fr-nodes",
         type=int,
         default=DEFAULT_MAX_FR_NODES,
@@ -1625,10 +1872,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_bundle_bytes=args.max_bytes,
     )
     byte_count = write_dataset_bundle(bundle, args.output)
+    heatmap_target = (
+        Path(args.heatmap_output)
+        if args.heatmap_output is not None
+        else Path(args.output).with_name("market_heatmap_v0.json")
+    )
+    heatmap_bundle = build_market_heatmap_bundle(
+        sink,
+        dataset_bundle=bundle,
+        generated_at_utc=bundle["generated_at_utc"],
+    )
+    heatmap_bytes = write_dataset_bundle(heatmap_bundle, heatmap_target)
     summary_out = {
         "status": "OK",
         "output": str(args.output),
         "bytes": byte_count,
+        "heatmap_output": str(heatmap_target),
+        "heatmap_bytes": heatmap_bytes,
         "summary": bundle["summary"],
     }
     sys.stdout.write(json.dumps(summary_out, ensure_ascii=False, indent=2) + "\n")
@@ -1640,6 +1900,7 @@ if __name__ == "__main__":  # pragma: no cover
 
 
 __all__ = [
+    "DEFAULT_HEATMAP_OUTPUT_PATH",
     "DEFAULT_LAKEHOUSE_DIR",
     "DEFAULT_MAX_BUNDLE_BYTES",
     "DEFAULT_MAX_DE_NODES",
@@ -1647,6 +1908,7 @@ __all__ = [
     "DEFAULT_OUTPUT_PATH",
     "SCHEMA_VERSION",
     "build_grid_dataset_bundle",
+    "build_market_heatmap_bundle",
     "main",
     "serialize_bundle_json",
     "write_dataset_bundle",

@@ -1,13 +1,13 @@
 region_slug,region_name,sampled_substations_count,s3renr_reserved_mw,s3renr_queue_mw,s3renr_remaining_available_mw,mean_fill_rate_pct,mean_quote_part_keur_mw,odre_operating_bess_mw,snapshot_date
-grand-est,Grand Est,21,458.8,488.9,67.7,99.9,86.11,76.18,2026-12-18
-nouvelle-aquitaine,Nouvelle-Aquitaine,16,6024.35,4673.0,139.2,76.1,92.73,29.71,2026-12-18
-auvergne-rhone-alpes,Auvergne-Rhône-Alpes,14,781.2,455.0,73.8,84.2,42.4,37.7,2026-12-18
-centre-val-de-loire,Centre-Val de Loire,12,1193.5,1130.4,31.7,97.5,70.49,30.08,2026-12-18
-bourgogne-franche-comte,Bourgogne-Franche-Comté,12,733.4,359.4,70.8,73.1,75.0,32.78,2026-12-18
-provence-alpes-cote-d-azur,Provence-Alpes-Côte d’Azur,10,1370.0,102.8,345.3,30.3,78.47,1.25,2026-12-18
-hauts-de-france,Hauts-de-France,9,949.1,194.0,604.0,52.4,77.62,12.25,2026-12-18
-occitanie,Occitanie,7,788.0,92.6,49.2,50.0,84.13,12.79,2026-12-18
-bretagne,Bretagne,6,645.0,69.0,52.0,48.0,82.22,19.63,2026-12-18
-pays-de-la-loire,Pays de la Loire,5,269.0,96.5,11.8,77.2,46.49,12.22,2026-12-18
-normandie,Normandie,4,185.1,121.6,91.8,97.5,15.05,32.75,2026-12-18
-ile-de-france,Île-de-France,4,37.52,22.7,0.0,100.0,1.88,8.64,2026-12-18
+grand-est,Grand Est,21,458.8,488.9,67.7,99.9,86.11,76.18,2026-12-21
+nouvelle-aquitaine,Nouvelle-Aquitaine,16,6024.35,4673.0,139.2,76.1,92.73,29.71,2026-12-21
+auvergne-rhone-alpes,Auvergne-Rhône-Alpes,14,781.2,455.0,73.8,84.2,42.4,37.7,2026-12-21
+centre-val-de-loire,Centre-Val de Loire,12,1193.5,1130.4,31.7,97.5,70.49,30.08,2026-12-21
+bourgogne-franche-comte,Bourgogne-Franche-Comté,12,733.4,359.4,70.8,73.1,75.0,32.78,2026-12-21
+provence-alpes-cote-d-azur,Provence-Alpes-Côte d’Azur,10,1370.0,102.8,345.3,30.3,78.47,1.25,2026-12-21
+hauts-de-france,Hauts-de-France,9,949.1,194.0,604.0,52.4,77.62,12.25,2026-12-21
+occitanie,Occitanie,7,788.0,92.6,49.2,50.0,84.13,12.79,2026-12-21
+bretagne,Bretagne,6,645.0,69.0,52.0,48.0,82.22,19.63,2026-12-21
+pays-de-la-loire,Pays de la Loire,5,269.0,96.5,11.8,77.2,46.49,12.22,2026-12-21
+normandie,Normandie,4,185.1,121.6,91.8,97.5,15.05,32.75,2026-12-21
+ile-de-france,Île-de-France,4,37.52,22.7,0.0,100.0,1.88,8.64,2026-12-21

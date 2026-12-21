@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://a.basemaps.cartocdn.com https://b.basemaps.cartocdn.com https://c.basemaps.cartocdn.com https://d.basemaps.cartocdn.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
+      content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none';"
     />
     <meta
       name="description"
-      content="GridCarta harmonizes FR+DE substation capacity, utility BESS queues, and 15-min spreads (Caparéseau, ODRÉ, MaStR, SMARD): CSV, REST JSON API, Webhooks, MCP."
+      content="GridCarta harmonizes European substation hosting capacity, utility BESS queues, and 15-minute wholesale spreads across France and Germany — tracked daily via CSV, REST API, Python SDK, and MCP."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <link rel="canonical" href="https://gridcarta.com/" />
     <link rel="alternate" hreflang="en" href="https://gridcarta.com/" />
     <link rel="alternate" hreflang="x-default" href="https://gridcarta.com/" />
@@ -23,30 +23,30 @@
     <meta property="og:url" content="https://gridcarta.com/" />
     <meta
       property="og:title"
-      content="GRIDCARTA — FR+DE Substation Capacity, BESS Queues and 15-Min Spreads"
+      content="GridCarta — The Data Layer for European Power Grids"
     />
     <meta
       property="og:description"
-      content="Harmonized European grid hosting capacity, utility-scale BESS pipelines (>= 1 MW), and 15-minute FR/DE arbitrage spreads via Explorer, CSV, REST API, Webhooks, and MCP."
+      content="Substation hosting capacity, utility battery queues, and 15-minute spreads across France and Germany — unified and tracked daily."
     />
     <meta property="og:image" content="https://gridcarta.com/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="GRIDCARTA — European Grid Capacity, Utility BESS Pipelines, and 15-Min FR/DE Spreads"
+      content="GridCarta — The Data Layer for European Power Grids"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="GRIDCARTA — FR+DE Substation Capacity, BESS Queues and 15-Min Spreads"
+      content="GridCarta — The Data Layer for European Power Grids"
     />
     <meta
       name="twitter:description"
-      content="Harmonized France and Germany substation hosting capacity, utility BESS queues, and 15-minute spreads: Explorer, CSV, REST JSON API, Webhooks, and MCP."
+      content="Substation capacity, utility BESS queues, and 15-minute spreads across France and Germany — unified and tracked daily."
     />
     <meta name="twitter:image" content="https://gridcarta.com/assets/og-image.png" />
-    <title>GridCarta · FR+DE Substation Capacity, BESS Queues &amp; Spreads</title>
+    <title>GridCarta · The Data Layer for European Power Grids</title>
     <link rel="stylesheet" href="./styles.css" />
     <script type="application/ld+json">
       {
@@ -65,7 +65,7 @@
               "url": "https://gridcarta.com/#pilot-request-box",
               "availableLanguage": ["en", "fr", "de"]
             },
-            "description": "Harmonized European grid hosting capacity, utility-scale BESS queues (>= 1 MW), daily capacity deltas, and 15-minute FR/DE wholesale price spreads via REST JSON API, Webhooks, CSV, and read-only MCP."
+            "description": "Harmonized European grid hosting capacity, utility-scale BESS queues (>= 1 MW), daily registry diffs, and 15-minute FR/DE wholesale price spreads via CSV, REST JSON API, Python SDK, and read-only MCP."
           },
           {
             "@type": "WebSite",
@@ -85,19 +85,19 @@
             "operatingSystem": "Web",
             "inLanguage": "en",
             "publisher": { "@id": "https://gridcarta.com/#organization" },
-            "description": "Interactive France and Germany grid node explorer combining Caparéseau S3REnR substation capacity, ODRÉ and MaStR utility-scale BESS pipelines (>= 1 MW), and 15-minute SMARD wholesale spreads.",
+            "description": "European power grid data layer combining Caparéseau S3REnR substation capacity, ODRÉ and MaStR utility-scale BESS queues (>= 1 MW), daily registry diffs, and 15-minute SMARD wholesale spreads.",
             "featureList": [
-              "Interactive FR and DE substation and BESS hub map",
-              "Substation hosting capacity, S3REnR queues, and 90-day 15-min spread charts",
-              "Multi-node screening table with formula-safe CSV export",
-              "REST JSON Schema v1, delta webhooks, Python snippets, and read-only MCP contracts"
+              "Regional European hexagonal grid overview for France and Germany",
+              "Substation hosting capacity, S3REnR queues, and quote-part screening",
+              "12-month by 24-hour FR and DE-LU wholesale price heatmaps (2022–2026)",
+              "Daily registry change feed, formula-safe CSV export, REST API, Python SDK, and MCP contracts"
             ]
           },
           {
             "@type": "Dataset",
             "@id": "https://gridcarta.com/#sample-dataset",
-            "name": "GridCarta FR+DE Grid Telemetry & BESS Pipeline Sample (200 Flagship Nodes, 2026)",
-            "description": "200 high-signal French substations and German utility-scale BESS hubs (>= 1 MW, zero natural-person PII) harmonized from 3,116 Caparéseau substations, 748 ODRÉ storage units, 1,339 MaStR corporate battery units, and 90 days of native 15-minute SMARD FR and DE-LU day-ahead prices.",
+            "name": "GridCarta FR+DE Grid Telemetry and BESS Pipeline Sample (200 Nodes, 2026)",
+            "description": "200 high-signal French substations and German utility-scale BESS hubs (>= 1 MW, zero natural-person PII) harmonized from 3,116 Caparéseau substations, 748 ODRÉ storage units, 1,350 MaStR corporate battery units, and 5 years of native 15-minute SMARD FR and DE-LU day-ahead prices.",
             "inLanguage": "en",
             "spatialCoverage": ["France", "Germany"],
             "isAccessibleForFree": true,
@@ -117,742 +117,705 @@
     <script type="module" src="./app.js"></script>
   </head>
   <body id="top">
-    <!-- MINIMAL TOPBAR (56px) -->
+    <!-- MINIMAL TOPBAR -->
     <header class="topbar">
       <div class="container topbar-inner">
         <div class="topbar-brand">
           <a class="brand-wordmark" href="#top">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
-          <span class="brand-sep" aria-hidden="true">·</span>
-          <span class="brand-tagline">European Grid &amp; BESS Data</span>
         </div>
-        <a class="topbar-contact-link" href="#pilot-request-box">Contact us →</a>
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#use-cases">Use cases</a>
+          <a href="#spreads">Price heatmap</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#preview">Live sample</a>
+        </nav>
+        <a class="topbar-contact-link" href="#pilot-request-box">Request access →</a>
       </div>
     </header>
 
     <main>
-      <!-- BAND 1 · HERO + 2-NODE TRANSFORM DIAGRAM -->
+      <!-- BAND 1 · SPLIT HERO + BORDERLESS ANIMATED EUROPEAN HEX-GRID -->
       <section class="hero-band" aria-labelledby="hero-heading">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">EUROPEAN GRID HOSTING CAPACITY &amp; BESS TELEMETRY</p>
-            <h1 id="hero-heading">
-              Harmonized FR+DE substation capacity, BESS queues, and 15-min spreads
+            <h1 id="hero-heading" class="hero-heading">
+              <span class="hero-heading-line">The data layer for</span>
+              <span class="hero-heading-line hero-heading-silver">European power grids</span>
             </h1>
             <p class="hero-lead">
-              3,116 French substations, 18.8 GW of German utility-scale battery pipeline, and
-              native 15-minute wholesale spreads unified in one UTC schema. Built for siting teams,
-              origination desks, and energy API workflows.
+              Substation capacity, utility battery queues, and 15-minute spreads across Europe —
+              unified and tracked daily.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="#sandbox">Explore 200 live nodes ↓</a>
-              <a class="btn-secondary" href="#pilot-request-box">Request API &amp; pilot access</a>
+              <a class="btn-primary" href="#pilot-request-box">Request pilot access</a>
+              <a class="btn-secondary" href="#use-cases">See use cases</a>
             </div>
           </div>
 
-          <aside
-            id="hero-proof-frame"
-            class="hero-diagram"
-            aria-label="Diagram: 4 fragmented national grid portals harmonized into one UTC record"
-          >
-            <div class="diagram-node is-source">
-              <div class="diagram-source-top">
-                <div class="diagram-file">
-                  <span class="diagram-file-tag">4 PORTALS</span>
-                  <span id="hero-file-meta">Caparéseau · ODRÉ · MaStR · SMARD</span>
-                </div>
-                <span class="badge badge-warn">Daily overwrites · 3 schemas</span>
+          <div class="hero-hex-stage">
+            <svg
+              id="hex-svg"
+              class="hex-svg"
+              viewBox="0 0 380 286"
+              role="img"
+              aria-label="Interactive European hexagonal grid map highlighting France and Germany"
+            ></svg>
+            <div id="hex-caption" class="hex-caption" aria-live="polite">
+              <div class="hex-cap-line1">
+                <span class="hex-cap-region">Baden-Württemberg (DE)</span>
+                <span class="hex-cap-sep" aria-hidden="true">·</span>
+                <span class="hex-cap-spread">156.6 €/MWh 2h</span>
               </div>
-              <div class="diagram-wire-lines" aria-hidden="true">
-                <div class="wire-bar w-1"></div>
-                <div class="wire-bar w-2"></div>
-                <div class="wire-bar w-3"></div>
-              </div>
-            </div>
-            <div class="diagram-connector" aria-hidden="true">
-              <span class="connector-stem"></span>
-              <span class="connector-label">↓ Unified FR+DE UTC Grid Record &amp; Delta Archive</span>
-            </div>
-            <div class="diagram-node is-output">
-              <div class="diagram-output-head">
-                <span class="diagram-output-title">Unified FR+DE UTC Grid Record</span>
-                <div class="diagram-head-right">
-                  <div class="diagram-steps" id="hero-step-buttons" role="group" aria-label="Switch sample record"></div>
-                  <a
-                    id="hero-source-link"
-                    href="https://www.capareseau.fr/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="proof-source-link"
-                  >
-                    Source →
-                  </a>
-                </div>
-              </div>
-              <dl id="hero-kv-list" class="diagram-kv">
-                <div class="diagram-kv-row">
-                  <dt>node_id</dt>
-                  <dd class="is-mono">FR-POSTE-V.BAR · 63 kV</dd>
-                </div>
-                <div class="diagram-kv-row">
-                  <dt>Location</dt>
-                  <dd>VENDEUVRE-SUR-BARSE · Grand Est (FR)</dd>
-                </div>
-                <div class="diagram-kv-row">
-                  <dt>S3REnR Queue</dt>
-                  <dd class="is-mono">47.1 MW queue · 0.0 MW open (100%)</dd>
-                </div>
-                <div class="diagram-kv-row">
-                  <dt>BESS Pipeline</dt>
-                  <dd><span class="badge badge-danger">14.0 MW operating (+14.0 MW YoY)</span></dd>
-                </div>
-                <div class="diagram-kv-row">
-                  <dt>90d 2h Spread</dt>
-                  <dd class="is-mono">163.52 EUR/MWh · 6.75 h &lt; 0 EUR</dd>
-                </div>
-              </dl>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- BAND 2 · USE CASES BY BUYER ARCHETYPE -->
-      <section id="use-cases" class="usecase-band" aria-label="Use cases by team">
-        <div class="container">
-          <div class="usecase-grid">
-            <div class="usecase-cell">
-              <h2 class="usecase-title">BESS Developers</h2>
-              <p class="usecase-copy">
-                Screen saturated vs. open substations, S3REnR queues, and 2h/4h capture spreads.
-              </p>
-              <a class="usecase-link" href="/en/solutions/bess-developers/">BESS siting workflow →</a>
-            </div>
-            <div class="usecase-cell">
-              <h2 class="usecase-title">Data Center Siting</h2>
-              <p class="usecase-copy">
-                Benchmark HV/EHV grid congestion and planned transformer works across FR and DE.
-              </p>
-              <a class="usecase-link" href="/en/solutions/data-center-siting/">
-                Data center screening →
-              </a>
-            </div>
-            <div class="usecase-cell">
-              <h2 class="usecase-title">Renewable Origination</h2>
-              <p class="usecase-copy">
-                Track S3REnR quote-part fees, queue shifts, and regional co-location capacity.
-              </p>
-              <a class="usecase-link" href="/en/solutions/renewable-origination/">
-                Origination workflow →
-              </a>
-            </div>
-            <div class="usecase-cell">
-              <h2 class="usecase-title">Energy Quants, VPP &amp; Devs</h2>
-              <p class="usecase-copy">
-                Ingest 15-min FR/DE spreads, MaStR queues, and delta feeds via API or MCP.
-              </p>
-              <div class="usecase-links-row">
-                <a class="usecase-link" href="/en/solutions/energy-quants-vpp/">Quants &amp; VPP →</a>
-                <span class="usecase-link-sep" aria-hidden="true">·</span>
-                <a class="usecase-link" href="/api/">API →</a>
-                <span class="usecase-link-sep" aria-hidden="true">·</span>
-                <a class="usecase-link" href="/mcp/">MCP →</a>
-              </div>
+              <div class="hex-cap-line2">B400 Philippsburg +79.0 MW new Dec 20</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BAND 2.5 · SYNCHRONIZED PER-NODE TRIPTYCH CAROUSEL -->
-      <section
-        id="node-overview"
-        class="node-overview-band"
-        aria-labelledby="node-overview-heading"
-      >
+      <!-- BAND 2 · 3 CONCRETE EDITORIAL USE CASES -->
+      <section id="use-cases" class="editorial-band" aria-labelledby="use-cases-heading">
         <div class="container">
-          <div class="overview-header-row">
-            <div class="overview-header">
-              <p class="eyebrow">UNIFIED NODE TELEMETRY PROFILE</p>
-              <h2 id="node-overview-heading" class="section-heading">
-                Hosting headroom, 15-min spreads, and utility BESS pipeline in one schema
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 id="use-cases-heading" class="section-heading">
+                Built for how energy teams actually screen grids
               </h2>
-              <p class="overview-lead">
-                GridCarta pairs exact French Caparéseau substation capacity with German MaStR
-                corporate BESS clusters (&gt;= 1 MW) and 90-day native 15-minute wholesale signals,
-                keeping national granularity boundaries explicit.
+              <p class="section-sub">
+                National TSO portals publish incompatible files and overwrite yesterday's state.
+                GridCarta turns them into one queryable record.
               </p>
             </div>
-
-            <div
-              class="overview-switcher"
-              role="tablist"
-              aria-label="Flagship FR and DE grid node examples"
-            >
-              <button
-                type="button"
-                class="overview-switch-btn is-active"
-                role="tab"
-                aria-selected="true"
-                data-specimen-node="FR-POSTE-V.BAR"
-              >
-                <span class="overview-switch-dot is-congested" aria-hidden="true"></span>
-                <span>Vendeuvre-sur-Barse (FR)</span>
-              </button>
-              <button
-                type="button"
-                class="overview-switch-btn"
-                role="tab"
-                aria-selected="false"
-                data-specimen-node="DE-AGS-12071"
-              >
-                <span class="overview-switch-dot is-queue" aria-hidden="true"></span>
-                <span>Spree-Neiße · 2.1 GW (DE)</span>
-              </button>
-              <button
-                type="button"
-                class="overview-switch-btn"
-                role="tab"
-                aria-selected="false"
-                data-specimen-node="DE-AGS-05915"
-              >
-                <span class="overview-switch-dot is-spread" aria-hidden="true"></span>
-                <span>Hamm · Amprion 380 kV (DE)</span>
-              </button>
-            </div>
           </div>
 
-          <div class="overview-triptych">
-            <!-- Card 1: Hosting Capacity & Congestion Tier -->
-            <article class="overview-pillar-card">
-              <div class="overview-visual" aria-label="Sample substation hosting capacity and tier">
-                <div id="overview-specimen-capacity" class="overview-specimen">
-                  <div class="overview-specimen-head">
-                    <span class="badge badge-danger">CRITICAL</span>
-                    <span class="badge">EXACT_SUBSTATION</span>
-                    <span class="badge">63 kV</span>
-                  </div>
-                  <div class="overview-stat-pair">
-                    <div class="overview-stat-cell">
-                      <span class="overview-stat-value">47.1 MW</span>
-                      <span class="overview-stat-label">S3REnR queue</span>
-                    </div>
-                    <div class="overview-stat-cell">
-                      <span class="overview-stat-value">0.0 MW</span>
-                      <span class="overview-stat-label">Open headroom (100% fill)</span>
-                    </div>
-                  </div>
-                  <p class="overview-specimen-foot">
-                    FR-POSTE-V.BAR · Grand Est · 86.11 kEUR/MW quote-part
-                  </p>
+          <div class="usecase-rows">
+            <!-- Use Case 01 -->
+            <div class="usecase-row">
+              <div>
+                <div class="usecase-kicker">
+                  <span class="usecase-num">01</span>
+                  <span class="usecase-role">BESS &amp; Renewable Developers</span>
                 </div>
-              </div>
-              <div class="overview-card-caption">
-                <h3 class="overview-card-title">Substation Capacity &amp; Queue Depth</h3>
-                <p class="overview-card-desc">
-                  Inspect Caparéseau S3REnR remaining MW, fill rates, quote-part fees, and planned
-                  works in France—or honest null headroom flags on German DSO hubs.
+                <h3 class="usecase-title">Screen substation headroom before buying land</h3>
+                <p class="usecase-desc">
+                  Rank every French substation by free S3REnR capacity, connection quote-part
+                  tariff, local queue congestion, and 90-day wholesale spread in one query.
                 </p>
               </div>
-            </article>
-
-            <!-- Card 2: 90-Day 15-Min Market Signals -->
-            <article class="overview-pillar-card">
-              <div class="overview-visual" aria-label="Sample 90-day 15-minute wholesale signals">
-                <div id="overview-specimen-market" class="overview-specimen">
-                  <ol class="overview-mini-timeline">
-                    <li class="overview-mini-step">
-                      <span class="overview-step-dot is-spread" aria-hidden="true"></span>
-                      <span class="overview-step-date">2h Spread</span>
-                      <span class="overview-step-label is-highlight">163.52 EUR/MWh (FR 90d)</span>
-                    </li>
-                    <li class="overview-mini-step">
-                      <span class="overview-step-dot is-open" aria-hidden="true"></span>
-                      <span class="overview-step-date">4h Spread</span>
-                      <span class="overview-step-label">144.77 EUR/MWh mean daily</span>
-                    </li>
-                    <li class="overview-mini-step">
-                      <span class="overview-step-dot is-congested" aria-hidden="true"></span>
-                      <span class="overview-step-date">Neg. Prices</span>
-                      <span class="overview-step-label">6.75 h (27 × 15-min intervals)</span>
-                    </li>
-                  </ol>
-                  <p class="overview-specimen-foot">
-                    SMARD 15-min UTC · DE–FR delta +12.74 EUR/MWh
-                  </p>
-                </div>
-              </div>
-              <div class="overview-card-caption">
-                <h3 class="overview-card-title">Native 15-Min Spreads &amp; Negative Hours</h3>
-                <p class="overview-card-desc">
-                  Track daily 2-hour and 4-hour battery arbitrage spreads, negative price hours,
-                  and cross-border DE-LU minus FR price differentials from SMARD.
-                </p>
-              </div>
-            </article>
-
-            <!-- Card 3: Utility-Scale Corporate BESS Assets (>= 1 MW) -->
-            <article class="overview-pillar-card">
-              <div class="overview-visual" aria-label="Sample connected corporate BESS assets">
-                <div id="overview-specimen-assets" class="overview-specimen">
-                  <dl class="overview-cap-list">
-                    <div class="overview-cap-row">
-                      <dt>BORALEX STOCKAGE · Enedis</dt>
-                      <dd>14.0 MW</dd>
-                    </div>
-                    <div class="overview-cap-row">
-                      <dt>YoY Storage Delta (ODRÉ)</dt>
-                      <dd>+14.0 MW</dd>
-                    </div>
-                  </dl>
-                  <p class="overview-specimen-foot">
-                    1 operating unit &gt;= 1 MW · Zero natural-person PII
-                  </p>
-                </div>
-              </div>
-              <div class="overview-card-caption">
-                <h3 class="overview-card-title">Corporate Utility BESS Pipeline (&gt;= 1 MW)</h3>
-                <p class="overview-card-desc">
-                  Link ODRÉ (FR) and MaStR (DE) operating and planned battery clusters directly to
-                  each node with natural-person records stripped at ingestion.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- BAND 3 · INTERACTIVE FR + DE GRID SANDBOX -->
-      <section id="sandbox" class="sandbox-band" aria-labelledby="sandbox-heading">
-        <div class="container">
-          <div class="band-intro">
-            <p class="eyebrow">LIVE SAMPLE · 200 HIGH-SIGNAL FR + DE NODES (2026)</p>
-            <h2 id="sandbox-heading" class="section-heading">
-              Interactive FR + DE Grid Map, Spread Explorer &amp; Screening Export
-            </h2>
-            <p class="muted-note">
-              Selected from 3,116 French Caparéseau substations and 1,339 German corporate BESS
-              units (&gt;= 1 MW). Screen nodes interactively, export formula-safe CSVs, or connect
-              via <a class="legal-inline-link" href="/api/">REST JSON API</a>, delta Webhooks, and
-              our read-only <a class="legal-inline-link" href="/mcp/">MCP server</a>.
-            </p>
-          </div>
-
-          <div
-            id="missing-node-banner"
-            class="missing-banner"
-            hidden
-            aria-live="polite"
-          ></div>
-          <div id="load-error-banner" class="error-banner" hidden aria-live="assertive"></div>
-
-          <div class="sandbox-shell" data-nosnippet>
-            <div class="sandbox-controls">
-              <div class="search-row">
-                <label class="sr-only" for="search-input">
-                  Search by node ID, substation, German district, operator, or BESS asset
-                </label>
-                <input
-                  id="search-input"
-                  type="search"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="Search a substation, node ID, German district, TSO/DSO, or BESS project…"
-                />
-                <button id="clear-search-btn" type="button" class="btn-secondary">Clear</button>
-              </div>
-
-              <div class="filter-bar-row">
-                <div class="segmented-filters" role="group" aria-label="Quick node filters">
-                  <button type="button" class="filter-chip is-active" data-filter="ALL">All</button>
-                  <button type="button" class="filter-chip" data-filter="FR">France (FR)</button>
-                  <button type="button" class="filter-chip" data-filter="DE">Germany (DE)</button>
-                  <button type="button" class="filter-chip" data-filter="BESS_10MW">
-                    Utility BESS &gt;= 10 MW
-                  </button>
-                  <button type="button" class="filter-chip" data-filter="HIGH_QUEUE">
-                    High Queue
-                  </button>
-                </div>
-
-                <div class="presets-bar" aria-label="Quick flagship presets">
-                  <span class="presets-label">Try:</span>
-                  <div class="presets-list" id="preset-buttons"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="view-tabs" role="tablist" aria-label="Explorer views">
-              <button
-                id="tab-btn-map"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="panel-map"
-                class="tab-btn is-active"
-                data-view="map"
-              >
-                Map (FR + DE)
-              </button>
-              <button
-                id="tab-btn-node"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-node"
-                class="tab-btn"
-                data-view="node"
-              >
-                Node &amp; Spread Explorer
-              </button>
-              <button
-                id="tab-btn-portfolio"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-portfolio"
-                class="tab-btn"
-                data-view="portfolio"
-              >
-                Multi-Node Screening (CSV)
-              </button>
-              <button
-                id="tab-btn-dev"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panel-dev"
-                class="tab-btn"
-                data-view="dev"
-              >
-                API, Python &amp; MCP
-              </button>
-              <span class="result-count" id="result-count">200 / 200 nodes</span>
-            </div>
-
-            <!-- View 1 (Default): Interactive FR + DE Map on CARTO Positron -->
-            <div
-              id="panel-map"
-              role="tabpanel"
-              aria-labelledby="tab-btn-map"
-              class="map-workspace"
-            >
-              <div class="map-stage">
-                <div class="map-topbar">
-                  <span class="map-readout" id="map-hover-readout">
-                    Click any marker to inspect substation capacity, BESS pipeline, and spreads
-                  </span>
-                  <span class="map-count-meta" id="map-visible-count">200 geolocated nodes</span>
-                </div>
-                <div class="map-canvas-wrap" id="map-canvas-wrap">
-                  <svg
-                    id="grid-map-svg"
-                    class="grid-map-svg"
-                    viewBox="0 0 640 520"
-                    role="img"
-                    aria-label="Interactive map of French substations and German utility-scale BESS hubs"
-                  ></svg>
-                  <div class="map-controls" role="group" aria-label="Map controls">
-                    <button
-                      type="button"
-                      id="map-zoom-in"
-                      class="map-ctrl-btn"
-                      aria-label="Zoom in"
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      id="map-zoom-out"
-                      class="map-ctrl-btn"
-                      aria-label="Zoom out"
-                    >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      id="map-reset-btn"
-                      class="map-ctrl-btn map-ctrl-reset"
-                      aria-label="Reset view to France and Germany"
-                    >
-                      FR + DE
-                    </button>
-                  </div>
-                  <div class="map-attribution">© OpenStreetMap · © CARTO</div>
-                </div>
-                <div class="map-legend">
-                  <div class="map-legend-items" role="group" aria-label="Legend by congestion tier">
-                    <button type="button" class="legend-item" data-legend-tier="congested">
-                      <span class="legend-dot is-congested" aria-hidden="true"></span>
-                      <span id="legend-congested-count">Critical / Saturated</span>
-                    </button>
-                    <button type="button" class="legend-item" data-legend-tier="queue">
-                      <span class="legend-dot is-queue" aria-hidden="true"></span>
-                      <span id="legend-queue-count">High Queue / BESS</span>
-                    </button>
-                    <button type="button" class="legend-item" data-legend-tier="spread">
-                      <span class="legend-dot is-spread" aria-hidden="true"></span>
-                      <span id="legend-spread-count">Active Spread Hub</span>
-                    </button>
-                    <button type="button" class="legend-item" data-legend-tier="open">
-                      <span class="legend-dot is-open" aria-hidden="true"></span>
-                      <span id="legend-open-count">Open Headroom</span>
-                    </button>
-                  </div>
-                  <span class="legend-hint">Drag / wheel</span>
-                </div>
-              </div>
-              <aside class="map-detail-column" id="map-node-detail" aria-live="polite"></aside>
-            </div>
-
-            <!-- View 2: Node & Spread Explorer (lazy rendered) -->
-            <div
-              id="panel-node"
-              role="tabpanel"
-              aria-labelledby="tab-btn-node"
-              class="workspace-grid"
-              hidden
-            >
-              <aside class="results-column" aria-label="Filtered grid nodes">
-                <ul id="node-list" class="node-list"></ul>
-              </aside>
-              <article class="detail-column" id="node-detail" aria-live="polite"></article>
-            </div>
-
-            <!-- View 3: Multi-Node Screening Table & CSV Export (lazy rendered) -->
-            <div
-              id="panel-portfolio"
-              role="tabpanel"
-              aria-labelledby="tab-btn-portfolio"
-              class="portfolio-panel"
-              hidden
-            >
-              <div class="portfolio-toolbar">
-                <p class="muted-note" id="portfolio-summary">200 filtered nodes</p>
-                <button id="export-csv-btn" type="button" class="btn-primary">Export CSV</button>
-              </div>
-              <div class="table-wrap">
-                <table class="portfolio-table">
+              <div class="usecase-output">
+                <table class="clean-table">
                   <thead>
                     <tr>
-                      <th>Node / Substation</th>
-                      <th>Zone</th>
-                      <th>Operator</th>
-                      <th>Headroom / Tier</th>
-                      <th>Queue MW</th>
-                      <th>BESS Op / Plan</th>
-                      <th>90d 2h Spread</th>
-                      <th>Source</th>
+                      <th>Substation (FR)</th>
+                      <th class="col-right">Free MW</th>
+                      <th class="col-right">Quote-part</th>
+                      <th class="col-right">90d 2h Spread</th>
                     </tr>
                   </thead>
-                  <tbody id="portfolio-tbody"></tbody>
+                  <tbody id="uc1-tbody">
+                    <tr>
+                      <td class="cell-primary">
+                        FEUILLANE <span class="cell-sub">· Provence-Alpes-Côte d’Azur</span>
+                      </td>
+                      <td class="col-right sig-ok">407.1 MW</td>
+                      <td class="col-right">78.5 k€/MW</td>
+                      <td class="col-right cell-primary">161.1 €/MWh</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">
+                        LANDES DE GASCOGNE <span class="cell-sub">· Nouvelle-Aquitaine</span>
+                      </td>
+                      <td class="col-right sig-ok">349.6 MW</td>
+                      <td class="col-right">92.7 k€/MW</td>
+                      <td class="col-right cell-primary">161.1 €/MWh</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-primary">
+                        SAUCATS <span class="cell-sub">· 1,084 MW queue</span>
+                      </td>
+                      <td class="col-right sig-cong">23.7 MW</td>
+                      <td class="col-right">92.7 k€/MW</td>
+                      <td class="col-right cell-primary">161.1 €/MWh</td>
+                    </tr>
+                  </tbody>
                 </table>
               </div>
             </div>
 
-            <!-- View 4: API, Python & MCP Payloads (lazy rendered) -->
-            <div
-              id="panel-dev"
-              role="tabpanel"
-              aria-labelledby="tab-btn-dev"
-              class="dev-panel"
-              hidden
-            >
-              <div class="dev-header">
-                <h3 class="block-title" id="dev-node-title">Technical Contract Preview</h3>
-                <div class="dev-controls">
-                  <div class="dev-segmented" role="group" aria-label="Payload format">
-                    <button type="button" class="subtab-btn is-active" data-dev-format="webhook">
-                      Webhook (Delta)
-                    </button>
-                    <button type="button" class="subtab-btn" data-dev-format="json">
-                      REST JSON
-                    </button>
-                    <button type="button" class="subtab-btn" data-dev-format="python">
-                      Python
-                    </button>
-                    <button type="button" class="subtab-btn" data-dev-format="mcp">MCP</button>
+            <!-- Use Case 02 -->
+            <div class="usecase-row">
+              <div>
+                <div class="usecase-kicker">
+                  <span class="usecase-num">02</span>
+                  <span class="usecase-role">Infrastructure Funds &amp; IPPs</span>
+                </div>
+                <h3 class="usecase-title">Track competing BESS queues as they actually move</h3>
+                <p class="usecase-desc">
+                  Immutable snapshots detect every newly filed German utility battery, capacity
+                  upgrade, and commissioning event across 18.9 GW of corporate storage pipelines.
+                </p>
+              </div>
+              <div class="usecase-output">
+                <table class="clean-table">
+                  <tbody id="uc2-tbody">
+                    <tr>
+                      <td class="cell-mono">2026-12-20</td>
+                      <td class="cell-primary">
+                        B400 Philippsburg <span class="cell-sub">· Baden-Württemberg</span>
+                      </td>
+                      <td>New planned utility BESS</td>
+                      <td class="col-right sig-plan">+79.0 MW</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-mono">2026-12-20</td>
+                      <td class="cell-primary">
+                        173-3 Spangdahlem <span class="cell-sub">· Rheinland-Pfalz</span>
+                      </td>
+                      <td>PLANNED → OPERATING</td>
+                      <td class="col-right sig-ok">15.04 MW</td>
+                    </tr>
+                    <tr>
+                      <td class="cell-mono">2026-12-20</td>
+                      <td class="cell-primary">
+                        ACDC ZW8 <span class="cell-sub">· Bayern</span>
+                      </td>
+                      <td>Usable energy upgraded</td>
+                      <td class="col-right sig-plan">10 → 20 MWh</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Use Case 03 -->
+            <div class="usecase-row">
+              <div>
+                <div class="usecase-kicker">
+                  <span class="usecase-num">03</span>
+                  <span class="usecase-role">Trading, Quants &amp; AI Workflows</span>
+                </div>
+                <h3 class="usecase-title">
+                  Feed one clean FR and DE schema into Python, models, or agents
+                </h3>
+                <p class="usecase-desc">
+                  No brittle scrapers or column remapping. Pull harmonized UTC 15-minute spreads
+                  and daily registry diffs via our Python SDK, REST API, Parquet snapshots, or MCP.
+                </p>
+              </div>
+              <div class="usecase-output">
+                <div class="code-tabs-wrap">
+                  <div class="code-tabs-bar">
+                    <div class="code-tab-group" role="tablist" aria-label="Integration interface">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-code-tab="python"
+                        class="code-tab-btn is-active"
+                      >
+                        Python SDK
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-code-tab="rest"
+                        class="code-tab-btn"
+                      >
+                        REST JSON
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-code-tab="mcp"
+                        class="code-tab-btn"
+                      >
+                        MCP Tool
+                      </button>
+                    </div>
+                    <button type="button" id="copy-code-btn" class="code-copy-btn">Copy</button>
                   </div>
-                  <button type="button" id="copy-dev-btn" class="btn-secondary">Copy</button>
+                  <pre id="uc3-code-block" class="code-pre"><code># gridcarta Python client (Early access · pilot token)
+from gridcarta import GridCarta
+
+gc = GridCarta(api_key="gc_live_...")
+nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
+deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
+                  <div class="code-footnote">
+                    <span id="uc3-code-note">Python SDK &amp; REST API — Early access in pilot</span>
+                    <a class="legal-inline-link" href="/api/">API &amp; Schema docs →</a>
+                  </div>
                 </div>
               </div>
-              <p class="muted-note">
-                Simplified preview: inspect the full OpenAPI 3.1 contract on
-                <a class="legal-inline-link" href="/api/">API</a> and read-only tools on
-                <a class="legal-inline-link" href="/mcp/">MCP</a>.
-              </p>
-              <pre class="code-block"><code id="dev-code-output"></code></pre>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BAND 4 · PILOT & API ACCESS REQUEST FORM -->
-      <section class="cta-band" aria-labelledby="cta-heading">
+      <!-- BAND 3 · 12x24h WHOLESALE PRICE HEATMAP (GRIDSTATUS-INSPIRED) -->
+      <section
+        id="spreads"
+        class="editorial-band editorial-band-subtle"
+        aria-labelledby="spreads-heading"
+      >
         <div class="container">
-          <div id="pilot-request-box" class="cta-box">
-            <div class="cta-copy">
-              <p class="eyebrow">PILOT ACCESS &amp; API INQUIRIES</p>
-              <h2 id="cta-heading" class="section-heading">Test GridCarta on your target regions</h2>
-              <p class="muted-note">
-                Share your target substations, BESS portfolio scope, or API requirements to request
-                pilot dataset extracts, daily capacity delta feeds, or MCP integration specs.
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 id="spreads-heading" class="section-heading">
+                Hourly wholesale spreads across France and Germany
+              </h2>
+              <p class="section-sub">
+                Five years of native 15-minute SMARD day-ahead prices (2022–2026) aggregated by
+                month and UTC hour — showing midday solar troughs versus evening discharge peaks.
               </p>
             </div>
+            <div class="zone-switch" role="tablist" aria-label="Bidding zone">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-hm-zone="FR"
+                class="underline-tab is-active"
+              >
+                France (FR)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-hm-zone="DE-LU"
+                class="underline-tab"
+              >
+                Germany (DE-LU)
+              </button>
+            </div>
+          </div>
 
-            <form
-              id="contact-form"
-              class="request-panel"
-              aria-label="Pilot and API inquiry form"
-              novalidate
-            >
-              <input
-                type="checkbox"
-                id="contact-botcheck"
-                name="botcheck"
-                class="sr-only"
-                tabindex="-1"
-                autocomplete="off"
-                aria-hidden="true"
-              />
+          <div class="heatmap-shell">
+            <div class="heatmap-canvas-col">
+              <svg
+                id="heatmap-svg"
+                class="heatmap-svg"
+                viewBox="0 0 700 292"
+                role="img"
+                aria-label="12-month by 24-hour UTC mean wholesale electricity price heatmap"
+              ></svg>
+              <div class="heatmap-legend-bar tabular">
+                <span id="hm-min-label">38.7 €/MWh (solar trough)</span>
+                <span class="heatmap-gradient-swatch" aria-hidden="true"></span>
+                <span id="hm-max-label">227.6 €/MWh (evening peak)</span>
+              </div>
+            </div>
 
-              <div class="field-row">
-                <div class="field-group">
-                  <label class="field-label" for="contact-first-name">First Name</label>
-                  <input
-                    id="contact-first-name"
-                    name="first_name"
-                    type="text"
-                    class="text-input"
-                    autocomplete="given-name"
-                    placeholder="Alex"
-                    required
-                  />
+            <aside class="heatmap-aside" aria-label="Selected hour telemetry">
+              <div class="hm-readout-box">
+                <div class="hm-readout-label" id="hm-cell-label">Mean price · Hover any cell</div>
+                <div class="hm-readout-val" id="hm-cell-val">161.1 €/MWh</div>
+                <div class="hm-readout-sub" id="hm-cell-sub">90d mean daily 2h BESS spread</div>
+              </div>
+              <div class="hm-kv-list">
+                <div class="hm-kv-row">
+                  <span>90d 2h capture spread</span>
+                  <span id="hm-stat-2h">161.1 €/MWh</span>
                 </div>
-                <div class="field-group">
-                  <label class="field-label" for="contact-last-name">Last Name</label>
-                  <input
-                    id="contact-last-name"
-                    name="last_name"
-                    type="text"
-                    class="text-input"
-                    autocomplete="family-name"
-                    placeholder="Weber"
-                    required
-                  />
+                <div class="hm-kv-row">
+                  <span>90d 4h capture spread</span>
+                  <span id="hm-stat-4h">142.6 €/MWh</span>
+                </div>
+                <div class="hm-kv-row">
+                  <span>90d negative hours</span>
+                  <span id="hm-stat-neg">6.8 h</span>
+                </div>
+                <div class="hm-kv-row">
+                  <span>15-min intervals</span>
+                  <span id="hm-stat-count">174,332</span>
+                </div>
+                <div class="hm-kv-row">
+                  <span>Archive span</span>
+                  <span id="hm-stat-span">2022–2026</span>
                 </div>
               </div>
+              <a class="legal-inline-link" href="/en/studies/fr-de-bess-spread-congestion-2026/">
+                Read full FR–DE 2026 study →
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
 
-              <div class="field-row">
-                <div class="field-group">
-                  <label class="field-label" for="contact-company">Company</label>
-                  <input
-                    id="contact-company"
-                    name="company"
-                    type="text"
-                    class="text-input"
-                    autocomplete="organization"
-                    placeholder="Company name"
-                    required
-                  />
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="contact-email">Work Email</label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    class="text-input"
-                    autocomplete="email"
-                    placeholder="Work email address"
-                    required
-                  />
-                </div>
+      <!-- BAND 4 · DATABASE COVERAGE & HISTORICAL DEPTH -->
+      <section id="coverage" class="editorial-band" aria-labelledby="coverage-heading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <h2 id="coverage-heading" class="section-heading">
+                Current database coverage and depth
+              </h2>
+              <p class="section-sub">
+                Five years of 15-minute wholesale history already indexed; immutable daily registry
+                archiving started December 18, 2026 and compounds automatically every morning.
+              </p>
+            </div>
+            <span class="section-meta-mono">Updated daily · 06:15 UTC</span>
+          </div>
+
+          <div class="coverage-stats">
+            <div class="coverage-stat">
+              <div class="coverage-num" id="cov-fr-subs">3,116</div>
+              <div class="coverage-label">French HV/MV substations</div>
+              <div class="coverage-detail">Caparéseau · 100% national</div>
+            </div>
+            <div class="coverage-stat">
+              <div class="coverage-num" id="cov-bess-assets">2,098</div>
+              <div class="coverage-label">Utility BESS assets tracked</div>
+              <div class="coverage-detail" id="cov-bess-detail">18.9 GW DE + 748 FR units</div>
+            </div>
+            <div class="coverage-stat">
+              <div class="coverage-num" id="cov-smard-pts">1.05M</div>
+              <div class="coverage-label">15-min market data points</div>
+              <div class="coverage-detail" id="cov-smard-detail">SMARD FR &amp; DE · 2022–2026</div>
+            </div>
+            <div class="coverage-stat">
+              <div class="coverage-num" id="cov-depth">
+                4 days <span class="coverage-num-sub">/ 17 diffs</span>
               </div>
-
-              <div class="field-row">
-                <div class="field-group">
-                  <label class="field-label" for="contact-role">Role</label>
-                  <select id="contact-role" name="role" class="text-input select-input">
-                    <option value="BESS Developer">BESS Developer</option>
-                    <option value="Data Center Siting">Data Center Siting</option>
-                    <option value="Renewable Origination">Renewable Origination</option>
-                    <option value="Energy Quant / VPP">Energy Quant / VPP</option>
-                    <option value="Infrastructure Fund / Advisory">
-                      Infrastructure Fund / Advisory
-                    </option>
-                    <option value="Grid Data / Engineering">Grid Data / Engineering</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="contact-need">Primary Need</label>
-                  <select id="contact-need" name="primary_need" class="text-input select-input">
-                    <option value="FR+DE REST API / Parquet Feed">
-                      FR+DE REST API / Parquet Feed
-                    </option>
-                    <option value="Daily Hosting-Capacity Delta Alerts">
-                      Daily Hosting-Capacity Delta Alerts
-                    </option>
-                    <option value="Utility BESS Queue Screening (CSV)">
-                      Utility BESS Queue Screening (CSV)
-                    </option>
-                    <option value="MCP Server / AI Workflow Integration">
-                      MCP Server / AI Workflow Integration
-                    </option>
-                  </select>
-                </div>
+              <div class="coverage-label">Immutable snapshot depth</div>
+              <div class="coverage-detail" id="cov-depth-detail">
+                26 archived files · live since Dec 18
               </div>
+            </div>
+          </div>
 
-              <div class="request-actions">
-                <button type="submit" id="send-request-btn" class="btn-primary">
-                  Request Pilot Access
+          <div class="usecase-output">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Registry / Feed</th>
+                  <th>Market</th>
+                  <th class="col-right">Volume in DB</th>
+                  <th>Historical depth</th>
+                  <th class="col-right">Cadence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-primary">Caparéseau S3REnR</td>
+                  <td>France</td>
+                  <td class="col-right cell-primary">3,116 substations</td>
+                  <td>Daily snapshots since Dec 18, 2026 (growing daily)</td>
+                  <td class="col-right cell-mono">Daily</td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">ODRÉ Storage Registry</td>
+                  <td>France</td>
+                  <td class="col-right cell-primary">748 storage assets</td>
+                  <td>2017–2025 annual backfill + weekly snapshots</td>
+                  <td class="col-right cell-mono">Weekly</td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">MaStR Utility BESS (≥1 MW)</td>
+                  <td>Germany</td>
+                  <td class="col-right cell-primary">1,350 corporate units (18.9 GW)</td>
+                  <td>Weekly diffs since Dec 18, 2026 (17 transitions logged)</td>
+                  <td class="col-right cell-mono">Weekly</td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">SMARD 15-min Wholesale</td>
+                  <td>FR &amp; DE-LU</td>
+                  <td class="col-right cell-primary">1,045,619 intervals</td>
+                  <td>Jan 2022 – present (5 years native 15-min UTC)</td>
+                  <td class="col-right cell-mono">Daily</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 5 · SINGLE CLEAN LIVE V0 SAMPLE EXPLORER (ISOLATED FROM SEARCH SNIPPETS) -->
+      <section
+        id="preview"
+        class="editorial-band editorial-band-subtle"
+        aria-labelledby="preview-heading"
+      >
+        <div class="container">
+          <div class="sandbox-shell" data-nosnippet>
+            <div class="section-header">
+              <div class="section-header-copy">
+                <h2 id="preview-heading" class="section-heading">Inspect the live V0 sample</h2>
+              </div>
+              <div class="zone-switch" role="tablist" aria-label="Sample view">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-sample-tab="nodes"
+                  class="underline-tab is-active"
+                >
+                  FR &amp; DE Nodes (200)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-sample-tab="diffs"
+                  class="underline-tab"
+                >
+                  Dec 20 Registry Diffs (17)
                 </button>
               </div>
-              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
-            </form>
+            </div>
+
+            <!-- Tab 1: Harmonized Nodes Table + Inline Inspector -->
+            <div id="sample-pane-nodes">
+              <div class="sample-toolbar">
+                <div class="sample-filters">
+                  <button type="button" data-country="ALL" class="filter-btn is-active">
+                    All (200)
+                  </button>
+                  <button type="button" data-country="FR" class="filter-btn">France (120)</button>
+                  <button type="button" data-country="DE" class="filter-btn">Germany (80)</button>
+                  <label class="sr-only" for="sample-search-input">Search substations or hubs</label>
+                  <input
+                    id="sample-search-input"
+                    type="search"
+                    class="sample-search"
+                    placeholder="Filter by name, region, operator..."
+                  />
+                </div>
+                <div class="sample-actions">
+                  <span id="sample-result-count" class="section-meta-mono">200 nodes</span>
+                  <button type="button" id="export-csv-btn" class="btn-secondary btn-sm">
+                    Export CSV
+                  </button>
+                  <a
+                    class="btn-secondary btn-sm"
+                    href="./data/sample_grid_v0.json"
+                    download="gridcarta_sample_v0.json"
+                  >
+                    Raw JSON
+                  </a>
+                </div>
+              </div>
+
+              <div class="sample-split">
+                <div class="sample-table-scroll">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Node / District</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th class="col-right">MW</th>
+                        <th class="col-right">90d 2h Spread</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sample-nodes-tbody"></tbody>
+                  </table>
+                </div>
+
+                <aside id="node-inspector" class="node-inspector" aria-label="Selected node detail">
+                  <div class="inspector-head">
+                    <div class="inspector-status">
+                      <span class="sig-ok">Loading live sample</span>
+                    </div>
+                    <h3 class="inspector-title">Select a node</h3>
+                    <div class="inspector-sub">
+                      Click any substation or BESS district row to inspect metrics and provenance.
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Tab 2: Observed Dec 20 Registry Diffs -->
+            <div id="sample-pane-diffs" hidden>
+              <div class="usecase-output">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Asset (MaStR)</th>
+                      <th>Region</th>
+                      <th>Transition</th>
+                      <th class="col-right">Delta</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sample-diffs-tbody"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <!-- BAND 6 · QUIET DIRECT PILOT REQUEST -->
+      <section id="pilot-request-box" class="editorial-band" aria-labelledby="pilot-heading">
+        <div class="container pilot-grid">
+          <div>
+            <h2 id="pilot-heading" class="section-heading">Request 60-day V0 dataset access</h2>
+            <p class="section-sub">
+              Receive the full FR and DE snapshot archive, weekly registry change digest, and early
+              access to our REST API, Python SDK, and MCP server. Corporate infrastructure data
+              only — zero personal PII.
+            </p>
+          </div>
+
+          <form id="pilot-form" class="pilot-form" novalidate>
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="contact-first-name">First Name</label>
+                <input
+                  id="contact-first-name"
+                  name="first_name"
+                  type="text"
+                  class="text-input"
+                  autocomplete="given-name"
+                  placeholder="Alex"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-last-name">Last Name</label>
+                <input
+                  id="contact-last-name"
+                  name="last_name"
+                  type="text"
+                  class="text-input"
+                  autocomplete="family-name"
+                  placeholder="Weber"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="contact-company">Company</label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  class="text-input"
+                  autocomplete="organization"
+                  placeholder="Company name"
+                  required
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-email">Work Email</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  class="text-input"
+                  autocomplete="email"
+                  placeholder="Work email address"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="contact-role">Role</label>
+                <select id="contact-role" name="role" class="select-input">
+                  <option value="BESS Developer">BESS Developer</option>
+                  <option value="Data Center Siting">Data Center Siting</option>
+                  <option value="Renewable Origination">Renewable Origination</option>
+                  <option value="Energy Quant / VPP">Energy Quant / VPP</option>
+                  <option value="Infrastructure Fund / Advisory">
+                    Infrastructure Fund / Advisory
+                  </option>
+                  <option value="Grid Data / Engineering">Grid Data / Engineering</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="contact-need">Primary Need</label>
+                <select id="contact-need" name="primary_need" class="select-input">
+                  <option value="FR+DE REST API / Python SDK">FR+DE REST API / Python SDK</option>
+                  <option value="Daily Hosting-Capacity Delta Alerts">
+                    Daily Hosting-Capacity Delta Alerts
+                  </option>
+                  <option value="Utility BESS Queue Screening (CSV)">
+                    Utility BESS Queue Screening (CSV)
+                  </option>
+                  <option value="MCP Server / AI Workflow Integration">
+                    MCP Server / AI Workflow Integration
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="request-actions">
+              <button type="submit" id="send-request-btn" class="btn-primary">
+                Request pilot access
+              </button>
+              <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+            </div>
+          </form>
         </div>
       </section>
     </main>
 
-    <!-- MINIMALIST OPTION A 2-LINE FOOTER -->
+    <!-- MINIMAL INSTITUTIONAL FOOTER -->
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container">
         <div class="footer-top">
           <div class="footer-copy">
             <svg
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© <span id="footer-year">2026</span> GRIDCARTA. All rights reserved.</span>
           </div>
@@ -880,8 +843,7 @@
         <p class="footer-note">
           Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
           SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR, natural persons excluded),
-          <strong>Etalab v2.0</strong> (ODRÉ), and <strong>Caparéseau Public Reuse</strong>.
-          Basemap © OpenStreetMap contributors (ODbL) · © CARTO.<br />
+          <strong>Etalab v2.0</strong> (ODRÉ), and <strong>Caparéseau Public Reuse</strong>.<br />
           Automated telemetry for screening only — binding grid-connection offers are issued solely
           by the competent TSO or DSO.
         </p>

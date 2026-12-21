@@ -12,7 +12,7 @@
       content="How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="EU Grid Hosting Capacity Data: FR vs DE Guide · GRIDCARTA" />
@@ -50,7 +50,7 @@
       "description": "How EU Electricity Market Design maps to French Capareseau S3REnR headroom, German MaStR BESS pipelines, Capacitypedia, and substation queue APIs.",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -119,20 +119,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -163,7 +180,7 @@
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Snapshot 2026-12-18 · FR + DE</span>
+            <span>Snapshot 2026-12-21 · FR + DE</span>
           </div>
         </header>
         <div class="seo-kpi-strip">
@@ -176,11 +193,11 @@
             <span class="seo-kpi-label">Aggregate remaining available S3REnR hosting capacity across tracked FR nodes</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-value">13,735.4 MW</span>
             <span class="seo-kpi-label">Planned German corporate utility BESS pipeline (&gt;= 1 MW) in MaStR</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">1</span>
+            <span class="seo-kpi-value">4</span>
             <span class="seo-kpi-label">Daily archival snapshot(s) logged for point-in-time delta tracking</span>
           </div>
         </div>
@@ -203,13 +220,13 @@
           <h2 class="seo-section-heading">2. France vs Germany: centralized Capareseau headroom against fragmented German DSOs</h2>
           <p>Nowhere is the structural asymmetry in European grid data clearer than between Europe's two largest power markets: France and Germany. Treating both countries as if they published identical substation headroom tables leads directly to fabricated screening models.</p>
           <p>France operates a highly centralized structure: one national transmission operator (RTE), one dominant distribution operator (Enedis covering roughly 95 percent of mainland distribution), and local ELD utilities. Together they publish Capareseau, a unified national portal covering 3,116 substations (postes sources) under the regional S3REnR framework (Schema Regional de Raccordement au Reseau des Energies Renouvelables). Every day, Capareseau refreshes reserved MW, remaining allocatable MW, S3REnR queue MW, remaining available MW, fill rate percentage, regional quote-part fees in kEUR/MW, and brief planned reinforcement works notes.</p>
-          <p>Germany operates the inverse architecture: four regional transmission operators (Amprion, TenneT, 50Hertz, and TransnetBW) sitting above roughly 850 distribution system operators. While individual operators such as TransnetBW publish visual connection maps, Germany has no single national Capareseau-equivalent public dataset reporting remaining free MW per 110 kV or 380 kV transformer. Instead, Germany maintains the Bundesnetzagentur Marktstammdatenregister (MaStR) under DL-DE-BY-2.0, which logs every commissioned and planned generation and storage asset nationwide. Filtering MaStR strictly to corporate utility-scale batteries (&gt;= 1 MW) surfaces 5,110.9 MW operating and 13,655.1 MW planned across 721 planned units, offering an empirical congestion proxy alongside 15-minute SMARD market telemetry.</p>
+          <p>Germany operates the inverse architecture: four regional transmission operators (Amprion, TenneT, 50Hertz, and TransnetBW) sitting above roughly 850 distribution system operators. While individual operators such as TransnetBW publish visual connection maps, Germany has no single national Capareseau-equivalent public dataset reporting remaining free MW per 110 kV or 380 kV transformer. Instead, Germany maintains the Bundesnetzagentur Marktstammdatenregister (MaStR) under DL-DE-BY-2.0, which logs every commissioned and planned generation and storage asset nationwide. Filtering MaStR strictly to corporate utility-scale batteries (&gt;= 1 MW) surfaces 5,154.3 MW operating and 13,735.4 MW planned across 727 planned units, offering an empirical congestion proxy alongside 15-minute SMARD market telemetry.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Data layer</th><th>France (Capareseau + ODRE)</th><th>Germany (MaStR + SMARD + TSOs)</th><th>GridCarta harmonization rule</th></tr></thead>
               <tbody>
               <tr><td>Substation headroom (MW)</td><td>Published daily across 3,116 substations (25,871.9 MW aggregate available)</td><td>Fragmented across ~850 DSOs; no unified public MW-headroom feed</td><td>Populate hosting_capacity on FR nodes; set explicitly null on DE nodes</td></tr>
-              <tr><td>Connection queue signal</td><td>S3REnR queue MW (37,696.3 MW tracked) plus RTE HTB storage queues</td><td>MaStR In Planung units &gt;= 1 MW (13,655.1 MW) plus TSO Reifegradverfahren</td><td>Normalize operating and planned corporate BESS under storage_pipeline</td></tr>
+              <tr><td>Connection queue signal</td><td>S3REnR queue MW (37,696.3 MW tracked) plus RTE HTB storage queues</td><td>MaStR In Planung units &gt;= 1 MW (13,735.4 MW) plus TSO Reifegradverfahren</td><td>Normalize operating and planned corporate BESS under storage_pipeline</td></tr>
               <tr><td>Historical delta log</td><td>Capareseau overwrites daily with zero public history</td><td>MaStR shows current status without change feed</td><td>Archive daily snapshots from t0 to emit typed diff events</td></tr>
               <tr><td>Geolocation precision</td><td>Subject to French critical-infrastructure precision adjustments</td><td>District or municipality granularity for many planned MaStR units</td><td>Always declare coordinates.precision enum per node</td></tr>
               </tbody>
@@ -233,7 +250,7 @@
         <section class="seo-section">
           <h2 class="seo-section-heading">4. Practical architecture for cross-border FR and DE node screening</h2>
           <p>A disciplined European siting pipeline separates four layers rather than collapsing them into an opaque proprietary score: physical hosting-capacity headroom (where published), competing utility storage queues, wholesale bidding-zone market spreads, and machine-verifiable source provenance. Keeping those layers distinct allows BESS developers, data center site selectors, and solar origination teams to apply their own thresholds without losing traceability back to RTE, Enedis, or Bundesnetzagentur.</p>
-          <p>In France, joining Capareseau daily snapshots with the ODRE national production and storage registry on normalized substation codes (postesource) reveals where operating storage clusters already sit behind congested S3REnR zones. In Germany, filtering MaStR to corporate entities above 1.0 MW eliminates residential solar-battery noise and natural-person GDPR risk while capturing real utility pipeline momentum. Pairing both countries with rolling 90-day 15-minute SMARD Day-Ahead prices (6.75 negative hours in FR versus 12.75 in DE-LU; 163.52 versus 161.73 EUR/MWh 2-hour spread) grounds every physical node in wholesale economics.</p>
+          <p>In France, joining Capareseau daily snapshots with the ODRE national production and storage registry on normalized substation codes (postesource) reveals where operating storage clusters already sit behind congested S3REnR zones. In Germany, filtering MaStR to corporate entities above 1.0 MW eliminates residential solar-battery noise and natural-person GDPR risk while capturing real utility pipeline momentum. Pairing both countries with rolling 90-day 15-minute SMARD Day-Ahead prices (6.75 negative hours in FR versus 6.00 in DE-LU; 161.15 versus 156.56 EUR/MWh 2-hour spread) grounds every physical node in wholesale economics.</p>
           <ul class="prose-list">
             <li><a href="/en/guides/germany-france-bess-arbitrage-spreads/">Compare France and Germany 15-min BESS arbitrage spreads</a></li>
             <li><a href="/fr/postes-sources/">Inspect French postes sources and S3REnR data mechanics (FR)</a></li>
@@ -308,18 +325,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

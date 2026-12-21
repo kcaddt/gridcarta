@@ -12,7 +12,7 @@
       content="Screen French Capareseau headroom, daily delta changes, German MaStR utility BESS pipelines (&gt;= 1 MW), and 15-min FR/DE arbitrage spreads in one schema."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#102a43" />
+    <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GRIDCARTA" />
     <meta property="og:title" content="FR and DE Substation Capacity and BESS Data · GRIDCARTA" />
@@ -50,7 +50,7 @@
       "description": "Screen French Capareseau headroom, daily delta changes, German MaStR utility BESS pipelines (>= 1 MW), and 15-min FR/DE arbitrage spreads in one schema.",
       "inLanguage": "en",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "publisher": {
         "@id": "https://gridcarta.com/#organization"
       }
@@ -119,20 +119,37 @@
           <a class="brand-wordmark" href="/">
             <svg
               class="brand-mark"
-              width="20"
-              height="20"
-              viewBox="0 0 32 32"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.6"
+                stroke-linejoin="round"
               />
+              <line
+                x1="12"
+                y1="3.8"
+                x2="12"
+                y2="20.2"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <line
+                x1="3.8"
+                y1="12"
+                x2="20.2"
+                y2="12"
+                stroke="#93B4DC"
+                stroke-opacity="0.35"
+                stroke-width="1"
+              />
+              <circle cx="12" cy="12" r="2.6" fill="#60A5FA" />
             </svg>
             <span>GRIDCARTA</span>
           </a>
@@ -163,7 +180,7 @@
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
-            <span>Snapshot 2026-12-18 · FR + DE</span>
+            <span>Snapshot 2026-12-21 · FR + DE</span>
           </div>
         </header>
         <div class="seo-kpi-strip">
@@ -172,15 +189,15 @@
             <span class="seo-kpi-label">French Capareseau substations tracked in the daily archive (S3REnR headroom and queues)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">13,655.1 MW</span>
+            <span class="seo-kpi-value">13,735.4 MW</span>
             <span class="seo-kpi-label">German planned corporate BESS pipeline (&gt;= 1 MW, MaStR, zero natural-person PII)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">161.73 / 163.52 EUR</span>
+            <span class="seo-kpi-value">156.56 / 161.15 EUR</span>
             <span class="seo-kpi-label">Rolling 90-day mean daily 2h Day-Ahead BESS spread (DE-LU vs FR, EUR/MWh)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">12.75 h / 6.75 h</span>
+            <span class="seo-kpi-value">6.00 h / 6.75 h</span>
             <span class="seo-kpi-label">Rolling 90-day negative Day-Ahead price hours (DE-LU vs FR, 15-min SMARD series)</span>
           </div>
         </div>
@@ -193,9 +210,9 @@
           <p>Commercial map tools such as Gridscouter visualize high-voltage substations across Europe, while directory portals such as Capacitypedia link outward to national TSO and DSO web pages. Neither gives a BESS origination or investment team a programmatic feed linking day-over-day headroom changes, competing corporate storage pipelines, and local bidding-zone arbitrage spreads in one queryable schema.</p>
           <ul class="prose-list">
             <li>French substation headroom and queues: reserved S3REnR MW, remaining allocatable MW, S3REnR queue MW, fill rate, regional quote-part (kEUR/MW), and operator reinforcement notes across 3,116 archived Capareseau substations.</li>
-            <li>Daily point-in-time archival deltas: GridCarta snapshots Capareseau and MaStR daily from the V0 archival baseline (1 tracked day(s) as of 2026-12-18) to log HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, and NEW_PLANNED_BESS events as they accumulate.</li>
-            <li>German utility BESS competition: corporate-only MaStR units &gt;= 1 MW (5,110.9 MW operating and 13,655.1 MW planned across 721 planned units) with natural-person records strictly excluded.</li>
-            <li>Wholesale spread calibration: rolling 90-day 15-minute Day-Ahead metrics from SMARD (CC BY 4.0) computing negative-price intervals, 2-hour spreads (161.73 EUR/MWh DE-LU, 163.52 EUR/MWh FR), and 4-hour spreads (143.15 vs 144.77 EUR/MWh).</li>
+            <li>Daily point-in-time archival deltas: GridCarta snapshots Capareseau and MaStR daily from the V0 archival baseline (4 tracked day(s) as of 2026-12-21) to log HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, and NEW_PLANNED_BESS events as they accumulate.</li>
+            <li>German utility BESS competition: corporate-only MaStR units &gt;= 1 MW (5,154.3 MW operating and 13,735.4 MW planned across 727 planned units) with natural-person records strictly excluded.</li>
+            <li>Wholesale spread calibration: rolling 90-day 15-minute Day-Ahead metrics from SMARD (CC BY 4.0) computing negative-price intervals, 2-hour spreads (156.56 EUR/MWh DE-LU, 161.15 EUR/MWh FR), and 4-hour spreads (139.26 vs 142.63 EUR/MWh).</li>
           </ul>
           <aside class="callout-rail"><p>Archival scope honesty: Capareseau does not publish retrospective historical files, so GridCarta's French delta history accumulates forward daily from the V0 archive launch date, while ODRE, MaStR, and SMARD already carry multi-year historical depth.</p></aside>
         </section>
@@ -208,9 +225,9 @@
               <thead><tr><th>Siting dimension</th><th>France (Capareseau + ODRE + SMARD)</th><th>Germany (MaStR + SMARD + optional Redispatch)</th></tr></thead>
               <tbody>
               <tr><td>Physical grid granularity</td><td>Substation-level S3REnR headroom, queue MW, fill rate, and quote-part across 3,116 sites</td><td>Regional grid clusters aggregating corporate MaStR &gt;= 1 MW BESS density (no unified national DSO headroom API exists in DE)</td></tr>
-              <tr><td>Competing storage fleet</td><td>ODRE national storage registry joined on normalized postesource code (1,573.1 MW operating)</td><td>MaStR corporate storage &gt;= 1 MW (5,110.9 MW operating, 13,655.1 MW planned)</td></tr>
+              <tr><td>Competing storage fleet</td><td>ODRE national storage registry joined on normalized postesource code (1,573.1 MW operating)</td><td>MaStR corporate storage &gt;= 1 MW (5,154.3 MW operating, 13,735.4 MW planned)</td></tr>
               <tr><td>Daily delta tracking</td><td>HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, WORKS_UPDATED from t0 daily archive</td><td>STATUS_TRANSITION, CAPACITY_CHANGE, NEW_PLANNED_BESS, UNIT_REMOVED from daily MaStR snapshots</td></tr>
-              <tr><td>90-day spread telemetry</td><td>FR 15-min Day-Ahead: 6.75 negative hours, 163.52 EUR/MWh 2h spread</td><td>DE-LU 15-min Day-Ahead: 12.75 negative hours, 161.73 EUR/MWh 2h spread</td></tr>
+              <tr><td>90-day spread telemetry</td><td>FR 15-min Day-Ahead: 6.75 negative hours, 161.15 EUR/MWh 2h spread</td><td>DE-LU 15-min Day-Ahead: 6.00 negative hours, 156.56 EUR/MWh 2h spread</td></tr>
               </tbody>
             </table>
           </div>
@@ -294,18 +311,17 @@
               class="footer-mark"
               width="16"
               height="16"
-              viewBox="0 0 32 32"
+              viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
             >
-              <rect width="32" height="32" rx="6" fill="#102A43" />
-              <path
-                d="M22.5 9.5H9.5V22.5H22.5V16.5H16.5"
-                stroke="#FFFFFF"
-                stroke-width="2.8"
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+              <polygon
+                points="12,2.5 21.5,12 12,21.5 2.5,12"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linejoin="round"
               />
+              <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
             <span>© 2026 GRIDCARTA. All rights reserved.</span>
           </div>

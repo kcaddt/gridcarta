@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "snapshot_date": "2026-12-18",
-  "snapshot_utc": "2026-12-18T14:44:51Z",
-  "days_tracked": 1,
+  "snapshot_date": "2026-12-21",
+  "snapshot_utc": "2026-12-21T13:50:00Z",
+  "days_tracked": 4,
   "summary": {
-    "snapshot_utc": "2026-12-18T14:44:51Z",
-    "days_tracked": 1,
+    "snapshot_utc": "2026-12-21T13:50:00Z",
+    "days_tracked": 4,
     "selected_nodes_total": 200,
     "selected_fr_nodes": 120,
     "selected_de_nodes": 80,
@@ -16,47 +16,47 @@
     "fr_odre_storage_units_total": 748,
     "fr_odre_storage_mw_total": 1573.08,
     "fr_odre_matched_substations": 470,
-    "de_mastr_bess_operating_mw_total": 5110.85,
-    "de_mastr_bess_planned_mw_total": 13655.13,
-    "de_bess_pipeline_mw": 18765.98,
-    "de_mastr_bess_units_total": 1339,
-    "de_mastr_bess_operating_count": 618,
-    "de_mastr_bess_planned_count": 721,
+    "de_mastr_bess_operating_mw_total": 5154.33,
+    "de_mastr_bess_planned_mw_total": 13735.43,
+    "de_bess_pipeline_mw": 18889.77,
+    "de_mastr_bess_units_total": 1350,
+    "de_mastr_bess_operating_count": 623,
+    "de_mastr_bess_planned_count": 727,
     "de_mastr_hubs_total": 305,
     "fr_neg_hours_90d": 6.75,
-    "de_neg_hours_90d": 12.75,
-    "fr_spread_2h": 163.5201,
-    "de_spread_2h": 161.733,
-    "fr_spread_4h": 144.767,
-    "de_spread_4h": 143.146,
-    "de_minus_fr_mean_spread_eur_mwh": 12.7439,
+    "de_neg_hours_90d": 6.0,
+    "fr_spread_2h": 161.1467,
+    "de_spread_2h": 156.5592,
+    "fr_spread_4h": 142.6262,
+    "de_spread_4h": 139.2624,
+    "de_minus_fr_mean_spread_eur_mwh": 14.5133,
     "capareseau_delta_events_count": 0,
-    "mastr_delta_events_count": 0
+    "mastr_delta_events_count": 17
   },
   "market_signals_90d": {
     "FR": {
-      "window_start_utc": "2026-09-21T00:00:00Z",
-      "window_end_utc": "2026-12-19T23:59:59Z",
+      "window_start_utc": "2026-09-23T00:00:00Z",
+      "window_end_utc": "2026-12-21T23:59:59Z",
       "isp_minutes": 15,
       "negative_price_intervals_count": 27,
       "negative_price_hours": 6.75,
       "min_price_eur_mwh": -2.03,
       "max_price_eur_mwh": 864.94,
-      "mean_daily_2h_bess_spread_eur_mwh": 163.5201,
-      "mean_daily_4h_bess_spread_eur_mwh": 144.767,
-      "de_minus_fr_mean_spread_eur_mwh": 12.7439
+      "mean_daily_2h_bess_spread_eur_mwh": 161.1467,
+      "mean_daily_4h_bess_spread_eur_mwh": 142.6262,
+      "de_minus_fr_mean_spread_eur_mwh": 14.5133
     },
     "DE-LU": {
-      "window_start_utc": "2026-09-20T00:00:00Z",
-      "window_end_utc": "2026-12-18T23:59:59Z",
+      "window_start_utc": "2026-09-23T00:00:00Z",
+      "window_end_utc": "2026-12-21T23:59:59Z",
       "isp_minutes": 15,
-      "negative_price_intervals_count": 51,
-      "negative_price_hours": 12.75,
+      "negative_price_intervals_count": 24,
+      "negative_price_hours": 6.0,
       "min_price_eur_mwh": -2.99,
       "max_price_eur_mwh": 994.19,
-      "mean_daily_2h_bess_spread_eur_mwh": 161.733,
-      "mean_daily_4h_bess_spread_eur_mwh": 143.146,
-      "de_minus_fr_mean_spread_eur_mwh": 12.7439
+      "mean_daily_2h_bess_spread_eur_mwh": 156.5592,
+      "mean_daily_4h_bess_spread_eur_mwh": 139.2624,
+      "de_minus_fr_mean_spread_eur_mwh": 14.5133
     }
   },
   "fr_regions": [
@@ -70,7 +70,7 @@
       "mean_fill_rate_pct": 99.9,
       "mean_quote_part_keur_mw": 86.11,
       "odre_operating_bess_mw": 76.18,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "nouvelle-aquitaine",
@@ -82,7 +82,7 @@
       "mean_fill_rate_pct": 76.1,
       "mean_quote_part_keur_mw": 92.73,
       "odre_operating_bess_mw": 29.71,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "auvergne-rhone-alpes",
@@ -94,7 +94,7 @@
       "mean_fill_rate_pct": 84.2,
       "mean_quote_part_keur_mw": 42.4,
       "odre_operating_bess_mw": 37.7,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "centre-val-de-loire",
@@ -106,7 +106,7 @@
       "mean_fill_rate_pct": 97.5,
       "mean_quote_part_keur_mw": 70.49,
       "odre_operating_bess_mw": 30.08,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "bourgogne-franche-comte",
@@ -118,7 +118,7 @@
       "mean_fill_rate_pct": 73.1,
       "mean_quote_part_keur_mw": 75.0,
       "odre_operating_bess_mw": 32.78,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "provence-alpes-cote-d-azur",
@@ -130,7 +130,7 @@
       "mean_fill_rate_pct": 30.3,
       "mean_quote_part_keur_mw": 78.47,
       "odre_operating_bess_mw": 1.25,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "hauts-de-france",
@@ -142,7 +142,7 @@
       "mean_fill_rate_pct": 52.4,
       "mean_quote_part_keur_mw": 77.62,
       "odre_operating_bess_mw": 12.25,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "occitanie",
@@ -154,7 +154,7 @@
       "mean_fill_rate_pct": 50.0,
       "mean_quote_part_keur_mw": 84.13,
       "odre_operating_bess_mw": 12.79,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "bretagne",
@@ -166,7 +166,7 @@
       "mean_fill_rate_pct": 48.0,
       "mean_quote_part_keur_mw": 82.22,
       "odre_operating_bess_mw": 19.63,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "pays-de-la-loire",
@@ -178,7 +178,7 @@
       "mean_fill_rate_pct": 77.2,
       "mean_quote_part_keur_mw": 46.49,
       "odre_operating_bess_mw": 12.22,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "normandie",
@@ -190,7 +190,7 @@
       "mean_fill_rate_pct": 97.5,
       "mean_quote_part_keur_mw": 15.05,
       "odre_operating_bess_mw": 32.75,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "region_slug": "ile-de-france",
@@ -202,93 +202,93 @@
       "mean_fill_rate_pct": 100.0,
       "mean_quote_part_keur_mw": 1.88,
       "odre_operating_bess_mw": 8.64,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     }
   ],
   "de_bundeslaender": [
     {
       "bundesland_slug": "bayern",
       "bundesland_name": "Bayern",
-      "sampled_hubs_count": 21,
-      "operating_bess_mw": 690.73,
-      "planned_bess_mw": 1420.59,
-      "total_bess_mw": 2111.32,
-      "operating_bess_count": 120,
-      "planned_bess_count": 127,
+      "sampled_hubs_count": 19,
+      "operating_bess_mw": 595.87,
+      "planned_bess_mw": 1394.41,
+      "total_bess_mw": 1990.28,
+      "operating_bess_count": 107,
+      "planned_bess_count": 124,
       "critical_or_high_hubs_count": 7,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "nordrhein-westfalen",
       "bundesland_name": "Nordrhein-Westfalen",
       "sampled_hubs_count": 11,
       "operating_bess_mw": 618.71,
-      "planned_bess_mw": 1337.97,
-      "total_bess_mw": 1956.68,
+      "planned_bess_mw": 1341.97,
+      "total_bess_mw": 1960.68,
       "operating_bess_count": 35,
-      "planned_bess_count": 37,
+      "planned_bess_count": 39,
       "critical_or_high_hubs_count": 7,
-      "snapshot_date": "2026-12-18"
-    },
-    {
-      "bundesland_slug": "niedersachsen",
-      "bundesland_name": "Niedersachsen",
-      "sampled_hubs_count": 8,
-      "operating_bess_mw": 371.9,
-      "planned_bess_mw": 322.81,
-      "total_bess_mw": 694.71,
-      "operating_bess_count": 19,
-      "planned_bess_count": 36,
-      "critical_or_high_hubs_count": 3,
-      "snapshot_date": "2026-12-18"
-    },
-    {
-      "bundesland_slug": "brandenburg",
-      "bundesland_name": "Brandenburg",
-      "sampled_hubs_count": 7,
-      "operating_bess_mw": 336.44,
-      "planned_bess_mw": 2487.67,
-      "total_bess_mw": 2824.11,
-      "operating_bess_count": 30,
-      "planned_bess_count": 30,
-      "critical_or_high_hubs_count": 4,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "sachsen",
       "bundesland_name": "Sachsen",
       "sampled_hubs_count": 6,
-      "operating_bess_mw": 314.44,
-      "planned_bess_mw": 2915.24,
-      "total_bess_mw": 3229.68,
-      "operating_bess_count": 22,
-      "planned_bess_count": 22,
+      "operating_bess_mw": 321.82,
+      "planned_bess_mw": 2849.44,
+      "total_bess_mw": 3171.26,
+      "operating_bess_count": 25,
+      "planned_bess_count": 18,
       "critical_or_high_hubs_count": 5,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
+    },
+    {
+      "bundesland_slug": "brandenburg",
+      "bundesland_name": "Brandenburg",
+      "sampled_hubs_count": 6,
+      "operating_bess_mw": 316.74,
+      "planned_bess_mw": 2446.65,
+      "total_bess_mw": 2763.39,
+      "operating_bess_count": 27,
+      "planned_bess_count": 26,
+      "critical_or_high_hubs_count": 4,
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "sachsen-anhalt",
       "bundesland_name": "Sachsen-Anhalt",
-      "sampled_hubs_count": 5,
+      "sampled_hubs_count": 6,
       "operating_bess_mw": 448.95,
-      "planned_bess_mw": 634.41,
-      "total_bess_mw": 1083.36,
+      "planned_bess_mw": 690.41,
+      "total_bess_mw": 1139.36,
       "operating_bess_count": 23,
-      "planned_bess_count": 24,
+      "planned_bess_count": 32,
       "critical_or_high_hubs_count": 4,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
-      "bundesland_slug": "mecklenburg-vorpommern",
-      "bundesland_name": "Mecklenburg-Vorpommern",
-      "sampled_hubs_count": 4,
-      "operating_bess_mw": 101.43,
-      "planned_bess_mw": 670.75,
-      "total_bess_mw": 772.18,
-      "operating_bess_count": 16,
-      "planned_bess_count": 39,
+      "bundesland_slug": "baden-wuerttemberg",
+      "bundesland_name": "Baden-Württemberg",
+      "sampled_hubs_count": 6,
+      "operating_bess_mw": 74.86,
+      "planned_bess_mw": 549.59,
+      "total_bess_mw": 624.45,
+      "operating_bess_count": 15,
+      "planned_bess_count": 17,
+      "critical_or_high_hubs_count": 2,
+      "snapshot_date": "2026-12-21"
+    },
+    {
+      "bundesland_slug": "niedersachsen",
+      "bundesland_name": "Niedersachsen",
+      "sampled_hubs_count": 6,
+      "operating_bess_mw": 289.81,
+      "planned_bess_mw": 281.45,
+      "total_bess_mw": 571.26,
+      "operating_bess_count": 12,
+      "planned_bess_count": 22,
       "critical_or_high_hubs_count": 3,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "schleswig-holstein",
@@ -300,19 +300,31 @@
       "operating_bess_count": 16,
       "planned_bess_count": 22,
       "critical_or_high_hubs_count": 2,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
-      "bundesland_slug": "baden-wuerttemberg",
-      "bundesland_name": "Baden-Württemberg",
-      "sampled_hubs_count": 3,
-      "operating_bess_mw": 47.47,
-      "planned_bess_mw": 450.75,
-      "total_bess_mw": 498.22,
-      "operating_bess_count": 9,
-      "planned_bess_count": 9,
+      "bundesland_slug": "rheinland-pfalz",
+      "bundesland_name": "Rheinland-Pfalz",
+      "sampled_hubs_count": 4,
+      "operating_bess_mw": 47.45,
+      "planned_bess_mw": 444.85,
+      "total_bess_mw": 492.3,
+      "operating_bess_count": 3,
+      "planned_bess_count": 12,
       "critical_or_high_hubs_count": 2,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
+    },
+    {
+      "bundesland_slug": "mecklenburg-vorpommern",
+      "bundesland_name": "Mecklenburg-Vorpommern",
+      "sampled_hubs_count": 3,
+      "operating_bess_mw": 97.34,
+      "planned_bess_mw": 617.14,
+      "total_bess_mw": 714.48,
+      "operating_bess_count": 15,
+      "planned_bess_count": 33,
+      "critical_or_high_hubs_count": 3,
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "saarland",
@@ -324,19 +336,7 @@
       "operating_bess_count": 4,
       "planned_bess_count": 7,
       "critical_or_high_hubs_count": 2,
-      "snapshot_date": "2026-12-18"
-    },
-    {
-      "bundesland_slug": "rheinland-pfalz",
-      "bundesland_name": "Rheinland-Pfalz",
-      "sampled_hubs_count": 2,
-      "operating_bess_mw": 0.0,
-      "planned_bess_mw": 414.8,
-      "total_bess_mw": 414.8,
-      "operating_bess_count": 0,
-      "planned_bess_count": 5,
-      "critical_or_high_hubs_count": 2,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "thueringen",
@@ -348,7 +348,7 @@
       "operating_bess_count": 6,
       "planned_bess_count": 3,
       "critical_or_high_hubs_count": 0,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "hessen",
@@ -360,7 +360,7 @@
       "operating_bess_count": 4,
       "planned_bess_count": 2,
       "critical_or_high_hubs_count": 0,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "bremen",
@@ -372,7 +372,7 @@
       "operating_bess_count": 2,
       "planned_bess_count": 3,
       "critical_or_high_hubs_count": 0,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "berlin",
@@ -384,7 +384,7 @@
       "operating_bess_count": 2,
       "planned_bess_count": 2,
       "critical_or_high_hubs_count": 0,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     },
     {
       "bundesland_slug": "hamburg",
@@ -396,7 +396,7 @@
       "operating_bess_count": 3,
       "planned_bess_count": 1,
       "critical_or_high_hubs_count": 0,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-21"
     }
   ],
   "open_data_csvs": [

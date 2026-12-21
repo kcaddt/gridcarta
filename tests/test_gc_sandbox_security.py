@@ -20,6 +20,7 @@ INDEX_HTML = SANDBOX_DIR / "index.html"
 STYLES_CSS = SANDBOX_DIR / "styles.css"
 APP_JS = SANDBOX_DIR / "app.js"
 DATA_JSON = SANDBOX_DIR / "data" / "sample_grid_v0.json"
+HEATMAP_JSON = SANDBOX_DIR / "data" / "market_heatmap_v0.json"
 HEADERS_FILE = SANDBOX_DIR / "_headers"
 REDIRECTS_FILE = SANDBOX_DIR / "_redirects"
 ASSETS_IGNORE = SANDBOX_DIR / ".assetsignore"
@@ -42,10 +43,6 @@ PUBLISHED_SCHEMA_JSON = SANDBOX_DIR / "schemas" / "v1" / "grid-node-telemetry.sc
 
 _EXPECTED_ROOT_CSP_HOSTS: frozenset[str] = frozenset(
     {
-        "a.basemaps.cartocdn.com",
-        "b.basemaps.cartocdn.com",
-        "c.basemaps.cartocdn.com",
-        "d.basemaps.cartocdn.com",
         "api.web3forms.com",
         "static.cloudflareinsights.com",
         "cloudflareinsights.com",
@@ -162,6 +159,7 @@ def test_required_sandbox_files_and_wrangler_config_exist() -> None:
         STYLES_CSS,
         APP_JS,
         DATA_JSON,
+        HEATMAP_JSON,
         HEADERS_FILE,
         REDIRECTS_FILE,
         ASSETS_IGNORE,
@@ -239,6 +237,15 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
     assert _EMAIL_RE.findall(html) == [], "Raw email address leaked in index.html"
     assert "varacca" not in html.lower(), "Personal surname leaked in index.html"
     assert "lucien" not in html.lower(), "Personal first name leaked in index.html"
+
+    # Zero trailing periods on h1/h2/h3 headings (locked Navy & Silver typographic standard)
+    for heading_html in re.findall(
+        r"<h[123]\b[^>]*>(.*?)</h[123]>", html, flags=re.DOTALL | re.IGNORECASE
+    ):
+        clean_heading = " ".join(_HTML_TAG_RE.sub(" ", heading_html).split())
+        assert not clean_heading.endswith("."), (
+            f"Trailing period forbidden in heading: {clean_heading!r}"
+        )
 
     # Valid Schema.org JSON-LD graph
     ld_matches = re.findall(
@@ -333,6 +340,8 @@ def test_app_js_is_safe_cookieless_and_passes_node_syntax_check() -> None:
         assert required_symbol in js, (
             f"Missing required security/UX symbol in app.js: {required_symbol}"
         )
+    assert "varacca" not in js.lower(), "Personal surname leaked in app.js"
+    assert "lucien" not in js.lower(), "Personal first name leaked in app.js"
 
     node_bin = _find_node_binary()
     assert node_bin is not None, "node binary required to run syntax check on app.js"
@@ -346,17 +355,19 @@ def test_app_js_is_safe_cookieless_and_passes_node_syntax_check() -> None:
 
 
 def test_styles_css_fonts_favicon_and_social_png_assets() -> None:
-    """styles.css locks Deep Grid Cobalt tokens, local WOFF2 fonts, and valid 1200x630 PNGs."""
+    """styles.css locks Navy & Silver tokens, local WOFF2 fonts, and valid 1200x630 PNGs."""
     css = STYLES_CSS.read_text(encoding="utf-8")
     assert not re.search(r"url\s*\(\s*['\"]?https?://", css, flags=re.IGNORECASE)
     assert "@import" not in css
     assert "999px" not in css
     assert "--shadow-card" not in css
+    assert "#f5d08a" not in css.lower()
 
     for required_token in (
-        "--accent: #102a43;",
-        "--bg-canvas: #ffffff;",
-        "--border-hairline: #e5e7eb;",
+        "--bg-canvas: #07111f;",
+        "--accent: #f8fafc;",
+        "--ink-silver: #93b4dc;",
+        "--border-hairline: rgba(255, 255, 255, 0.085);",
         "overflow-x: clip;",
         "prefers-reduced-motion",
         "InterVariable.woff2",
@@ -371,7 +382,9 @@ def test_styles_css_fonts_favicon_and_social_png_assets() -> None:
         assert font_path.is_file(), f"Missing bundled WOFF2 font: {font_path}"
         assert font_path.read_bytes()[:4] == b"wOF2", f"Invalid WOFF2 header in {font_path.name}"
 
-    assert "<svg" in FAVICON_SVG.read_text(encoding="utf-8")
+    favicon_svg = FAVICON_SVG.read_text(encoding="utf-8")
+    assert "<svg" in favicon_svg
+    assert "<polygon" in favicon_svg
 
     for png_path in (OG_IMAGE_PNG, STUDY_COVER_PNG):
         raw = png_path.read_bytes()
@@ -380,6 +393,27 @@ def test_styles_css_fonts_favicon_and_social_png_assets() -> None:
         assert (width, height) == (1200, 630), (
             f"Expected 1200x630 PNG in {png_path.name}, got {width}x{height}"
         )
+
+
+def test_market_heatmap_v0_integrity_size_and_zero_pii() -> None:
+    """market_heatmap_v0.json is <= 100 KB, zero-PII, and holds 12x24h FR/DE-LU matrices."""
+    assert HEATMAP_JSON.stat().st_size <= 100_000, (
+        f"market_heatmap_v0.json exceeds 100 KB budget ({HEATMAP_JSON.stat().st_size} bytes)"
+    )
+    raw_text = HEATMAP_JSON.read_text(encoding="utf-8")
+    assert _EMAIL_RE.findall(raw_text) == [], "Email leaked inside market_heatmap_v0.json"
+
+    payload = json.loads(raw_text)
+    assert_zero_pii(payload)
+    assert set(payload["heatmaps"].keys()) == {"FR", "DE-LU"}
+    for zone in ("FR", "DE-LU"):
+        hm = payload["heatmaps"][zone]
+        assert len(hm["matrix_eur_mwh"]) == 12
+        assert all(len(row) == 24 for row in hm["matrix_eur_mwh"])
+        assert len(hm["hourly_profile_eur_mwh"]) == 24
+        assert hm["intervals_count"] >= 100_000
+    assert payload["coverage"]["smard_total_intervals"] >= 1_000_000
+    assert len(payload["recent_deltas"]) >= 10
 
 
 def test_sample_grid_v0_dataset_integrity_size_and_zero_pii() -> None:

@@ -4,12 +4,12 @@
 
 GridCarta harmonizes French Capareseau S3REnR substation hosting capacity, daily forward archival deltas, French ODRE and German MaStR corporate utility BESS pipelines (>= 1.0 MW, zero natural-person PII), and native 15-minute SMARD Day-Ahead spreads into one open schema (`GridNodeTelemetry` v1).
 
-## Empirical V0 Snapshot (2026-12-18)
+## Empirical V0 Snapshot (2026-12-21)
 
 - **France (Capareseau + ODRE):** 3,116 archived substations (37,696.3 MW S3REnR queue, 25,871.9 MW remaining available); 748 ODRE storage units (1,573.1 MW).
-- **Germany (MaStR >= 1 MW, zero PII):** 5,110.9 MW operating (618 units) and 13,655.1 MW planned (721 units); `hosting_capacity` explicitly `null` (no unified federal DSO headroom API).
-- **90-Day 15-Min Day-Ahead Spreads (SMARD CC BY 4.0):** FR 163.52 EUR/MWh 2h spread (6.75 neg h) vs DE-LU 161.73 EUR/MWh 2h spread (12.75 neg h); DE-LU minus FR mean +12.74 EUR/MWh.
-- **Honest V0 Scope:** Daily Capareseau and MaStR diffs accumulate forward from V0 archival launch (`days_tracked=1`); Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing adapters activate on pilot credential mount; API and MCP specs carry `x-status: pilot-preview`.
+- **Germany (MaStR >= 1 MW, zero PII):** 5,154.3 MW operating (623 units) and 13,735.4 MW planned (727 units); `hosting_capacity` explicitly `null` (no unified federal DSO headroom API).
+- **90-Day 15-Min Day-Ahead Spreads (SMARD CC BY 4.0):** FR 161.15 EUR/MWh 2h spread (6.75 neg h) vs DE-LU 156.56 EUR/MWh 2h spread (6.00 neg h); DE-LU minus FR mean +14.51 EUR/MWh.
+- **Honest V0 Scope:** Daily Capareseau and MaStR diffs accumulate forward from V0 archival launch (`days_tracked=4`); Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing adapters activate on pilot credential mount; API and MCP specs carry `x-status: pilot-preview`.
 
 ## Developer API, MCP and Machine-Readable Schemas
 
@@ -23,7 +23,7 @@ GridCarta harmonizes French Capareseau S3REnR substation hosting capacity, daily
 ## Observatory Hubs, Flagship Study and Open-Data CSVs
 
 - [2026 FR vs DE BESS Spread and Congestion Study](https://gridcarta.com/en/studies/fr-de-bess-spread-congestion-2026/)
-- [European Substations Observatory (EN, x-default; 7 indexed FR regions, 3 indexed DE states)](https://gridcarta.com/en/substations/)
+- [European Substations Observatory (EN, x-default; 7 indexed FR regions, 2 indexed DE states)](https://gridcarta.com/en/substations/)
 - [FR and DE Utility BESS Connection Queues](https://gridcarta.com/en/queues/bess/)
 - [Open-Data CSV: Global FR and DE KPIs](https://gridcarta.com/data/opendata/gridcarta_fr_de_global_kpis_2026.csv)
 - [Open-Data CSV: French Regional S3REnR](https://gridcarta.com/data/opendata/gridcarta_fr_regions_s3renr_2026.csv)
