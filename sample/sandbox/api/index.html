@@ -87,7 +87,7 @@
           "name": "Is the GridCarta REST API open for self-serve key generation today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not yet. The OpenAPI 3.1 contract is in pilot-preview while GridCarta accumulates daily archival snapshots across France and Germany. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request pilot API credentials via the contact form."
+            "text": "API keys are currently issued on request. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request API credentials via the access form."
           }
         },
         {
@@ -100,10 +100,10 @@
         },
         {
           "@type": "Question",
-          "name": "Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every V0 response?",
+          "name": "Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every API response?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. In the zero-credential V0 baseline, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned during a pilot."
+            "text": "No. In the default zero-credential tier, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned."
           }
         }
       ]
@@ -173,9 +173,9 @@
       </nav>
 
         <header class="seo-hero">
-          <p class="eyebrow">DEVELOPERS · REST JSON API (PILOT-PREVIEW)</p>
+          <p class="eyebrow">DEVELOPERS · REST JSON API</p>
           <h1 class="seo-title">GridCarta REST API for European grid capacity, BESS queues, and 15-min spreads</h1>
-          <p class="seo-lead">Query normalized French and German grid nodes, daily Capareseau and MaStR delta events, corporate utility BESS pipelines (&gt;= 1 MW), and rolling 15-minute Day-Ahead spreads through five typed JSON endpoints. API access is currently in pilot-preview on request.</p>
+          <p class="seo-lead">Query normalized French and German grid nodes, daily Capareseau and MaStR delta events, corporate utility BESS pipelines (&gt;= 1 MW), and rolling 15-minute Day-Ahead spreads through five typed JSON endpoints. API keys are provisioned on request.</p>
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
@@ -186,12 +186,12 @@
       <article class="prose-article">
         <section class="seo-section">
           <h2 class="seo-section-heading">Open specifications and local evaluation files</h2>
-          <p>GridCarta's REST API, read-only MCP server, and static V0 snapshot share a single JSON Schema 2020-12 contract (grid-node-telemetry.schema.json). Unlike UI-only substation maps that restrict data exports to custom Enterprise quotes, or public research APIs throttled to 2 requests per minute, GridCarta publishes its complete contract upfront so engineering teams can validate types locally.</p>
-          <p>The API specification is marked x-status: pilot-preview during V0 archival validation. Request pilot credentials to test live Bearer-authenticated endpoints against accumulating daily snapshots.</p>
+          <p>GridCarta's REST API, read-only MCP server, and downloadable JSON snapshot share a single JSON Schema 2020-12 contract (grid-node-telemetry.schema.json). Unlike UI-only substation maps that restrict data exports to custom Enterprise quotes, or public research APIs throttled to 2 requests per minute, GridCarta publishes its complete contract upfront so engineering teams can validate types locally.</p>
+          <p>Request credentials to query live Bearer-authenticated endpoints against accumulating daily snapshots.</p>
           <ul class="prose-list">
             <li><a href="/schemas/openapi.json">Download OpenAPI 3.1 specification (/schemas/openapi.json)</a></li>
             <li><a href="/schemas/v1/grid-node-telemetry.schema.json">Download GridNodeTelemetry v1 JSON Schema (/schemas/v1/grid-node-telemetry.schema.json)</a></li>
-            <li><a href="/data/sample_grid_v0.json">Download live V0 JSON snapshot (/data/sample_grid_v0.json)</a></li>
+            <li><a href="/data/sample_grid_v0.json">Download live JSON sample (/data/sample_grid_v0.json)</a></li>
           </ul>
         </section>
 
@@ -310,7 +310,7 @@ curl -G "https://api.gridcarta.com/v1/market/spreads" \
   },
   "meta": {
     "api_version": "v1",
-    "status": "pilot-preview",
+    "status": "active",
     "schema_url": "https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json"
   }
 }</code></pre>
@@ -323,7 +323,7 @@ curl -G "https://api.gridcarta.com/v1/market/spreads" \
           <ul class="prose-list">
             <li>Transparent history boundaries: <code>observed_deltas.days_tracked</code> and <code>first_snapshot_utc</code> explicitly report how many daily Capareseau or MaStR snapshots have accumulated since archival start, while SMARD 15-minute prices and ODRE/MaStR unit registries provide multi-year baseline history.</li>
             <li>Nullable national fields: <code>hosting_capacity</code> is populated on French Capareseau substations and explicitly <code>null</code> on German regional nodes where no unified national DSO headroom registry exists.</li>
-            <li>Optional credential-gated feeds: Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing (aFRR/mFRR) run through dedicated pilot adapters rather than unauthenticated public scraping.</li>
+            <li>Optional credential-gated feeds: Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing (aFRR/mFRR) run through dedicated adapters rather than unauthenticated public scraping.</li>
             <li>Zero personal data: <code>top_bess_assets</code> enforces a <code>power_mw &gt;= 1.0</code> utility-scale floor and excludes natural-person operators before persistence.</li>
           </ul>
           <aside class="callout-rail"><p>All public upstream licenses (CC BY 4.0, DL-DE-BY-2.0, Etalab v2.0, Capareseau Public Reuse) are preserved verbatim in every response under provenance.sources. See /sources for complete attributions.</p></aside>
@@ -336,7 +336,7 @@ curl -G "https://api.gridcarta.com/v1/market/spreads" \
           <details class="faq-item">
             <summary class="faq-summary">Is the GridCarta REST API open for self-serve key generation today?</summary>
             <div class="faq-answer">
-              <p>Not yet. The OpenAPI 3.1 contract is in pilot-preview while GridCarta accumulates daily archival snapshots across France and Germany. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request pilot API credentials via the contact form.</p>
+              <p>API keys are currently issued on request. You can test deserializers immediately against /schemas/openapi.json and /data/sample_grid_v0.json, and request API credentials via the access form.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -346,9 +346,9 @@ curl -G "https://api.gridcarta.com/v1/market/spreads" \
             </div>
           </details>
           <details class="faq-item">
-            <summary class="faq-summary">Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every V0 response?</summary>
+            <summary class="faq-summary">Are raw Redispatch 2.0 or ENTSO-E aFRR feeds included in every API response?</summary>
             <div class="faq-answer">
-              <p>No. In the zero-credential V0 baseline, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned during a pilot.</p>
+              <p>No. In the default zero-credential tier, GridCarta serves Capareseau, ODRE, MaStR, and SMARD open feeds. Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E aFRR/mFRR balancing adapters activate when dedicated credentials are provisioned.</p>
             </div>
           </details>
         </div>
@@ -377,12 +377,12 @@ curl -G "https://api.gridcarta.com/v1/market/spreads" \
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOT-PREVIEW · REST API</p>
-            <h2>Request pilot API credentials</h2>
-            <p>Tell us your target countries, endpoints, and refresh requirements to schedule a pilot API key and sample Parquet delivery.</p>
+            <p class="eyebrow">DEVELOPERS · REST API</p>
+            <h2>Request API credentials</h2>
+            <p>Tell us your target countries, endpoints, and refresh requirements to arrange API access and Parquet delivery.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=api#pilot-request-box">Request API pilot access</a>
+            <a class="btn-primary" href="/?from=api#pilot-request-box">Request access</a>
             <a class="btn-secondary" href="/mcp/">Explore the MCP tool manifest</a>
           </div>
         </div>

@@ -92,10 +92,10 @@
         },
         {
           "@type": "Question",
-          "name": "Are live Netztransparenz Redispatch 2.0 curtailment volumes included in the public V0 snapshot?",
+          "name": "Are live Netztransparenz Redispatch 2.0 curtailment volumes included in the public snapshot?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Netztransparenz.de requires registered Extranet OAuth 2.0 Client Credentials to query its Redispatch 2.0 API. GridCarta includes a ready-to-configure OAuth2 adapter that skips cleanly without credentials in the public V0 archive and activates during dedicated pilot deployments once client credentials are mounted."
+            "text": "No. Netztransparenz.de requires registered Extranet OAuth 2.0 Client Credentials to query its Redispatch 2.0 API. GridCarta includes a ready-to-configure OAuth2 adapter that skips cleanly without credentials in the public archive and activates once client credentials are mounted."
           }
         },
         {
@@ -197,8 +197,8 @@
             <span class="seo-kpi-label">Rolling 90-day negative Day-Ahead hours exposing solar and wind capture prices (DE-LU vs FR)</span>
           </div>
           <div class="seo-kpi-cell">
-            <span class="seo-kpi-value">4</span>
-            <span class="seo-kpi-label">Daily archival snapshot(s) tracked for deterministic headroom and quote-part diffs</span>
+            <span class="seo-kpi-value">161.15 EUR</span>
+            <span class="seo-kpi-label">Rolling 90-day mean daily 2-hour Day-Ahead BESS spread in FR (15-min SMARD)</span>
           </div>
         </div>
       </div>
@@ -214,7 +214,7 @@
             <li>Co-located BESS screening: quantify 90-day negative-price intervals (27 intervals in FR, 24 in DE-LU) and daily 2h/4h spreads to size hybrid solar-plus-storage projects.</li>
             <li>German curtailment context: structured documentation and optional OAuth2 ingestion adapter for Netztransparenz Redispatch 2.0 alongside live 15-minute SMARD renewable generation and load feeds.</li>
           </ul>
-          <aside class="callout-rail"><p>Credential honesty for German Redispatch 2.0: GridCarta's V0 public archive runs on zero-credential open feeds (Capareseau, ODRE, MaStR, SMARD). Automated Netztransparenz Redispatch 2.0 ingestion is built into our optional OAuth2 adapter and activates when Extranet client credentials are mounted for pilot deployments.</p></aside>
+          <aside class="callout-rail"><p>Credential note for German Redispatch 2.0: GridCarta's public archive runs on zero-credential open feeds (Capareseau, ODRE, MaStR, SMARD). Automated Netztransparenz Redispatch 2.0 ingestion is built into our optional OAuth2 adapter and activates when Extranet client credentials are mounted.</p></aside>
         </section>
 
         <section class="seo-section">
@@ -253,9 +253,9 @@
             </div>
           </details>
           <details class="faq-item">
-            <summary class="faq-summary">Are live Netztransparenz Redispatch 2.0 curtailment volumes included in the public V0 snapshot?</summary>
+            <summary class="faq-summary">Are live Netztransparenz Redispatch 2.0 curtailment volumes included in the public snapshot?</summary>
             <div class="faq-answer">
-              <p>No. Netztransparenz.de requires registered Extranet OAuth 2.0 Client Credentials to query its Redispatch 2.0 API. GridCarta includes a ready-to-configure OAuth2 adapter that skips cleanly without credentials in the public V0 archive and activates during dedicated pilot deployments once client credentials are mounted.</p>
+              <p>No. Netztransparenz.de requires registered Extranet OAuth 2.0 Client Credentials to query its Redispatch 2.0 API. GridCarta includes a ready-to-configure OAuth2 adapter that skips cleanly without credentials in the public archive and activates once client credentials are mounted.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -290,12 +290,12 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOT ACCESS · RENEWABLE ORIGINATION</p>
+            <p class="eyebrow">DATA ACCESS · RENEWABLE ORIGINATION</p>
             <h2>Automate substation headroom and S3REnR monitoring</h2>
-            <p>Stop checking Capareseau maps manually each week. Request pilot access to daily substation delta feeds and FR/DE negative-price telemetry.</p>
+            <p>Stop checking Capareseau maps manually each week. Request access to daily substation delta feeds and FR/DE negative-price telemetry.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=solutions-enr#pilot-request-box">Request pilot data access</a>
+            <a class="btn-primary" href="/?from=solutions-enr#pilot-request-box">Request access</a>
             <a class="btn-secondary" href="/api/">Inspect sample JSON and API schema</a>
           </div>
         </div>

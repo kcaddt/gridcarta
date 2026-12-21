@@ -175,7 +175,7 @@
         <header class="seo-hero">
           <p class="eyebrow">DEVELOPERS · MODEL CONTEXT PROTOCOL (MCP)</p>
           <h1 class="seo-title">Model Context Protocol (MCP) server for French and German grid and BESS intelligence</h1>
-          <p class="seo-lead">Connect Claude, Cursor, or internal energy-analysis agents to five read-only Model Context Protocol (MCP) tools covering French Capareseau headroom deltas, corporate German MaStR utility BESS pipelines, and 15-minute FR/DE Day-Ahead spreads. Currently in pilot-preview on request.</p>
+          <p class="seo-lead">Connect Claude, Cursor, or internal energy-analysis agents to five read-only Model Context Protocol (MCP) tools covering French Capareseau headroom deltas, corporate German MaStR utility BESS pipelines, and 15-minute FR/DE Day-Ahead spreads. Access credentials are provisioned on request.</p>
           <div class="seo-meta-row">
             <span>Updated <time datetime="2026-12-18">2026-12-18</time></span>
             <span aria-hidden="true">·</span>
@@ -255,7 +255,7 @@
   },
   "de_minus_fr_mean_spread_eur_mwh": 18.4,
   "meta": {
-    "status": "pilot-preview",
+    "status": "active",
     "source_attribution": "Bundesnetzagentur | SMARD.de (CC BY 4.0)",
     "disclaimer": "Gross wholesale Day-Ahead benchmark spreads before round-trip efficiency losses or grid tariffs."
   }
@@ -264,10 +264,10 @@
         </section>
 
         <section class="seo-section">
-          <h2 class="seo-section-heading">Transports, pilot status, and data-hygiene guarantees</h2>
-          <p>The server manifest targets Model Context Protocol version <code>2025-03-26</code> across <code>stdio</code> and <code>streamable-http</code> transports. During V0 archival validation (<code>x-status: pilot-preview</code>), hosted MCP credentials are issued on request for pilot evaluation.</p>
+          <h2 class="seo-section-heading">Transports, access model, and data-hygiene guarantees</h2>
+          <p>The server manifest targets Model Context Protocol version <code>2025-03-26</code> across <code>stdio</code> and <code>streamable-http</code> transports. Hosted MCP credentials are issued on request.</p>
           <p>Every tool strictly queries corporate and physical grid infrastructure data with zero natural-person PII. Binding grid connection offers or commercial trading settlements always remain governed by official TSO/DSO studies and exchange clearing statements.</p>
-          <aside class="callout-rail"><p>Test agent prompts immediately by loading /schemas/mcp-tools.json alongside the public V0 dataset (/data/sample_grid_v0.json).</p></aside>
+          <aside class="callout-rail"><p>Test agent prompts immediately by loading /schemas/mcp-tools.json alongside the public sample dataset (/data/sample_grid_v0.json).</p></aside>
         </section>
       </article>
 
@@ -318,12 +318,12 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOT-PREVIEW · MODEL CONTEXT PROTOCOL</p>
+            <p class="eyebrow">DEVELOPERS · MODEL CONTEXT PROTOCOL</p>
             <h2>Connect GridCarta MCP to your siting or research agent</h2>
-            <p>Share your target AI client (Claude, Cursor, or internal agent framework) and FR/DE workflow to request pilot MCP credentials.</p>
+            <p>Share your target AI client (Claude, Cursor, or internal agent framework) and FR/DE workflow to request MCP credentials.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=mcp#pilot-request-box">Request MCP pilot access</a>
+            <a class="btn-primary" href="/?from=mcp#pilot-request-box">Request access</a>
             <a class="btn-secondary" href="/api/">Inspect the REST API contract</a>
           </div>
         </div>

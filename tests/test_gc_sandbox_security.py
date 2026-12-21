@@ -247,6 +247,12 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
             f"Trailing period forbidden in heading: {clean_heading!r}"
         )
 
+    # Zero premature "pilot", "60-day", or "V0" labels in visible homepage copy
+    visible_home = _extract_visible_body_text(html).lower()
+    assert "pilot" not in visible_home, "Visible 'pilot' mention forbidden in index.html"
+    assert "60-day" not in visible_home, "Visible '60-day' mention forbidden in index.html"
+    assert not re.search(r"\bv0\b", visible_home), "Visible 'V0' mention forbidden in index.html"
+
     # Valid Schema.org JSON-LD graph
     ld_matches = re.findall(
         r'<script type="application/ld\+json">(.*?)</script>',
@@ -470,6 +476,16 @@ def test_all_static_and_generated_subpages_enforce_csp_zero_pii_and_french_amper
         assert _EMAIL_RE.findall(html) == [], f"Raw email address leaked in {page_path}"
         assert "varacca" not in html.lower(), f"Personal surname leaked in {page_path}"
         assert "lucien" not in html.lower(), f"Personal first name leaked in {page_path}"
+
+        # Zero visible "pilot" / "pilote" / "Pilot-Zugang", "60-day", or "V0" labels on public pages
+        visible_sub = _extract_visible_body_text(html).lower()
+        assert not re.search(r"\bpilot(?:e|en|zugang)?\b", visible_sub), (
+            f"Visible 'pilot' mention forbidden in {page_path}"
+        )
+        assert "60-day" not in visible_sub, f"Visible '60-day' mention forbidden in {page_path}"
+        assert not re.search(r"\bv0\b", visible_sub), (
+            f"Visible 'V0' mention forbidden in {page_path}"
+        )
 
         # Enforce zero ampersands in French /fr/ visible copy (prefer plain French 'et')
         rel_posix = page_path.relative_to(SANDBOX_DIR).as_posix()

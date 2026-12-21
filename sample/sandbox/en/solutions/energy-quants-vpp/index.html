@@ -103,7 +103,7 @@
           "name": "How much historical depth is available on Day 1 versus accumulated over time?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SMARD 15-minute Day-Ahead prices, MaStR unit commissioning/planning dates, and ODRE annual storage registries already span multiple years. French Capareseau substation delta history accumulates forward daily from the V0 archival launch date because Capareseau overwrites its live CSV without publishing retrospective archives."
+            "text": "SMARD 15-minute Day-Ahead prices, MaStR unit commissioning/planning dates, and ODRE annual storage registries already span multiple years. French Capareseau substation delta history accumulates forward daily in our immutable archive because Capareseau overwrites its live CSV without publishing retrospective archives."
           }
         }
       ]
@@ -207,7 +207,7 @@
               <tr><td>DE + FR corporate utility BESS pipeline</td><td>MaStR XML dumps mix home PV batteries and personal names; ODRE uses separate keys</td><td>Corporate &gt;= 1 MW filter across MaStR and ODRE joined to nodes with zero natural-person PII</td></tr>
               <tr><td>15-min FR and DE-LU spread telemetry</td><td>Energy-Charts throttles at 2 req/min; SMARD uses raw weekly timestamp chunks</td><td>Pre-computed UTC-aligned 15-min negative intervals, 2h/4h spreads, and DE-FR deltas</td></tr>
               <tr><td>AI agent and LLM tooling (MCP)</td><td>entsoemcp.com wraps raw ENTSO-E wholesale series only</td><td>5 read-only MCP tools combining substation deltas, BESS pipelines, and 15-min spreads</td></tr>
-              <tr><td>Redispatch 2.0 and aFRR balancing</td><td>Separate OAuth2 (Netztransparenz) and token-gated XML (ENTSO-E) pipelines</td><td>Optional credentialed adapters in pilot deployments (explicitly marked skipped when unset in V0)</td></tr>
+              <tr><td>Redispatch 2.0 and aFRR balancing</td><td>Separate OAuth2 (Netztransparenz) and token-gated XML (ENTSO-E) pipelines</td><td>Optional credentialed adapters available on request (explicitly marked skipped when unset)</td></tr>
               </tbody>
             </table>
           </div>
@@ -215,7 +215,7 @@
 
         <section class="seo-section">
           <h2 class="seo-section-heading">Typed schema and zero-lock-in evaluation</h2>
-          <p>All REST responses, MCP tool outputs, and downloadable V0 snapshot bundles share the exact same GridNodeTelemetry v1 JSON Schema. Quant and software teams can validate deserializers locally against the committed OpenAPI 3.1 contract, MCP tool manifest, and live V0 JSON snapshot before requesting pilot API credentials.</p>
+          <p>All REST responses, MCP tool outputs, and downloadable snapshot bundles share the exact same GridNodeTelemetry v1 JSON Schema. Quant and software teams can validate deserializers locally against the committed OpenAPI 3.1 contract, MCP tool manifest, and live JSON sample before requesting API credentials.</p>
           <div class="code-card">
             <div class="code-card-head"><span>JSON · GridNodeTelemetry v1 excerpt (French substation node)</span></div>
             <pre class="code-block"><code>{
@@ -251,10 +251,10 @@
         </section>
 
         <section class="seo-section">
-          <h2 class="seo-section-heading">Commercial reuse licensing and transparent V0 boundaries</h2>
-          <p>Every field in GridCarta V0 originates from verified open or public reuse datasets: Bundesnetzagentur SMARD (CC BY 4.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0), ODRE (Licence Ouverte Etalab v2.0), and Capareseau (RTE/Enedis/ELD public reuse). Machine-readable attribution travels inside every payload under provenance.sources.</p>
-          <p>API and MCP specifications in V0 carry x-status: pilot-preview. Access to live endpoints, custom Parquet exports, and credential-backed Netztransparenz Redispatch 2.0 or ENTSO-E balancing adapters is provisioned on request during pilot onboarding.</p>
-          <aside class="callout-rail"><p>Audit the full JSON Schema (/schemas/v1/grid-node-telemetry.schema.json) and live V0 JSON snapshot (/data/sample_grid_v0.json) locally with zero authentication required.</p></aside>
+          <h2 class="seo-section-heading">Commercial reuse licensing and transparent scope boundaries</h2>
+          <p>Every field in GridCarta originates from verified open or public reuse datasets: Bundesnetzagentur SMARD (CC BY 4.0), Bundesnetzagentur MaStR (DL-DE-BY-2.0), ODRE (Licence Ouverte Etalab v2.0), and Capareseau (RTE/Enedis/ELD public reuse). Machine-readable attribution travels inside every payload under provenance.sources.</p>
+          <p>Access to live REST endpoints, custom Parquet exports, MCP servers, and credential-backed Netztransparenz Redispatch 2.0 or ENTSO-E balancing adapters is provisioned on request.</p>
+          <aside class="callout-rail"><p>Audit the full JSON Schema (/schemas/v1/grid-node-telemetry.schema.json) and live JSON sample (/data/sample_grid_v0.json) locally with zero authentication required.</p></aside>
         </section>
       </article>
 
@@ -276,7 +276,7 @@
           <details class="faq-item">
             <summary class="faq-summary">How much historical depth is available on Day 1 versus accumulated over time?</summary>
             <div class="faq-answer">
-              <p>SMARD 15-minute Day-Ahead prices, MaStR unit commissioning/planning dates, and ODRE annual storage registries already span multiple years. French Capareseau substation delta history accumulates forward daily from the V0 archival launch date because Capareseau overwrites its live CSV without publishing retrospective archives.</p>
+              <p>SMARD 15-minute Day-Ahead prices, MaStR unit commissioning/planning dates, and ODRE annual storage registries already span multiple years. French Capareseau substation delta history accumulates forward daily in our immutable archive because Capareseau overwrites its live CSV without publishing retrospective archives.</p>
             </div>
           </details>
         </div>
@@ -305,12 +305,12 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOT ACCESS · QUANTS AND VPP TEAMS</p>
+            <p class="eyebrow">API ACCESS · QUANTS AND VPP TEAMS</p>
             <h2>Evaluate the GridCarta API or Parquet feed</h2>
-            <p>Share your target countries, refresh cadence, and integration format (REST JSON, Parquet, or MCP) to arrange pilot credentials.</p>
+            <p>Share your target countries, refresh cadence, and integration format (REST JSON, Parquet, Python SDK, or MCP) to request credentials.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=solutions-quants#pilot-request-box">Request pilot API access</a>
+            <a class="btn-primary" href="/?from=solutions-quants#pilot-request-box">Request access</a>
             <a class="btn-secondary" href="/api/">Read the OpenAPI 3.1 reference</a>
           </div>
         </div>

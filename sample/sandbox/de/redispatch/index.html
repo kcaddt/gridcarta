@@ -69,7 +69,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Grid Observatory",
-          "item": "https://gridcarta.com/#sandbox"
+          "item": "https://gridcarta.com/#preview"
         },
         {
           "@type": "ListItem",
@@ -100,10 +100,10 @@
         },
         {
           "@type": "Question",
-          "name": "Enthält der öffentliche GridCarta-V0-Snapshot bereits Live-Daten von Netztransparenz.de?",
+          "name": "Enthält der öffentliche GridCarta-Snapshot bereits Live-Daten von Netztransparenz.de?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Der kostenlose V0-Snapshot nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald im Rahmen eines Piloten Zugangsdaten hinterlegt werden."
+            "text": "Nein. Der öffentliche Datensatz nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald eigene Zugangsdaten hinterlegt werden."
           }
         }
       ]
@@ -166,7 +166,7 @@
         <ol class="breadcrumb-list">
         <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
-        <li class="breadcrumb-item"><a href="/#sandbox">Grid Observatory</a></li>
+        <li class="breadcrumb-item"><a href="/#preview">Grid Observatory</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
         <li class="breadcrumb-item"><span aria-current="page">Redispatch 2.0 Daten</span></li>
         </ol>
@@ -223,16 +223,16 @@
           <p>Ergänzend stellt die Bundesnetzagentur über SMARD.de (Lizenz CC BY 4.0) frei zugängliche 15-Minuten-Marktdaten zu Day-Ahead-Preisen (DE-LU und FR), Gesamtlast, Wind Onshore, Wind Offshore und Photovoltaik bereit. Diese offenen Zeitreihen bilden die belastbare Grundlage für negative Strompreise (6.00 Stunden im 90-Tage-Fenster) und Arbitrage-Spreads (156.56 EUR/MWh 2h-Spread), enthalten aber keine feinkörnige Einzelmaßnahmen-Historie pro Verteilnetzbetreiber.</p>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Datenquelle</th><th>Authentifizierung und Format</th><th>Inhaltlicher Schwerpunkt</th><th>Status in GridCarta V0</th></tr></thead>
+              <thead><tr><th>Datenquelle</th><th>Authentifizierung und Format</th><th>Inhaltlicher Schwerpunkt</th><th>Status in GridCarta</th></tr></thead>
               <tbody>
               <tr><td>Netztransparenz.de Web-API</td><td>OAuth 2.0 Client Credentials (Extranet-Konto), CSV-Ausgabe</td><td>Angeforderte Wirkleistungsanpassungen, Redispatch-Maßnahmen, Kosten und Abrechnung</td><td>Optionaler OAuth2-Adapter vorbereitet (wird ohne Zugangsdaten sauber übersprungen)</td></tr>
-              <tr><td>Bundesnetzagentur SMARD.de</td><td>Offene unauthentifizierte JSON-Chunks (CC BY 4.0)</td><td>15-Minuten-Day-Ahead-Preise (DE-LU und FR), Last, Wind Onshore/Offshore, Solar</td><td>Aktiv im V0-Archiv für negative Strompreise und tägliche 2h/4h-BESS-Spreads</td></tr>
-              <tr><td>Bundesnetzagentur MaStR</td><td>Öffentliche Schnittstelle und Bulk-Export (DL-DE-BY-2.0)</td><td>Standorte und Status von Großspeichern &gt;= 1 MW (In Betrieb und In Planung)</td><td>Aktiv im V0-Archiv (strikte Filterung ohne natürliche Personen)</td></tr>
-              <tr><td>ENTSO-E Transparency Platform</td><td>API-Security-Token (400 Req./Min.), XML-Antworten</td><td>Grenzüberschreitende Flüsse, Regelenergie (aFRR/mFRR), Kraftwerksausfälle</td><td>Optionaler Token-Adapter für Pilot-Deployments</td></tr>
+              <tr><td>Bundesnetzagentur SMARD.de</td><td>Offene unauthentifizierte JSON-Chunks (CC BY 4.0)</td><td>15-Minuten-Day-Ahead-Preise (DE-LU und FR), Last, Wind Onshore/Offshore, Solar</td><td>Aktiv im Archiv für negative Strompreise und tägliche 2h/4h-BESS-Spreads</td></tr>
+              <tr><td>Bundesnetzagentur MaStR</td><td>Öffentliche Schnittstelle und Bulk-Export (DL-DE-BY-2.0)</td><td>Standorte und Status von Großspeichern &gt;= 1 MW (In Betrieb und In Planung)</td><td>Aktiv im Archiv (strikte Filterung ohne natürliche Personen)</td></tr>
+              <tr><td>ENTSO-E Transparency Platform</td><td>API-Security-Token (400 Req./Min.), XML-Antworten</td><td>Grenzüberschreitende Flüsse, Regelenergie (aFRR/mFRR), Kraftwerksausfälle</td><td>Optionaler Token-Adapter auf Anfrage</td></tr>
               </tbody>
             </table>
           </div>
-          <aside class="callout-rail"><p>V0-Transparenzhinweis: Das öffentliche GridCarta-V0-Archiv läuft ausschließlich auf zugangsfreien offenen Quellen (SMARD, MaStR, Caparéseau, ODRÉ). Der Netztransparenz-OAuth2-Adapter für Live-Redispatch-2.0-Daten wird erst aktiviert, wenn im Rahmen eines Piloten eigene Extranet-Credentials hinterlegt werden.</p></aside>
+          <aside class="callout-rail"><p>Transparenzhinweis: Das öffentliche GridCarta-Archiv läuft ausschließlich auf zugangsfreien offenen Quellen (SMARD, MaStR, Caparéseau, ODRÉ). Der Netztransparenz-OAuth2-Adapter für Live-Redispatch-2.0-Daten wird erst aktiviert, wenn eigene Extranet-Credentials hinterlegt werden.</p></aside>
         </section>
 
         <section class="seo-section">
@@ -275,9 +275,9 @@
             </div>
           </details>
           <details class="faq-item">
-            <summary class="faq-summary">Enthält der öffentliche GridCarta-V0-Snapshot bereits Live-Daten von Netztransparenz.de?</summary>
+            <summary class="faq-summary">Enthält der öffentliche GridCarta-Snapshot bereits Live-Daten von Netztransparenz.de?</summary>
             <div class="faq-answer">
-              <p>Nein. Der kostenlose V0-Snapshot nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald im Rahmen eines Piloten Zugangsdaten hinterlegt werden.</p>
+              <p>Nein. Der öffentliche Datensatz nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald eigene Zugangsdaten hinterlegt werden.</p>
             </div>
           </details>
         </div>
@@ -306,12 +306,12 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOTZUGANG · DEUTSCHE NETZDATEN</p>
+            <p class="eyebrow">DATENZUGANG · DEUTSCHE NETZDATEN</p>
             <h2>Redispatch-Kontext, MaStR-Pipeline und 15-Min.-Spreads kombinieren</h2>
-            <p>Testen Sie das harmonisierte FR+DE-Datenmodell im V0-Sandbox-Snapshot oder fordern Sie Pilot-Zugangsdaten inklusive optionaler Netztransparenz-Anbindung an.</p>
+            <p>Testen Sie das harmonisierte FR+DE-Datenmodell im Live-Datensatz oder fordern Sie Zugangsdaten inklusive optionaler Netztransparenz-Anbindung an.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=guide-de-redispatch#pilot-request-box">Pilot-Zugang anfragen</a>
+            <a class="btn-primary" href="/?from=guide-de-redispatch#pilot-request-box">Zugang anfragen</a>
             <a class="btn-secondary" href="/api/">API-Spezifikation ansehen</a>
           </div>
         </div>

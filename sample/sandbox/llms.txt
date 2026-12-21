@@ -1,15 +1,15 @@
 # GRIDCARTA
 
-> European electrical grid capacity, utility BESS pipeline, and 15-minute wholesale spread intelligence (France and Germany V0), delivered via REST JSON API (OpenAPI 3.1), HMAC-SHA256 Webhooks, CSV/JSON Schema v1, and a read-only MCP server.
+> European electrical grid capacity, utility BESS pipeline, and 15-minute wholesale spread intelligence (France and Germany), delivered via REST JSON API (OpenAPI 3.1), HMAC-SHA256 Webhooks, CSV/JSON Schema v1, and a read-only MCP server.
 
 GridCarta harmonizes French Capareseau S3REnR substation hosting capacity, daily forward archival deltas, French ODRE and German MaStR corporate utility BESS pipelines (>= 1.0 MW, zero natural-person PII), and native 15-minute SMARD Day-Ahead spreads into one open schema (`GridNodeTelemetry` v1).
 
-## Empirical V0 Snapshot (2026-12-21)
+## Empirical Snapshot (2026-12-21)
 
 - **France (Capareseau + ODRE):** 3,116 archived substations (37,696.3 MW S3REnR queue, 25,871.9 MW remaining available); 748 ODRE storage units (1,573.1 MW).
 - **Germany (MaStR >= 1 MW, zero PII):** 5,154.3 MW operating (623 units) and 13,735.4 MW planned (727 units); `hosting_capacity` explicitly `null` (no unified federal DSO headroom API).
 - **90-Day 15-Min Day-Ahead Spreads (SMARD CC BY 4.0):** FR 161.15 EUR/MWh 2h spread (6.75 neg h) vs DE-LU 156.56 EUR/MWh 2h spread (6.00 neg h); DE-LU minus FR mean +14.51 EUR/MWh.
-- **Honest V0 Scope:** Daily Capareseau and MaStR diffs accumulate forward from V0 archival launch (`days_tracked=4`); Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing adapters activate on pilot credential mount; API and MCP specs carry `x-status: pilot-preview`.
+- **Archival Scope:** Daily Capareseau and MaStR diffs accumulate forward from archival start (`days_tracked=4`); Netztransparenz Redispatch 2.0 (OAuth2) and ENTSO-E balancing adapters activate on credential mount; machine-readable API and MCP specs carry `x-status: pilot-preview`.
 
 ## Developer API, MCP and Machine-Readable Schemas
 
@@ -18,7 +18,7 @@ GridCarta harmonizes French Capareseau S3REnR substation hosting capacity, daily
 - [OpenAPI 3.1 Specification](https://gridcarta.com/schemas/openapi.json)
 - [MCP Tool Manifest](https://gridcarta.com/schemas/mcp-tools.json)
 - [GridNodeTelemetry JSON Schema v1](https://gridcarta.com/schemas/v1/grid-node-telemetry.schema.json)
-- [Live V0 Sandbox Dataset (200 Nodes)](https://gridcarta.com/data/sample_grid_v0.json)
+- [Live Sample Dataset (200 Nodes)](https://gridcarta.com/data/sample_grid_v0.json)
 
 ## Observatory Hubs, Flagship Study and Open-Data CSVs
 
@@ -46,4 +46,4 @@ GridCarta harmonizes French Capareseau S3REnR substation hosting capacity, daily
 
 - [Official Sources and Open Licenses](https://gridcarta.com/sources)
 - [Privacy and GDPR Policy (Zero Natural-Person PII)](https://gridcarta.com/privacy)
-- Pilot and API inquiries: https://gridcarta.com/#pilot-request-box
+- Data and API access inquiries: https://gridcarta.com/#pilot-request-box

@@ -210,11 +210,11 @@
           <p>Commercial map tools such as Gridscouter visualize high-voltage substations across Europe, while directory portals such as Capacitypedia link outward to national TSO and DSO web pages. Neither gives a BESS origination or investment team a programmatic feed linking day-over-day headroom changes, competing corporate storage pipelines, and local bidding-zone arbitrage spreads in one queryable schema.</p>
           <ul class="prose-list">
             <li>French substation headroom and queues: reserved S3REnR MW, remaining allocatable MW, S3REnR queue MW, fill rate, regional quote-part (kEUR/MW), and operator reinforcement notes across 3,116 archived Capareseau substations.</li>
-            <li>Daily point-in-time archival deltas: GridCarta snapshots Capareseau and MaStR daily from the V0 archival baseline (4 tracked day(s) as of 2026-12-21) to log HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, and NEW_PLANNED_BESS events as they accumulate.</li>
+            <li>Daily point-in-time archival deltas: GridCarta snapshots Capareseau and MaStR continuously to log HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE, and NEW_PLANNED_BESS events as they accumulate.</li>
             <li>German utility BESS competition: corporate-only MaStR units &gt;= 1 MW (5,154.3 MW operating and 13,735.4 MW planned across 727 planned units) with natural-person records strictly excluded.</li>
             <li>Wholesale spread calibration: rolling 90-day 15-minute Day-Ahead metrics from SMARD (CC BY 4.0) computing negative-price intervals, 2-hour spreads (156.56 EUR/MWh DE-LU, 161.15 EUR/MWh FR), and 4-hour spreads (139.26 vs 142.63 EUR/MWh).</li>
           </ul>
-          <aside class="callout-rail"><p>Archival scope honesty: Capareseau does not publish retrospective historical files, so GridCarta's French delta history accumulates forward daily from the V0 archive launch date, while ODRE, MaStR, and SMARD already carry multi-year historical depth.</p></aside>
+          <aside class="callout-rail"><p>Archival scope note: Capareseau does not publish retrospective historical files, so GridCarta's French delta history accumulates forward daily in an immutable archive, while ODRE, MaStR, and SMARD already carry multi-year historical depth.</p></aside>
         </section>
 
         <section class="seo-section">
@@ -235,7 +235,7 @@
 
         <section class="seo-section">
           <h2 class="seo-section-heading">Workflow integration from land screening to investment committee</h2>
-          <p>Development teams can inspect the live V0 sandbox map, download the public JSON bundle for local DuckDB or Python screening, or request pilot access to the REST API and read-only MCP tools to automate weekly queue-movement briefings across target French regions and German Bundeslaender.</p>
+          <p>Development teams can inspect the live data explorer, download the public JSON bundle for local DuckDB or Python screening, or request access to the REST API, Python SDK, and read-only MCP tools to automate weekly queue-movement briefings across target French regions and German Bundeslaender.</p>
           <p>All underlying records come strictly from official public registries under open reuse licenses (Bundesnetzagentur SMARD CC BY 4.0, MaStR DL-DE-BY-2.0, ODRE Etalab v2.0, and Capareseau public reuse) with zero personal data. GridCarta is a pre-screening and market-intelligence layer: binding connection terms always require an official TSO or DSO feasibility study (PTF in France, Netzanschlusspruefung in Germany).</p>
           <ul class="prose-list">
             <li><a href="/en/guides/germany-france-bess-arbitrage-spreads/">Read the France vs Germany BESS arbitrage spreads guide</a></li>
@@ -292,13 +292,13 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">PILOT ACCESS · BESS DEVELOPERS</p>
+            <p class="eyebrow">DATA ACCESS · BESS DEVELOPERS</p>
             <h2>Test GridCarta on your target FR and DE siting corridors</h2>
-            <p>Request a 60-day pilot feed covering daily Capareseau headroom deltas, corporate MaStR &gt;= 1 MW BESS queues, and 15-minute FR/DE Day-Ahead spreads.</p>
+            <p>Request access to daily Capareseau headroom deltas, corporate MaStR &gt;= 1 MW BESS queues, and 15-minute FR/DE Day-Ahead spreads.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=solutions-bess#pilot-request-box">Request pilot data access</a>
-            <a class="btn-secondary" href="/#sandbox">Inspect live V0 nodes in sandbox</a>
+            <a class="btn-primary" href="/?from=solutions-bess#pilot-request-box">Request access</a>
+            <a class="btn-secondary" href="/#preview">Explore live data</a>
           </div>
         </div>
       </div>

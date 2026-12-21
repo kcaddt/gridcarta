@@ -1199,15 +1199,15 @@ def _render_region_hub_cards(
         heading = "Hubs régionaux Caparéseau et S3REnR"
         intro = (
             "Explorez les synthèses régionales agrégées pour les régions comptant au moins "
-            f"{MIN_HUB_NODES} postes sources dans l'échantillon V0 (indexation complète à partir "
-            f"de {MIN_INDEXABLE_HUB_NODES} postes)."
+            f"{MIN_HUB_NODES} postes sources dans l'échantillon public (indexation complète "
+            f"à partir de {MIN_INDEXABLE_HUB_NODES} postes)."
         )
         prefix = "/fr/postes-sources"
     else:
         heading = "Regionale MaStR-Großspeicher-Hubs nach Bundesland"
         intro = (
             "Aggregierte regionale Auswertungen für Bundesländer mit mindestens "
-            f"{MIN_HUB_NODES} erfassten Netzknoten im V0-Datensatz (Indexierung ab "
+            f"{MIN_HUB_NODES} erfassten Netzknoten im öffentlichen Datensatz (Indexierung ab "
             f"{MIN_INDEXABLE_HUB_NODES} Knoten)."
         )
         prefix = "/de/umspannwerke"
@@ -1282,7 +1282,7 @@ def render_flagship_study_page(
     # Chart 1: Top French regions by sampled S3REnR queue MW.
     fr_by_queue = sorted(obs.fr_regions, key=lambda r: (-r.queue_mw, r.slug))[:8]
     chart_fr = _render_bar_chart(
-        "Sampled French Capareseau S3REnR Queue Pressure by Region (MW, 120-Node V0 Cohort)",
+        "Sampled French Capareseau S3REnR Queue Pressure by Region (MW, 120-Node Cohort)",
         [
             BarDatum(
                 label=r.name,
@@ -1471,7 +1471,7 @@ def render_flagship_study_page(
                 '          <aside class="callout-rail"><p>'
                 "Methodology note: daily spreads measure gross wholesale Day-Ahead potential "
                 "before round-trip efficiency losses, grid tariffs, or battery degradation. "
-                "Capareseau daily delta history begins at V0 archival launch ("
+                "Capareseau daily delta history accumulates forward from archival start ("
                 f"{obs.tokens['days_tracked']} snapshot day(s) recorded as of {obs.snapshot_date})."
                 "</p></aside>\n"
                 "        </section>\n\n"
@@ -1508,16 +1508,16 @@ def render_flagship_study_page(
 
     cta_html = _render_cta(
         CtaBlock(
-            eyebrow="OPEN-DATA BENCHMARK · PILOT ACCESS",
+            eyebrow="OPEN-DATA BENCHMARK · FR AND DE",
             heading="Automate daily FR and DE grid-delta and spread tracking",
             copy=(
-                "Request pilot credentials for daily Capareseau and MaStR diffs, 15-minute SMARD "
+                "Request credentials for daily Capareseau and MaStR diffs, 15-minute SMARD "
                 "backfills since 2022, REST API endpoints, and read-only MCP tools."
             ),
-            primary_label="Request pilot data access",
+            primary_label="Request access",
             primary_href="/?from=study-2026#pilot-request-box",
-            secondary_label="Explore interactive V0 map",
-            secondary_href="/#sandbox",
+            secondary_label="Explore live data",
+            secondary_href="/#preview",
         )
     )
 
@@ -1624,7 +1624,7 @@ def render_master_substations_page(
             f"{obs.tokens['de_bess_pipeline_mw']} MW",
             "German planned corporate BESS (>= 1 MW)",
         ),
-        KpiItem(f"{len(obs.nodes)}", "High-signal FR and DE nodes in live V0 explorer"),
+        KpiItem(f"{len(obs.nodes)}", "High-signal FR and DE nodes in live explorer"),
     )
 
     fr_cards = "\n".join(
@@ -1650,12 +1650,12 @@ def render_master_substations_page(
 
     faqs = (
         FaqItem(
-            "How are French substations and German hubs selected in the V0 Observatory?",
+            "How are French substations and German hubs selected in the Observatory?",
             "GridCarta archives all "
             f"{obs.tokens['fr_substations_total']} French Capareseau substations and "
             f"{_fmt_int(obs.summary['de_mastr_hubs_total'])} German MaStR corporate BESS hubs "
             "nationally, then surfaces 200 highest-signal nodes (120 FR across all 12 mainland "
-            "regions and 80 DE across all 16 Bundeslaender) in the lightweight V0 explorer.",
+            "regions and 80 DE across all 16 Bundeslaender) in the live explorer.",
         ),
         FaqItem(
             "Why do some smaller French regions or German states carry noindex tags?",
@@ -1746,11 +1746,11 @@ def render_master_substations_page(
                 f"Query all {obs.tokens['fr_substations_total']} FR substations "
                 "and German BESS hubs via API"
             ),
-            copy="Download the live V0 sandbox JSON or request pilot API and MCP credentials.",
-            primary_label="Request pilot access",
+            copy="Download the live sample JSON or request API, Python SDK, and MCP credentials.",
+            primary_label="Request access",
             primary_href="/?from=obs-substations#pilot-request-box",
-            secondary_label="Open interactive map",
-            secondary_href="/#sandbox",
+            secondary_label="Explore live data",
+            secondary_href="/#preview",
         )
     )
 
@@ -1979,7 +1979,7 @@ def render_bess_queues_page(
             eyebrow="BESS PIPELINE FEED · FR AND DE",
             heading="Monitor newly filed utility BESS units automatically",
             copy="Subscribe to weekly MaStR and daily Capareseau queue diffs via REST API or MCP.",
-            primary_label="Request pilot feed",
+            primary_label="Request access",
             primary_href="/?from=obs-queues-bess#pilot-request-box",
             secondary_label="Inspect /v1/queues/bess spec",
             secondary_href="/api/",
@@ -2049,7 +2049,7 @@ def _render_fr_region_hub(
         BreadcrumbItem(region.name, None),
     )
     kpis = (
-        KpiItem(str(region.nodes_count), "Postes sources suivis dans l'échantillon V0"),
+        KpiItem(str(region.nodes_count), "Postes sources suivis dans la sélection régionale"),
         KpiItem(f"{_fmt_mw(region.queue_mw, 1)} MW", "Puissance cumulée en file d'attente S3REnR"),
         KpiItem(
             f"{_fmt_mw(region.remaining_available_mw, 1)} MW",
@@ -2106,7 +2106,7 @@ def _render_fr_region_hub(
         FaqItem(
             f"Comment suivre les capacités des postes sources en région {region.name} ?",
             "Caparéseau écrasant quotidiennement son instantané public, GridCarta archive les "
-            "snapshots journaliers à partir du lancement V0 pour détecter les événements "
+            "snapshots journaliers pour détecter automatiquement les événements "
             "HEADROOM_CHANGE, QUEUE_CHANGE et QUOTE_PART_CHANGE. Seule une PTF officielle RTE "
             "ou Enedis engage le gestionnaire de réseau.",
         ),
@@ -2156,7 +2156,7 @@ def _render_fr_region_hub(
                 '          <h2 class="seo-section-heading">'
                 f"1. Profil de saturation S3REnR : {region.name}</h2>\n"
                 "          <p>"
-                f"Dans l'échantillon V0 de {region.nodes_count} postes sources priorisés en "
+                f"Dans la sélection de {region.nodes_count} postes sources priorisés en "
                 f"région {region.name} (issu de l'archive nationale de "
                 f"{obs.tokens['fr_substations_total']} postes Caparéseau), la capacité réservée "
                 f"S3REnR atteint {_fmt_mw(region.reserved_mw, 1)} MW pour un taux de remplissage "
@@ -2183,11 +2183,11 @@ def _render_fr_region_hub(
         CtaBlock(
             eyebrow=f"SUIVI S3RENR · {region.name.upper()}",
             heading=f"Suivre les deltas Caparéseau : {region.name}",
-            copy="Demandez un accès pilote aux flux quotidiens REST JSON, CSV et MCP.",
-            primary_label="Demander un accès pilote",
+            copy="Demandez l'accès aux flux quotidiens REST JSON, CSV, Python SDK et MCP.",
+            primary_label="Demander l'accès",
             primary_href=f"/?from=obs-fr-{region.slug}#pilot-request-box",
-            secondary_label="Explorer la carte V0",
-            secondary_href="/#sandbox",
+            secondary_label="Explorer les données",
+            secondary_href="/#preview",
         )
     )
 
@@ -2246,7 +2246,7 @@ def _render_de_region_hub(
         BreadcrumbItem(region.name, None),
     )
     kpis = (
-        KpiItem(str(region.nodes_count), "Erfasste Netzknoten im V0-Datensatz"),
+        KpiItem(str(region.nodes_count), "Erfasste Netzknoten im regionalen Datensatz"),
         KpiItem(
             f"{_fmt_mw(region.planned_bess_mw, 1)} MW",
             f"Geplante Großspeicher-Leistung ({region.planned_bess_count} Einheiten >= 1 MW)",
@@ -2361,7 +2361,7 @@ def _render_de_region_hub(
                 '          <h2 class="seo-section-heading">'
                 f"1. Großspeicher-Konzentration und Netzbetreiber in {region.name}</h2>\n"
                 "          <p>"
-                f"Im V0-Datensatz für {region.name} dominieren unter den erfassten Netzknoten "
+                f"Im Datensatz für {region.name} dominieren unter den erfassten Netzknoten "
                 f"insbesondere {top_ops}. Alle Speicherwerte beruhen auf der strikt gewerblichen "
                 "MaStR-Filterung (Batteriespeicher &gt;= 1,0 MW, Ausschluss von Pumpspeichern und "
                 "natürlichen Personen) kombiniert mit dem 90-Tage-DE-LU-Spread von "
@@ -2387,12 +2387,13 @@ def _render_de_region_hub(
             eyebrow=f"BESS-PIPELINE · {region.name.upper()}",
             heading=f"Neue MaStR-Großspeicher in {region.name} automatisch verfolgen",
             copy=(
-                "Pilot-Zugang für wöchentliche MaStR-Diffs, 15-Min.-Spreads und REST/MCP anfragen."
+                "Zugang für wöchentliche MaStR-Diffs, 15-Min.-Spreads sowie REST-API und MCP "
+                "anfragen."
             ),
-            primary_label="Pilot-Zugang anfragen",
+            primary_label="Zugang anfragen",
             primary_href=f"/?from=obs-de-{region.slug}#pilot-request-box",
-            secondary_label="V0-Karte öffnen",
-            secondary_href="/#sandbox",
+            secondary_label="Live-Daten öffnen",
+            secondary_href="/#preview",
         )
     )
 
@@ -2794,7 +2795,7 @@ def write_llms_txt(
         "",
         (
             "> European electrical grid capacity, utility BESS pipeline, and 15-minute wholesale "
-            "spread intelligence (France and Germany V0), delivered via REST JSON API "
+            "spread intelligence (France and Germany), delivered via REST JSON API "
             "(OpenAPI 3.1), HMAC-SHA256 Webhooks, CSV/JSON Schema v1, and a read-only MCP server."
         ),
         "",
@@ -2805,7 +2806,7 @@ def write_llms_txt(
             "Day-Ahead spreads into one open schema (`GridNodeTelemetry` v1)."
         ),
         "",
-        f"## Empirical V0 Snapshot ({obs.snapshot_date})",
+        f"## Empirical Snapshot ({obs.snapshot_date})",
         "",
         (
             f"- **France (Capareseau + ODRE):** {obs.tokens['fr_substations_total']} archived "
@@ -2829,10 +2830,10 @@ def write_llms_txt(
             f"DE-LU minus FR mean {obs.tokens['de_minus_fr_spread']} EUR/MWh."
         ),
         (
-            f"- **Honest V0 Scope:** Daily Capareseau and MaStR diffs accumulate forward from "
-            f"V0 archival launch (`days_tracked={obs.days_tracked}`); Netztransparenz Redispatch "
-            "2.0 (OAuth2) and ENTSO-E balancing adapters activate on pilot credential mount; "
-            "API and MCP specs carry `x-status: pilot-preview`."
+            f"- **Archival Scope:** Daily Capareseau and MaStR diffs accumulate forward from "
+            f"archival start (`days_tracked={obs.days_tracked}`); Netztransparenz Redispatch "
+            "2.0 (OAuth2) and ENTSO-E balancing adapters activate on credential mount; "
+            "machine-readable API and MCP specs carry `x-status: pilot-preview`."
         ),
         "",
         "## Developer API, MCP and Machine-Readable Schemas",
@@ -2845,7 +2846,7 @@ def write_llms_txt(
             f"- [GridNodeTelemetry JSON Schema v1]"
             f"({SITE_BASE_URL}/schemas/v1/grid-node-telemetry.schema.json)"
         ),
-        f"- [Live V0 Sandbox Dataset (200 Nodes)]({SITE_BASE_URL}/data/sample_grid_v0.json)",
+        f"- [Live Sample Dataset (200 Nodes)]({SITE_BASE_URL}/data/sample_grid_v0.json)",
         "",
         "## Observatory Hubs, Flagship Study and Open-Data CSVs",
         "",
@@ -2907,7 +2908,7 @@ def write_llms_txt(
             "",
             f"- [Official Sources and Open Licenses]({SITE_BASE_URL}/sources)",
             f"- [Privacy and GDPR Policy (Zero Natural-Person PII)]({SITE_BASE_URL}/privacy)",
-            f"- Pilot and API inquiries: {SITE_BASE_URL}/#pilot-request-box",
+            f"- Data and API access inquiries: {SITE_BASE_URL}/#pilot-request-box",
         )
     )
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

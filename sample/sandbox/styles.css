@@ -1013,8 +1013,8 @@ main {
 
 .sample-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -1024,6 +1024,25 @@ main {
   overflow-x: auto;
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.sample-table-scroll .clean-table th,
+.sample-table-scroll .clean-table td {
+  padding: 10px 8px;
+}
+
+.sample-table-scroll .clean-table th:first-child,
+.sample-table-scroll .clean-table td:first-child {
+  padding-left: 0;
+}
+
+.sample-table-scroll .clean-table th:last-child,
+.sample-table-scroll .clean-table td:last-child {
+  padding-right: 0;
+}
+
+.sample-table-scroll .clean-table .cell-primary {
+  white-space: normal;
 }
 
 .sample-table-scroll thead th {
@@ -2188,6 +2207,27 @@ main {
     display: block;
     font-size: 11px;
     margin-top: 2px;
+  }
+
+  #sample-pane-nodes .clean-table th:nth-child(2),
+  #sample-pane-nodes .clean-table td:nth-child(2) {
+    display: none;
+  }
+
+  #sample-pane-nodes .clean-table th,
+  #sample-pane-nodes .clean-table td {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+
+  #sample-pane-nodes .clean-table th:first-child,
+  #sample-pane-nodes .clean-table td:first-child {
+    padding-left: 0;
+  }
+
+  #sample-pane-nodes .clean-table th:last-child,
+  #sample-pane-nodes .clean-table td:last-child {
+    padding-right: 0;
   }
 }
 

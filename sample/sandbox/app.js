@@ -374,13 +374,13 @@ function initHexGrid() {
 
 const CODE_SNIPPETS = {
   python: {
-    code: `# gridcarta Python client (Early access · pilot token)
+    code: `# gridcarta Python client
 from gridcarta import GridCarta
 
 gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")`,
-    note: "Python SDK & REST API — Early access in pilot",
+    note: "Python SDK, REST API & MCP — Unified FR & DE contract",
   },
   rest: {
     code: `# Identical JSON contract across France & Germany
@@ -652,7 +652,7 @@ function classifyNodeStatus(node) {
 
 function getFilteredNodes() {
   const q = state.searchQuery.trim().toLowerCase();
-  return state.nodes.filter((n) => {
+  const matched = state.nodes.filter((n) => {
     if (state.countryFilter !== "ALL" && n.country !== state.countryFilter) {
       return false;
     }
@@ -665,6 +665,27 @@ function getFilteredNodes() {
       .toLowerCase();
     return hay.includes(q);
   });
+
+  // Sort high-signal sites first; when viewing ALL without a query, interleave FR & DE rows
+  // so both French substations and German BESS districts appear immediately above the fold.
+  const scoreNode = (n) => classifyNodeStatus(n).mw;
+  if (state.countryFilter === "ALL" && !q) {
+    const fr = matched.filter((n) => n.country === "FR").sort((a, b) => scoreNode(b) - scoreNode(a));
+    const de = matched.filter((n) => n.country === "DE").sort((a, b) => scoreNode(b) - scoreNode(a));
+    const interleaved = [];
+    const maxLen = Math.max(fr.length, de.length);
+    for (let i = 0; i < maxLen; i += 1) {
+      if (i < fr.length) {
+        interleaved.push(fr[i]);
+      }
+      if (i < de.length) {
+        interleaved.push(de[i]);
+      }
+    }
+    return interleaved;
+  }
+
+  return matched.sort((a, b) => scoreNode(b) - scoreNode(a));
 }
 
 function renderNodeInspector(node) {
@@ -764,7 +785,7 @@ function renderActiveView() {
     }
     const filtered = getFilteredNodes();
     if (countEl) {
-      countEl.textContent = `${filtered.length} nodes`;
+      countEl.textContent = `${filtered.length} records`;
     }
     if (!state.selectedNode || !filtered.some((n) => n.node_id === state.selectedNode.node_id)) {
       state.selectedNode = filtered[0] || null;
@@ -783,7 +804,8 @@ function renderActiveView() {
       const nameTd = el("td", "cell-primary", node.node_name);
       const zoneTd = el("td", "", `${node.country} · ${node.region_name || ""}`);
       const statusTd = el("td", st.cls, st.label);
-      const mwTd = el("td", "col-right", `${fmtNum(st.mw, 1)} MW`);
+      const unitLabel = node.country === "FR" ? "MW free" : "MW BESS";
+      const mwTd = el("td", "col-right", `${fmtNum(st.mw, 1)} ${unitLabel}`);
       const spreadTd = el(
         "td",
         "col-right cell-primary",
@@ -850,7 +872,7 @@ function exportFilteredCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "gridcarta_v0_filtered_nodes.csv";
+  link.download = "gridcarta_filtered_nodes.csv";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -878,17 +900,17 @@ function hydrateCoverageAndUseCases(datasetBundle, heatmapBundle) {
     );
     const smardM = (cov.smard_total_intervals || 0) / 1_000_000;
     setTxt("cov-smard-pts", `${fmtNum(smardM, 2)}M`);
-    const depthEl = document.getElementById("cov-depth");
-    if (depthEl) {
-      depthEl.replaceChildren(
-        document.createTextNode(`${cov.days_tracked || 4} days `),
-        el("span", "coverage-num-sub", `/ ${cov.mastr_delta_events_count || 17} diffs`)
+  }
+
+  const summary = datasetBundle?.summary;
+  if (summary && typeof summary.fr_s3renr_remaining_mw_total === "number") {
+    setTxt("cov-headroom", `${fmtNum(summary.fr_s3renr_remaining_mw_total / 1000, 1)} GW`);
+    if (typeof summary.fr_s3renr_queue_mw_total === "number") {
+      setTxt(
+        "cov-headroom-detail",
+        `${fmtNum(summary.fr_s3renr_queue_mw_total / 1000, 1)} GW active connection queue`
       );
     }
-    setTxt(
-      "cov-depth-detail",
-      `${cov.archived_objects_count || 26} archived files · live since Dec 18`
-    );
   }
 
   // Hydrate Use Case 02 from live recent_deltas
@@ -990,7 +1012,7 @@ function initPilotForm() {
     }
 
     if (!WEB3FORMS_ACCESS_KEY) {
-      feedback.textContent = `Request prepared for ${company}. Contact ${CONTACT_EMAIL} for direct V0 pilot onboarding.`;
+      feedback.textContent = `Request prepared for ${company}. Contact ${CONTACT_EMAIL} to receive your access credentials.`;
       form.reset();
       return;
     }
@@ -1000,7 +1022,7 @@ function initPilotForm() {
     try {
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `GridCarta V0 Pilot Request — ${company}`,
+        subject: `GridCarta Access Request — ${company}`,
         from_name: `${firstName} ${lastName}`,
         email,
         company,
@@ -1015,7 +1037,7 @@ function initPilotForm() {
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
-      feedback.textContent = "Pilot request received — we will respond within one business day.";
+      feedback.textContent = "Access request received — we will respond within one business day.";
       form.reset();
     } catch {
       feedback.classList.add("is-error");
@@ -1077,7 +1099,7 @@ async function bootstrap() {
 
     if (datasetBundle && Array.isArray(datasetBundle.nodes)) {
       state.nodes = datasetBundle.nodes;
-      state.selectedNode = state.nodes[0] || null;
+      state.selectedNode = getFilteredNodes()[0] || state.nodes[0] || null;
     }
     if (heatmapBundle && Array.isArray(heatmapBundle.recent_deltas)) {
       state.deltas = heatmapBundle.recent_deltas;

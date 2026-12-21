@@ -73,7 +73,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Observatoire réseau",
-          "item": "https://gridcarta.com/#sandbox"
+          "item": "https://gridcarta.com/#preview"
         },
         {
           "@type": "ListItem",
@@ -99,7 +99,7 @@
           "name": "Comment connaître l'historique d'évolution de la capacité d'accueil d'un poste source ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens à partir du lancement V0 et génère un journal structuré des deltas détectés."
+            "text": "Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens et génère un journal structuré des deltas détectés."
           }
         },
         {
@@ -170,7 +170,7 @@
         <ol class="breadcrumb-list">
         <li class="breadcrumb-item"><a href="/">GridCarta</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
-        <li class="breadcrumb-item"><a href="/#sandbox">Observatoire réseau</a></li>
+        <li class="breadcrumb-item"><a href="/#preview">Observatoire réseau</a></li>
         <li class="breadcrumb-sep" aria-hidden="true">/</li>
         <li class="breadcrumb-item"><span aria-current="page">Postes sources et S3REnR</span></li>
         </ol>
@@ -244,12 +244,12 @@
           <p>Aussi utile soit-il pour une consultation ponctuelle sur carte, le portail Caparéseau présente trois limites opérationnelles pour les équipes qui suivent des dizaines de postes sources chaque semaine. Premièrement, le fichier national publié est écrasé quotidiennement sans historique des éditions précédentes : il est impossible de savoir si une capacité disponible de 15 MW vient de s'ouvrir suite à un abandon de projet ou si elle se vide rapidement depuis trois mois.</p>
           <p>Deuxièmement, Caparéseau ne détaille pas les installations de stockage déjà raccordées derrière chaque poste. Ce détail figure sur la plateforme Open Data Réseaux Énergies (ODRÉ), dans le Registre national des installations de production et de stockage d'électricité (article L.142-9-1 du Code de l'énergie, Licence Ouverte Etalab v2.0). Troisièmement, les données de localisation précise des ouvrages électriques font l'objet d'ajustements de sécurité publique : tout outil SIG doit documenter explicitement si une coordonnée correspond au poste exact ou au centroïde communal.</p>
           <p>GridCarta résout ces trois points en normalisant le code poste source pour joindre Caparéseau et ODRÉ, en conservant un indicateur explicite de précision géographique (coordinates.precision), et en archivant chaque instantané quotidien afin d'émettre des événements structurés (HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE et WORKS_UPDATED).</p>
-          <aside class="callout-rail"><p>Transparence sur la profondeur historique : Caparéseau ne publie pas d'archive rétrospective officielle. L'historique de deltas GridCarta se construit donc jour après jour à compter du lancement de l'archive V0 (4 jour(s) archivés au 2026-12-21), tandis que les millésimes ODRÉ et les séries 15 minutes SMARD offrent déjà un recul pluriannuel.</p></aside>
+          <aside class="callout-rail"><p>Transparence sur la profondeur historique : Caparéseau ne publie pas d'archive rétrospective officielle. L'historique de deltas GridCarta se construit donc jour après jour dans une archive immuable, tandis que les millésimes ODRÉ et les séries 15 minutes SMARD offrent déjà un recul pluriannuel.</p></aside>
         </section>
 
         <section class="seo-section">
           <h2 class="seo-section-heading">4. Intégration dans vos workflows SIG, API REST et agents IA</h2>
-          <p>Les équipes foncières, les directions développement EnR et les investisseurs BESS peuvent exploiter les données françaises de GridCarta soit dans le bac à sable interactif, soit en téléchargeant le jeu JSON harmonisé, soit via l'API REST OpenAPI 3.1 et le serveur MCP en lecture seule (accès pilote sur demande).</p>
+          <p>Les équipes foncières, les directions développement EnR et les investisseurs BESS peuvent exploiter les données françaises de GridCarta dans l'explorateur interactif, en téléchargeant le jeu JSON harmonisé, ou via l'API REST OpenAPI 3.1, le SDK Python et le serveur MCP en lecture seule (accès sur demande).</p>
           <p>Chaque fiche poste source embarque sa traçabilité complète (provenance.sources) vers Caparéseau, ODRÉ (Etalab v2.0) et SMARD (CC BY 4.0), sans aucune donnée personnelle. Les indicateurs publiés servent au pré-filtrage territorial et ne se substituent jamais à une Proposition Technique et Financière (PTF) ni à une étude exploratoire officielle de RTE ou d'Enedis.</p>
           <ul class="prose-list">
             <li><a href="/en/guides/germany-france-bess-arbitrage-spreads/">Comparer les spreads BESS France et Allemagne (EN)</a></li>
@@ -260,7 +260,7 @@
 
         <section class="seo-section">
           <h2 class="seo-section-heading">Hubs régionaux Caparéseau et S3REnR</h2>
-          <p>Explorez les synthèses régionales agrégées pour les régions comptant au moins 5 postes sources dans l'échantillon V0 (indexation complète à partir de 8 postes).</p>
+          <p>Explorez les synthèses régionales agrégées pour les régions comptant au moins 5 postes sources dans l'échantillon public (indexation complète à partir de 8 postes).</p>
           <div class="hub-card-grid">
             <a class="hub-card" href="/fr/postes-sources/grand-est/">
               <span class="hub-card-eyebrow">21 POSTES SUIVIS</span>
@@ -328,7 +328,7 @@
           <details class="faq-item">
             <summary class="faq-summary">Comment connaître l'historique d'évolution de la capacité d'accueil d'un poste source ?</summary>
             <div class="faq-answer">
-              <p>Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens à partir du lancement V0 et génère un journal structuré des deltas détectés.</p>
+              <p>Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens et génère un journal structuré des deltas détectés.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -363,13 +363,13 @@
       <div class="container">
         <div class="seo-cta-box">
           <div class="seo-cta-copy">
-            <p class="eyebrow">ACCÈS PILOTE · POSTES SOURCES FRANCE</p>
+            <p class="eyebrow">ACCÈS DONNÉES · POSTES SOURCES FRANCE</p>
             <h2>Suivre automatiquement les deltas Caparéseau et S3REnR</h2>
-            <p>Explorez les postes sources français dans la démo V0 ou demandez un accès pilote au flux quotidien de deltas Caparéseau, registre ODRÉ et spreads 15 minutes.</p>
+            <p>Explorez les postes sources français dans l'explorateur interactif ou demandez l'accès au flux quotidien de deltas Caparéseau, registre ODRÉ et spreads 15 minutes.</p>
           </div>
           <div class="seo-cta-actions">
-            <a class="btn-primary" href="/?from=guide-fr-postes-sources#pilot-request-box">Demander un accès pilote</a>
-            <a class="btn-secondary" href="/#sandbox">Explorer la carte V0</a>
+            <a class="btn-primary" href="/?from=guide-fr-postes-sources#pilot-request-box">Demander l'accès</a>
+            <a class="btn-secondary" href="/#preview">Explorer les données</a>
           </div>
         </div>
       </div>

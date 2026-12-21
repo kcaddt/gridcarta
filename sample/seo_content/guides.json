@@ -1,6 +1,6 @@
 {
   "placeholder_tokens": {
-    "snapshot_date": "ISO date (YYYY-MM-DD) of the latest archived V0 snapshot.",
+    "snapshot_date": "ISO date (YYYY-MM-DD) of the latest archived snapshot.",
     "fr_substations_total": "Total French substations published in the daily national Capareseau CSV archive.",
     "fr_available_mw_total": "Aggregate remaining available S3REnR hosting capacity (MW) across archived French substations.",
     "fr_queue_s3renr_mw_total": "Aggregate French S3REnR connection queue (MW) across archived substations.",
@@ -31,7 +31,7 @@
       "lead": "Revised EU Electricity Market Design rules require transmission and distribution operators to publish grid hosting capacity, yet actual substation data remains fragmented across national portals. This guide explains what is publicly downloadable in France and Germany, where portals stop, and how to normalize cross-border screening.",
       "breadcrumb_parent": {
         "label": "Grid Observatory",
-        "href": "/#sandbox"
+        "href": "/#preview"
       },
       "breadcrumb_label": "EU Grid Hosting Capacity Data",
       "published_date": "2026-12-18",
@@ -49,8 +49,8 @@
           "label": "Planned German corporate utility BESS pipeline (>= 1 MW) in MaStR"
         },
         {
-          "value": "{{days_tracked}}",
-          "label": "Daily archival snapshot(s) logged for point-in-time delta tracking"
+          "value": "{{de_spread_2h}} / {{fr_spread_2h}} EUR",
+          "label": "Rolling 90-day mean daily 2h Day-Ahead BESS spread (DE-LU vs FR, EUR/MWh)"
         }
       ],
       "sections": [
@@ -179,11 +179,11 @@
       "cta": {
         "eyebrow": "CROSS-BORDER GRID DATA · FR AND DE",
         "heading": "Screen French and German nodes in one JSON schema",
-        "copy": "Explore the live V0 sandbox dataset or request pilot API and MCP credentials for daily hosting-capacity deltas and corporate BESS queues.",
-        "primary_label": "Request pilot data access",
+        "copy": "Explore the live sample dataset or request API, Python SDK, and MCP credentials for daily hosting-capacity deltas and corporate BESS queues.",
+        "primary_label": "Request access",
         "primary_href": "/?from=guide-hosting-capacity#pilot-request-box",
-        "secondary_label": "Open live V0 sandbox",
-        "secondary_href": "/#sandbox"
+        "secondary_label": "Explore live data",
+        "secondary_href": "/#preview"
       }
     },
     {
@@ -197,7 +197,7 @@
       "lead": "As frequency-containment reserves saturate across Western Europe, wholesale energy arbitrage has moved to the center of utility-scale battery investment cases. This guide documents deterministic 15-minute Day-Ahead spread methodology across FR and DE-LU using open SMARD data.",
       "breadcrumb_parent": {
         "label": "Grid Observatory",
-        "href": "/#sandbox"
+        "href": "/#preview"
       },
       "breadcrumb_label": "DE vs FR BESS Spreads",
       "published_date": "2026-12-18",
@@ -294,7 +294,7 @@
           "heading": "4. Connecting wholesale spreads back to physical substation siting",
           "paragraphs": [
             "Because both France and Germany operate single national bidding zones (FR and DE-LU), every battery within a country settles Day-Ahead energy against the same zonal clearing price. Yet physical project returns diverge sharply by substation for three reasons: connection timeline (waiting 4 years behind a saturated S3REnR queue destroys IRR), connection capex (regional S3REnR quote-parts or custom Offre MOP works in France; transformer proximity in Germany), and local curtailment or Redispatch 2.0 exposure.",
-            "Combining rolling 15-minute SMARD spreads with French Capareseau substation headroom deltas and German MaStR corporate pipeline tracking bridges the gap between power-market analysts and physical grid-origination teams. For desks requiring automated frequency-reserve data, GridCarta also supports optional credential-gated ENTSO-E balancing (aFRR/mFRR) and Netztransparenz Redispatch 2.0 adapters in pilot deployments."
+            "Combining rolling 15-minute SMARD spreads with French Capareseau substation headroom deltas and German MaStR corporate pipeline tracking bridges the gap between power-market analysts and physical grid-origination teams. For desks requiring automated frequency-reserve data, GridCarta also supports optional credential-gated ENTSO-E balancing (aFRR/mFRR) and Netztransparenz Redispatch 2.0 adapters."
           ],
           "links": [
             {
@@ -346,8 +346,8 @@
       "cta": {
         "eyebrow": "15-MIN SPREAD TELEMETRY · FR AND DE-LU",
         "heading": "Pull daily 2h and 4h FR/DE BESS spreads via API or MCP",
-        "copy": "Evaluate the rolling 90-day 15-minute dataset in our V0 sandbox or request pilot access for historical backfills since 2022.",
-        "primary_label": "Request pilot spread feed",
+        "copy": "Evaluate the rolling 90-day 15-minute dataset in our live explorer or request access for historical backfills since 2022.",
+        "primary_label": "Request access",
         "primary_href": "/?from=guide-bess-spreads#pilot-request-box",
         "secondary_label": "Inspect /v1/market/spreads spec",
         "secondary_href": "/api/"
@@ -364,7 +364,7 @@
       "lead": "Seit der Einführung von Redispatch 2.0 (§§ 13 und 13a EnWG) fallen auch Erneuerbare-Energien-Anlagen und Speicher ab 100 kW unter das einheitliche Engpassmanagement. Dieser Leitfaden erklärt Datenquellen (Netztransparenz, SMARD), API-Hürden und den Zusammenhang mit negativen Strompreisen und Großspeichern.",
       "breadcrumb_parent": {
         "label": "Grid Observatory",
-        "href": "/#sandbox"
+        "href": "/#preview"
       },
       "breadcrumb_label": "Redispatch 2.0 Daten",
       "published_date": "2026-12-18",
@@ -412,7 +412,7 @@
               "Datenquelle",
               "Authentifizierung und Format",
               "Inhaltlicher Schwerpunkt",
-              "Status in GridCarta V0"
+              "Status in GridCarta"
             ],
             "rows": [
               [
@@ -425,23 +425,23 @@
                 "Bundesnetzagentur SMARD.de",
                 "Offene unauthentifizierte JSON-Chunks (CC BY 4.0)",
                 "15-Minuten-Day-Ahead-Preise (DE-LU und FR), Last, Wind Onshore/Offshore, Solar",
-                "Aktiv im V0-Archiv für negative Strompreise und tägliche 2h/4h-BESS-Spreads"
+                "Aktiv im Archiv für negative Strompreise und tägliche 2h/4h-BESS-Spreads"
               ],
               [
                 "Bundesnetzagentur MaStR",
                 "Öffentliche Schnittstelle und Bulk-Export (DL-DE-BY-2.0)",
                 "Standorte und Status von Großspeichern >= 1 MW (In Betrieb und In Planung)",
-                "Aktiv im V0-Archiv (strikte Filterung ohne natürliche Personen)"
+                "Aktiv im Archiv (strikte Filterung ohne natürliche Personen)"
               ],
               [
                 "ENTSO-E Transparency Platform",
                 "API-Security-Token (400 Req./Min.), XML-Antworten",
                 "Grenzüberschreitende Flüsse, Regelenergie (aFRR/mFRR), Kraftwerksausfälle",
-                "Optionaler Token-Adapter für Pilot-Deployments"
+                "Optionaler Token-Adapter auf Anfrage"
               ]
             ]
           },
-          "callout": "V0-Transparenzhinweis: Das öffentliche GridCarta-V0-Archiv läuft ausschließlich auf zugangsfreien offenen Quellen (SMARD, MaStR, Caparéseau, ODRÉ). Der Netztransparenz-OAuth2-Adapter für Live-Redispatch-2.0-Daten wird erst aktiviert, wenn im Rahmen eines Piloten eigene Extranet-Credentials hinterlegt werden."
+          "callout": "Transparenzhinweis: Das öffentliche GridCarta-Archiv läuft ausschließlich auf zugangsfreien offenen Quellen (SMARD, MaStR, Caparéseau, ODRÉ). Der Netztransparenz-OAuth2-Adapter für Live-Redispatch-2.0-Daten wird erst aktiviert, wenn eigene Extranet-Credentials hinterlegt werden."
         },
         {
           "heading": "3. Abregelung von Windkraftanlagen und die Rolle von Großspeichern (BESS)",
@@ -488,8 +488,8 @@
           "answer": "Netztransparenz.de bietet unter ds.netztransparenz.de/api/v1/data eine öffentliche Web-API an, die über OAuth 2.0 Client Credentials abgesichert ist. Nach Registrierung im Netztransparenz-Extranet lassen sich Client_ID und Client_Secret erzeugen, um Redispatch-Zeitreihen im CSV-Format automatisiert abzurufen."
         },
         {
-          "question": "Enthält der öffentliche GridCarta-V0-Snapshot bereits Live-Daten von Netztransparenz.de?",
-          "answer": "Nein. Der kostenlose V0-Snapshot nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald im Rahmen eines Piloten Zugangsdaten hinterlegt werden."
+          "question": "Enthält der öffentliche GridCarta-Snapshot bereits Live-Daten von Netztransparenz.de?",
+          "answer": "Nein. Der öffentliche Datensatz nutzt ausschließlich zugangsfreie offene Quellen (SMARD, MaStR, Caparéseau und ODRÉ). Der OAuth2-Konnektor für Netztransparenz Redispatch 2.0 ist als optionaler Adapter implementiert und wird erst aktiviert, sobald eigene Zugangsdaten hinterlegt werden."
         }
       ],
       "related_links": [
@@ -510,10 +510,10 @@
         }
       ],
       "cta": {
-        "eyebrow": "PILOTZUGANG · DEUTSCHE NETZDATEN",
+        "eyebrow": "DATENZUGANG · DEUTSCHE NETZDATEN",
         "heading": "Redispatch-Kontext, MaStR-Pipeline und 15-Min.-Spreads kombinieren",
-        "copy": "Testen Sie das harmonisierte FR+DE-Datenmodell im V0-Sandbox-Snapshot oder fordern Sie Pilot-Zugangsdaten inklusive optionaler Netztransparenz-Anbindung an.",
-        "primary_label": "Pilot-Zugang anfragen",
+        "copy": "Testen Sie das harmonisierte FR+DE-Datenmodell im Live-Datensatz oder fordern Sie Zugangsdaten inklusive optionaler Netztransparenz-Anbindung an.",
+        "primary_label": "Zugang anfragen",
         "primary_href": "/?from=guide-de-redispatch#pilot-request-box",
         "secondary_label": "API-Spezifikation ansehen",
         "secondary_href": "/api/"
@@ -530,7 +530,7 @@
       "lead": "Für Großbatteriespeicher in Deutschland entscheidet nicht mehr die Batterietechnik, sondern die freie Anschlusskapazität am Umspannwerk. Dieser Leitfaden erklärt die deutsche Netzstruktur, das Reifegradverfahren und wie die gefilterte MaStR-Pipeline (>= 1 MW) Engpässe sichtbar macht.",
       "breadcrumb_parent": {
         "label": "Grid Observatory",
-        "href": "/#sandbox"
+        "href": "/#preview"
       },
       "breadcrumb_label": "Umspannwerke und BESS DE",
       "published_date": "2026-12-18",
@@ -577,7 +577,7 @@
             "headers": [
               "Prüfkriterium im BESS-Screening",
               "Verfügbarkeit in Deutschland",
-              "Abbildung in GridCarta V0"
+              "Abbildung in GridCarta"
             ],
             "rows": [
               [
@@ -666,13 +666,13 @@
         }
       ],
       "cta": {
-        "eyebrow": "PILOTZUGANG · DEUTSCHE BESS-PIPELINE",
+        "eyebrow": "DATENZUGANG · DEUTSCHE BESS-PIPELINE",
         "heading": "MaStR-Großspeicher-Deltas und DE-LU-Spreads automatisiert abrufen",
-        "copy": "Prüfen Sie den öffentlichen V0-Datensatz oder fordern Sie Pilot-Zugangsdaten für tägliche MaStR-Statusänderungen und Cross-Border-Analysen an.",
-        "primary_label": "Pilot-Zugang anfragen",
+        "copy": "Prüfen Sie den öffentlichen Datensatz oder fordern Sie Zugangsdaten für tägliche MaStR-Statusänderungen und Cross-Border-Analysen an.",
+        "primary_label": "Zugang anfragen",
         "primary_href": "/?from=guide-de-umspannwerke#pilot-request-box",
-        "secondary_label": "V0-Sandbox öffnen",
-        "secondary_href": "/#sandbox"
+        "secondary_label": "Live-Daten öffnen",
+        "secondary_href": "/#preview"
       }
     },
     {
@@ -686,7 +686,7 @@
       "lead": "En France, la faisabilité d'un projet de stockage batterie (BESS), solaire, éolien ou data center se joue à l'échelle du poste source. Ce guide détaille la lecture de Caparéseau, le calcul de la quote-part S3REnR, le croisement avec le registre ODRÉ et l'intérêt d'un archivage quotidien des deltas.",
       "breadcrumb_parent": {
         "label": "Observatoire réseau",
-        "href": "/#sandbox"
+        "href": "/#preview"
       },
       "breadcrumb_label": "Postes sources et S3REnR",
       "published_date": "2026-12-18",
@@ -767,12 +767,12 @@
             "Deuxièmement, Caparéseau ne détaille pas les installations de stockage déjà raccordées derrière chaque poste. Ce détail figure sur la plateforme Open Data Réseaux Énergies (ODRÉ), dans le Registre national des installations de production et de stockage d'électricité (article L.142-9-1 du Code de l'énergie, Licence Ouverte Etalab v2.0). Troisièmement, les données de localisation précise des ouvrages électriques font l'objet d'ajustements de sécurité publique : tout outil SIG doit documenter explicitement si une coordonnée correspond au poste exact ou au centroïde communal.",
             "GridCarta résout ces trois points en normalisant le code poste source pour joindre Caparéseau et ODRÉ, en conservant un indicateur explicite de précision géographique (coordinates.precision), et en archivant chaque instantané quotidien afin d'émettre des événements structurés (HEADROOM_CHANGE, QUEUE_CHANGE, FILL_RATE_CHANGE, QUOTE_PART_CHANGE et WORKS_UPDATED)."
           ],
-          "callout": "Transparence sur la profondeur historique : Caparéseau ne publie pas d'archive rétrospective officielle. L'historique de deltas GridCarta se construit donc jour après jour à compter du lancement de l'archive V0 ({{days_tracked}} jour(s) archivés au {{snapshot_date}}), tandis que les millésimes ODRÉ et les séries 15 minutes SMARD offrent déjà un recul pluriannuel."
+          "callout": "Transparence sur la profondeur historique : Caparéseau ne publie pas d'archive rétrospective officielle. L'historique de deltas GridCarta se construit donc jour après jour dans une archive immuable, tandis que les millésimes ODRÉ et les séries 15 minutes SMARD offrent déjà un recul pluriannuel."
         },
         {
           "heading": "4. Intégration dans vos workflows SIG, API REST et agents IA",
           "paragraphs": [
-            "Les équipes foncières, les directions développement EnR et les investisseurs BESS peuvent exploiter les données françaises de GridCarta soit dans le bac à sable interactif, soit en téléchargeant le jeu JSON harmonisé, soit via l'API REST OpenAPI 3.1 et le serveur MCP en lecture seule (accès pilote sur demande).",
+            "Les équipes foncières, les directions développement EnR et les investisseurs BESS peuvent exploiter les données françaises de GridCarta dans l'explorateur interactif, en téléchargeant le jeu JSON harmonisé, ou via l'API REST OpenAPI 3.1, le SDK Python et le serveur MCP en lecture seule (accès sur demande).",
             "Chaque fiche poste source embarque sa traçabilité complète (provenance.sources) vers Caparéseau, ODRÉ (Etalab v2.0) et SMARD (CC BY 4.0), sans aucune donnée personnelle. Les indicateurs publiés servent au pré-filtrage territorial et ne se substituent jamais à une Proposition Technique et Financière (PTF) ni à une étude exploratoire officielle de RTE ou d'Enedis."
           ],
           "links": [
@@ -798,7 +798,7 @@
         },
         {
           "question": "Comment connaître l'historique d'évolution de la capacité d'accueil d'un poste source ?",
-          "answer": "Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens à partir du lancement V0 et génère un journal structuré des deltas détectés."
+          "answer": "Le portail public Caparéseau n'affiche que l'état courant et écrase ses exports à chaque mise à jour. Pour suivre les variations de capacité disponible, de file d'attente ou de quote-part dans le temps, GridCarta archive les instantanés quotidiens et génère un journal structuré des deltas détectés."
         },
         {
           "question": "La capacité restante affichée sur Caparéseau vaut-elle garantie de raccordement pour une batterie BESS ou un data center ?",
@@ -823,13 +823,13 @@
         }
       ],
       "cta": {
-        "eyebrow": "ACCÈS PILOTE · POSTES SOURCES FRANCE",
+        "eyebrow": "ACCÈS DONNÉES · POSTES SOURCES FRANCE",
         "heading": "Suivre automatiquement les deltas Caparéseau et S3REnR",
-        "copy": "Explorez les postes sources français dans la démo V0 ou demandez un accès pilote au flux quotidien de deltas Caparéseau, registre ODRÉ et spreads 15 minutes.",
-        "primary_label": "Demander un accès pilote",
+        "copy": "Explorez les postes sources français dans l'explorateur interactif ou demandez l'accès au flux quotidien de deltas Caparéseau, registre ODRÉ et spreads 15 minutes.",
+        "primary_label": "Demander l'accès",
         "primary_href": "/?from=guide-fr-postes-sources#pilot-request-box",
-        "secondary_label": "Explorer la carte V0",
-        "secondary_href": "/#sandbox"
+        "secondary_label": "Explorer les données",
+        "secondary_href": "/#preview"
       }
     }
   ]

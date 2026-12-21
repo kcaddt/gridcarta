@@ -163,7 +163,7 @@
           <a href="#use-cases">Use cases</a>
           <a href="#spreads">Price heatmap</a>
           <a href="#coverage">Coverage</a>
-          <a href="#preview">Live sample</a>
+          <a href="#preview">Live data</a>
         </nav>
         <a class="topbar-contact-link" href="#pilot-request-box">Request access →</a>
       </div>
@@ -183,8 +183,8 @@
               queues, and price spreads across Europe.
             </p>
             <div class="hero-actions">
-              <a class="btn-primary" href="#pilot-request-box">Request pilot access</a>
-              <a class="btn-secondary" href="#use-cases">See use cases</a>
+              <a class="btn-primary" href="#pilot-request-box">Request access</a>
+              <a class="btn-secondary" href="#preview">Explore live data</a>
             </div>
           </div>
 
@@ -371,14 +371,14 @@
                     </div>
                     <button type="button" id="copy-code-btn" class="code-copy-btn">Copy</button>
                   </div>
-                  <pre id="uc3-code-block" class="code-pre"><code># gridcarta Python client (Early access · pilot token)
+                  <pre id="uc3-code-block" class="code-pre"><code># gridcarta Python client
 from gridcarta import GridCarta
 
 gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <div class="code-footnote">
-                    <span id="uc3-code-note">Python SDK &amp; REST API — Early access in pilot</span>
+                    <span id="uc3-code-note">Python SDK, REST API &amp; MCP — Unified FR &amp; DE contract</span>
                     <a class="legal-inline-link" href="/api/">API &amp; Schema docs →</a>
                   </div>
                 </div>
@@ -486,8 +486,8 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
             <div class="section-header-copy">
               <h2 id="coverage-heading" class="section-heading">Find grid signals others miss</h2>
               <p class="section-sub">
-                Every substation, utility battery, and 15-minute price across France and Germany —
-                archived daily since December 18, 2026 so history compounds automatically.
+                Every substation, utility battery, and 15-minute wholesale interval across France
+                and Germany — updated automatically and preserved in an immutable archive.
               </p>
             </div>
             <span class="section-meta-mono">Updated daily · 06:15 UTC</span>
@@ -510,12 +510,10 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
               <div class="coverage-detail" id="cov-smard-detail">SMARD FR &amp; DE · 2022–2026</div>
             </div>
             <div class="coverage-stat">
-              <div class="coverage-num" id="cov-depth">
-                4 days <span class="coverage-num-sub">/ 17 diffs</span>
-              </div>
-              <div class="coverage-label">Immutable snapshot depth</div>
-              <div class="coverage-detail" id="cov-depth-detail">
-                26 archived files · live since Dec 18
+              <div class="coverage-num" id="cov-headroom">25.9 GW</div>
+              <div class="coverage-label">French free grid headroom</div>
+              <div class="coverage-detail" id="cov-headroom-detail">
+                37.7 GW active connection queue
               </div>
             </div>
           </div>
@@ -527,7 +525,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <th>Registry / Feed</th>
                   <th>Market</th>
                   <th class="col-right">Volume in DB</th>
-                  <th>Historical depth</th>
+                  <th>Coverage &amp; Tracking</th>
                   <th class="col-right">Cadence</th>
                 </tr>
               </thead>
@@ -536,21 +534,21 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <td class="cell-primary">Caparéseau S3REnR</td>
                   <td>France</td>
                   <td class="col-right cell-primary">3,116 substations</td>
-                  <td>Daily snapshots since Dec 18, 2026 (growing daily)</td>
+                  <td>National S3REnR headroom, queues &amp; daily state diffs</td>
                   <td class="col-right cell-mono">Daily</td>
                 </tr>
                 <tr>
                   <td class="cell-primary">ODRÉ Storage Registry</td>
                   <td>France</td>
                   <td class="col-right cell-primary">748 storage assets</td>
-                  <td>2017–2025 annual backfill + weekly snapshots</td>
+                  <td>2017–2025 annual archive + 1:1 substation linkage</td>
                   <td class="col-right cell-mono">Weekly</td>
                 </tr>
                 <tr>
                   <td class="cell-primary">MaStR Utility BESS (≥1 MW)</td>
                   <td>Germany</td>
                   <td class="col-right cell-primary">1,350 corporate units (18.9 GW)</td>
-                  <td>Weekly diffs since Dec 18, 2026 (17 transitions logged)</td>
+                  <td>Operating &amp; planned fleet diffs (corporate only, 0 PII)</td>
                   <td class="col-right cell-mono">Weekly</td>
                 </tr>
                 <tr>
@@ -566,7 +564,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
-      <!-- BAND 5 · SINGLE CLEAN LIVE V0 SAMPLE EXPLORER (ISOLATED FROM SEARCH SNIPPETS) -->
+      <!-- BAND 5 · LIVE FRANCE & GERMANY DATA EXPLORER (ISOLATED FROM SEARCH SNIPPETS) -->
       <section
         id="preview"
         class="editorial-band editorial-band-subtle"
@@ -576,9 +574,16 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
           <div class="sandbox-shell" data-nosnippet>
             <div class="section-header">
               <div class="section-header-copy">
-                <h2 id="preview-heading" class="section-heading">Inspect the live V0 sample</h2>
+                <h2 id="preview-heading" class="section-heading">
+                  Explore live France and Germany records
+                </h2>
+                <p class="section-sub">
+                  Filter 200 representative French substations and German utility battery districts,
+                  inspect full grid metrics and official source links, or export straight to CSV
+                  and JSON.
+                </p>
               </div>
-              <div class="zone-switch" role="tablist" aria-label="Sample view">
+              <div class="zone-switch" role="tablist" aria-label="Dataset view">
                 <button
                   type="button"
                   role="tab"
@@ -586,7 +591,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   data-sample-tab="nodes"
                   class="underline-tab is-active"
                 >
-                  FR &amp; DE Nodes (200)
+                  Substations &amp; BESS Hubs (200)
                 </button>
                 <button
                   type="button"
@@ -595,7 +600,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   data-sample-tab="diffs"
                   class="underline-tab"
                 >
-                  Dec 20 Registry Diffs (17)
+                  Recent Queue Changes
                 </button>
               </div>
             </div>
@@ -618,14 +623,14 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   />
                 </div>
                 <div class="sample-actions">
-                  <span id="sample-result-count" class="section-meta-mono">200 nodes</span>
+                  <span id="sample-result-count" class="section-meta-mono">200 records</span>
                   <button type="button" id="export-csv-btn" class="btn-secondary btn-sm">
                     Export CSV
                   </button>
                   <a
                     class="btn-secondary btn-sm"
                     href="./data/sample_grid_v0.json"
-                    download="gridcarta_sample_v0.json"
+                    download="gridcarta_sample.json"
                   >
                     Raw JSON
                   </a>
@@ -637,32 +642,33 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <table class="clean-table">
                     <thead>
                       <tr>
-                        <th>Node / District</th>
-                        <th>Zone</th>
+                        <th>Substation / District</th>
+                        <th>Region</th>
                         <th>Status</th>
-                        <th class="col-right">MW</th>
-                        <th class="col-right">90d 2h Spread</th>
+                        <th class="col-right">Capacity</th>
+                        <th class="col-right">2h Spread</th>
                       </tr>
                     </thead>
                     <tbody id="sample-nodes-tbody"></tbody>
                   </table>
                 </div>
 
-                <aside id="node-inspector" class="node-inspector" aria-label="Selected node detail">
+                <aside id="node-inspector" class="node-inspector" aria-label="Selected record detail">
                   <div class="inspector-head">
                     <div class="inspector-status">
-                      <span class="sig-ok">Loading live sample</span>
+                      <span class="sig-ok">Loading live data</span>
                     </div>
-                    <h3 class="inspector-title">Select a node</h3>
+                    <h3 class="inspector-title">Select a substation or district</h3>
                     <div class="inspector-sub">
-                      Click any substation or BESS district row to inspect metrics and provenance.
+                      Click any row to inspect hosting capacity, battery pipeline, spreads, and
+                      upstream source links.
                     </div>
                   </div>
                 </aside>
               </div>
             </div>
 
-            <!-- Tab 2: Observed Dec 20 Registry Diffs -->
+            <!-- Tab 2: Recent Registry Changes -->
             <div id="sample-pane-diffs" hidden>
               <div class="usecase-output">
                 <table class="clean-table">
@@ -683,15 +689,14 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
-      <!-- BAND 6 · QUIET DIRECT PILOT REQUEST -->
+      <!-- BAND 6 · DIRECT ACCESS REQUEST -->
       <section id="pilot-request-box" class="editorial-band" aria-labelledby="pilot-heading">
         <div class="container pilot-grid">
           <div>
-            <h2 id="pilot-heading" class="section-heading">Request 60-day V0 dataset access</h2>
+            <h2 id="pilot-heading" class="section-heading">Request access</h2>
             <p class="section-sub">
-              Receive the full FR and DE snapshot archive, weekly registry change digest, and early
-              access to our REST API, Python SDK, and MCP server. Corporate infrastructure data
-              only — zero personal PII.
+              Access the full France and Germany dataset, daily registry change feed, REST API,
+              Python SDK, and MCP server. Corporate infrastructure data only — zero personal PII.
             </p>
           </div>
 
@@ -785,7 +790,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
 
             <div class="request-actions">
               <button type="submit" id="send-request-btn" class="btn-primary">
-                Request pilot access
+                Request access
               </button>
               <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
             </div>
