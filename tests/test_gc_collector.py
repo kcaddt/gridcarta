@@ -14,11 +14,13 @@ from gridcarta_v0 import (
     LICENSE_CC_BY_4_0,
     LICENSE_DL_DE_BY_2_0,
     LICENSE_ETALAB_V2,
+    LICENSE_NESO_OPEN_DATA,
     UpstreamFetchError,
 )
 from gridcarta_v0.collector import CollectorFetchers, main, run_collector
 from gridcarta_v0.sources.capareseau import CapareseauSnapshot, CapareseauSubstation
 from gridcarta_v0.sources.mastr import MastrSnapshot, MastrStorageUnit
+from gridcarta_v0.sources.neso_gb import NesoGbSnapshot, NesoProjectRecord
 from gridcarta_v0.sources.odre import OdreRaccordementRecord, OdreStorageAsset, OdreStorageBundle
 from gridcarta_v0.sources.optional_feeds import OptionalFeedResult
 from gridcarta_v0.sources.smard import SmardMode, SmardSeriesResult
@@ -261,6 +263,48 @@ def _make_odre_bundle(mode: str = "daily") -> OdreStorageBundle:
     )
 
 
+def _make_neso_gb_snapshot(
+    *,
+    effective_date: str = "2029-10-31",
+    gate: str = "1",
+    customer_name: str = "AGS Storage Limited",
+) -> NesoGbSnapshot:
+    rec = NesoProjectRecord(
+        record_key="TEC:PRO-002752-1",
+        register="TEC",
+        project_id="a0l8e0000010wexAAA",
+        project_number="PRO-002752-1",
+        project_name="AGS Calderside BESS",
+        customer_name=customer_name,
+        connection_site="Wishaw 275kV",
+        stage="1",
+        mw_connected=0.0,
+        mw_delta=300.0,
+        cumulative_total_mw=300.0,
+        mw_effective_from=effective_date,
+        project_status="Scoping",
+        agreement_type="Bilateral",
+        host_to="SPT",
+        plant_type="Energy Storage System",
+        gate=gate,
+        is_bess=True,
+    )
+    return NesoGbSnapshot(
+        fetched_at_utc="2026-12-18T06:15:30Z",
+        tec_csv_url="https://api.neso.energy/download/tec.csv",
+        embedded_csv_url="https://api.neso.energy/download/embedded.csv",
+        tec_last_modified="2026-12-18T18:10:11Z",
+        embedded_last_modified="2026-12-18T19:45:46Z",
+        raw_tec_csv_bytes=b"Project Name,Customer Name\nAGS Calderside BESS,AGS Storage Limited\n",
+        raw_embedded_csv_bytes=b"Project Name,Customer Name\n",
+        tec_row_count=1,
+        embedded_row_count=0,
+        bess_row_count=1,
+        records_by_key={"TEC:PRO-002752-1": rec},
+        provenance={"source_id": "neso_gb_tec_embedded", "license": LICENSE_NESO_OPEN_DATA},
+    )
+
+
 def _make_optional_skipped(*, env: Any = None) -> dict[str, OptionalFeedResult]:
     del env
     return {
@@ -320,6 +364,7 @@ class TestCollectorModesAndDeltas:
         f_t0 = CollectorFetchers(
             capareseau=lambda: _make_capareseau_snapshot(info_na_mw=40.0),
             smard=fake_smard,
+            neso_gb=lambda: _make_neso_gb_snapshot(effective_date="2029-10-31", gate="1"),
             optional_feeds=_make_optional_skipped,
         )
         m0, code0 = run_collector(mode="daily", sink=sink, run_date="2026-12-17", fetchers=f_t0)
@@ -327,8 +372,11 @@ class TestCollectorModesAndDeltas:
         assert m0["overall_status"] == "OK"
         assert m0["sources"]["capareseau"]["previous_snapshot_date"] is None
         assert m0["sources"]["capareseau"]["delta_events_count"] == 0
+        assert m0["sources"]["neso_gb"]["record_count"] == 1
+        assert m0["sources"]["neso_gb"]["delta_events_count"] == 0
         assert m0["sources"]["entsoe_afrr"]["status"] == "SKIPPED_NO_CREDENTIALS"
         assert sink.list_keys("silver/deltas/capareseau/") == []
+        assert sink.list_keys("silver/deltas/neso_gb/") == []
 
         # Verify SHA-256 of raw CSV artifact matches persisted decompressed bytes
         csv_art = m0["sources"]["capareseau"]["artifacts"][1]
@@ -336,10 +384,11 @@ class TestCollectorModesAndDeltas:
         persisted_csv = sink.read_gzip_bytes(csv_art["key"])
         assert csv_art["sha256"] == hashlib.sha256(persisted_csv).hexdigest()
 
-        # Day 1 (t1): headroom drops 40 -> 25 MW + optional feed OK
+        # Day 1 (t1): headroom drops 40 -> 25 MW + NESO connection date shifts + optional feed OK
         f_t1 = CollectorFetchers(
             capareseau=lambda: _make_capareseau_snapshot(info_na_mw=25.0),
             smard=fake_smard,
+            neso_gb=lambda: _make_neso_gb_snapshot(effective_date="2030-10-31", gate="2"),
             optional_feeds=_make_optional_ok,
         )
         m1, code1 = run_collector(mode="daily", sink=sink, run_date="2026-12-18", fetchers=f_t1)
@@ -347,6 +396,8 @@ class TestCollectorModesAndDeltas:
         assert smard_modes_seen == ["daily", "daily"]
         assert m1["sources"]["capareseau"]["previous_snapshot_date"] == "2026-12-17"
         assert m1["sources"]["capareseau"]["delta_events_count"] >= 1
+        assert m1["sources"]["neso_gb"]["previous_snapshot_date"] == "2026-12-17"
+        assert m1["sources"]["neso_gb"]["delta_events_count"] == 2
         assert m1["sources"]["netztransparenz_redispatch"]["status"] == "OK"
         assert (
             "bronze/optional/netztransparenz_redispatch/dt=2026-12-18/feed.json.gz"
@@ -356,6 +407,14 @@ class TestCollectorModesAndDeltas:
         delta_raw = sink.read_gzip_bytes("silver/deltas/capareseau/dt=2026-12-18.jsonl.gz")
         events = [json.loads(line) for line in delta_raw.decode("utf-8").splitlines() if line]
         assert any(e["event_type"] == "HEADROOM_CHANGE" and e["delta"] == -15.0 for e in events)
+        neso_delta_raw = sink.read_gzip_bytes("silver/deltas/neso_gb/dt=2026-12-18.jsonl.gz")
+        neso_events = [
+            json.loads(line) for line in neso_delta_raw.decode("utf-8").splitlines() if line
+        ]
+        assert {e["event_type"] for e in neso_events} == {
+            "CONNECTION_DATE_SHIFT",
+            "GATE_TRANSITION",
+        }
         assert "bronze/_manifests/dt=2026-12-18_daily.json" in sink.list_keys("bronze/_manifests/")
 
     def test_weekly_t0_to_t1_writes_mastr_deltas_and_blocks_pii(self, tmp_path: Path) -> None:
@@ -449,6 +508,7 @@ class TestCollectorModesAndDeltas:
             smard=fake_smard,
             odre=fake_odre,
             mastr=fake_mastr,
+            neso_gb=lambda: _make_neso_gb_snapshot(),
             optional_feeds=_make_optional_skipped,
         )
 
@@ -494,6 +554,7 @@ class TestCollectorModesAndDeltas:
             fetchers=CollectorFetchers(
                 capareseau=fail_capareseau,
                 smard=lambda *, mode="daily", start_year=2022: _make_smard_bundle(mode),
+                neso_gb=lambda: _make_neso_gb_snapshot(),
                 optional_feeds=_make_optional_skipped,
             ),
         )
@@ -523,6 +584,7 @@ class TestCollectorModesAndDeltas:
             fetchers=CollectorFetchers(
                 capareseau=lambda: _make_capareseau_snapshot(),
                 smard=lambda *, mode="daily", start_year=2022: _make_smard_bundle(mode),
+                neso_gb=lambda: _make_neso_gb_snapshot(),
                 optional_feeds=fail_optional,
             ),
         )
@@ -541,6 +603,7 @@ class TestCollectorModesAndDeltas:
                 fetchers=CollectorFetchers(
                     capareseau=lambda: _make_capareseau_snapshot(),
                     smard=lambda *, mode="daily", start_year=2022: _make_smard_bundle(mode),
+                    neso_gb=lambda: _make_neso_gb_snapshot(),
                     optional_feeds=_make_optional_skipped,
                 ),
                 env={"GRIDCARTA_GCS_BUCKET": "gridcarta-lakehouse-marble-fund"},

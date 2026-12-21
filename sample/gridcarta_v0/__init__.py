@@ -10,6 +10,7 @@ LICENSE_CC_BY_4_0: Final[str] = "CC BY 4.0"
 LICENSE_DL_DE_BY_2_0: Final[str] = "DL-DE-BY-2.0"
 LICENSE_ETALAB_V2: Final[str] = "Etalab v2.0"
 LICENSE_CAPARESEAU_PUBLIC_REUSE: Final[str] = "Capareseau Public Reuse"
+LICENSE_NESO_OPEN_DATA: Final[str] = "NESO Open Data Licence"
 
 ALLOWED_LICENSES: Final[frozenset[str]] = frozenset(
     {
@@ -17,6 +18,7 @@ ALLOWED_LICENSES: Final[frozenset[str]] = frozenset(
         LICENSE_DL_DE_BY_2_0,
         LICENSE_ETALAB_V2,
         LICENSE_CAPARESEAU_PUBLIC_REUSE,
+        LICENSE_NESO_OPEN_DATA,
     }
 )
 
@@ -105,6 +107,7 @@ __all__ = [
     "LICENSE_CC_BY_4_0",
     "LICENSE_DL_DE_BY_2_0",
     "LICENSE_ETALAB_V2",
+    "LICENSE_NESO_OPEN_DATA",
     "PiiLeakError",
     "SchemaValidationError",
     "UpstreamFetchError",

@@ -8,7 +8,7 @@
 FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="gridcarta-collector" \
-      org.opencontainers.image.description="GridCarta V0 EU grid telemetry & hosting-capacity archiver (FR + DE)" \
+      org.opencontainers.image.description="GridCarta V0 EU grid telemetry & hosting-capacity archiver (FR + DE + GB)" \
       org.opencontainers.image.source="https://github.com/daas-labs/niches/02-gridcarta-grid"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

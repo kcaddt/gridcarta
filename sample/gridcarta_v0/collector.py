@@ -28,6 +28,7 @@ from . import (
     LICENSE_CC_BY_4_0,
     LICENSE_DL_DE_BY_2_0,
     LICENSE_ETALAB_V2,
+    LICENSE_NESO_OPEN_DATA,
     GridCartaError,
 )
 from .sources.capareseau import (
@@ -39,6 +40,11 @@ from .sources.mastr import (
     MastrSnapshot,
     diff_mastr_snapshots,
     fetch_mastr_storage_snapshot,
+)
+from .sources.neso_gb import (
+    NesoGbSnapshot,
+    diff_neso_snapshots,
+    fetch_neso_gb_snapshot,
 )
 from .sources.odre import OdreStorageBundle, fetch_odre_storage_registry
 from .sources.optional_feeds import OptionalFeedResult, fetch_all_optional_feeds
@@ -66,6 +72,7 @@ class CollectorFetchers:
     smard: Callable[..., dict[int, SmardSeriesResult]] = fetch_smard_bundle
     odre: Callable[..., OdreStorageBundle] = fetch_odre_storage_registry
     mastr: Callable[..., MastrSnapshot] = fetch_mastr_storage_snapshot
+    neso_gb: Callable[..., NesoGbSnapshot] = fetch_neso_gb_snapshot
     optional_feeds: Callable[..., dict[str, OptionalFeedResult]] = fetch_all_optional_feeds
 
 
@@ -376,6 +383,96 @@ def _collect_mastr(
     }
 
 
+def _collect_neso_gb(
+    sink: ArchiveSink,
+    *,
+    run_date: str,
+    dry_run: bool,
+    fetchers: CollectorFetchers,
+) -> dict[str, Any]:
+    """Fetch GB NESO TEC + Embedded Registers, enforce zero-PII gate, and diff snapshots."""
+    snapshot = fetchers.neso_gb()
+    records_serialized = {
+        key: rec.to_dict() for key, rec in sorted(snapshot.records_by_key.items())
+    }
+    payload: dict[str, Any] = {
+        "date": run_date,
+        "fetched_at_utc": snapshot.fetched_at_utc,
+        "tec_csv_url": snapshot.tec_csv_url,
+        "embedded_csv_url": snapshot.embedded_csv_url,
+        "tec_last_modified": snapshot.tec_last_modified,
+        "embedded_last_modified": snapshot.embedded_last_modified,
+        "tec_row_count": snapshot.tec_row_count,
+        "embedded_row_count": snapshot.embedded_row_count,
+        "bess_row_count": snapshot.bess_row_count,
+        "record_count": len(records_serialized),
+        "provenance": snapshot.provenance,
+        "records_by_key": records_serialized,
+    }
+    # Hard zero-PII enforcement before any GB NESO record is persisted to bronze storage.
+    assert_zero_pii(payload)
+
+    snapshot_key = f"bronze/neso_gb/dt={run_date}/snapshot.json.gz"
+    tec_csv_key = f"bronze/neso_gb/dt={run_date}/tec_register.csv.gz"
+    emb_csv_key = f"bronze/neso_gb/dt={run_date}/embedded_register.csv.gz"
+
+    artifacts = [
+        _persist_gzip_artifact(
+            sink, key=snapshot_key, raw_bytes=_canonical_json_bytes(payload), dry_run=dry_run
+        ),
+        _persist_gzip_artifact(
+            sink, key=tec_csv_key, raw_bytes=snapshot.raw_tec_csv_bytes, dry_run=dry_run
+        ),
+        _persist_gzip_artifact(
+            sink, key=emb_csv_key, raw_bytes=snapshot.raw_embedded_csv_bytes, dry_run=dry_run
+        ),
+    ]
+
+    prev_key = sink.find_latest_key_before("bronze/neso_gb/", f"bronze/neso_gb/dt={run_date}/")
+    prev_date: str | None = None
+    delta_events_count = 0
+
+    if prev_key is not None:
+        prev_date = _extract_dt_partition(prev_key)
+        if prev_date is not None:
+            prev_snapshot_key = f"bronze/neso_gb/dt={prev_date}/snapshot.json.gz"
+            prev_raw = sink.read_gzip_bytes(prev_snapshot_key)
+            prev_payload = json.loads(prev_raw.decode("utf-8"))
+            prev_by_key = prev_payload.get("records_by_key", {})
+            if isinstance(prev_by_key, Mapping):
+                events = diff_neso_snapshots(
+                    prev_by_key,
+                    snapshot.records_by_key,
+                    prev_date=prev_date,
+                    curr_date=run_date,
+                )
+                delta_events_count = len(events)
+                if events:
+                    delta_key = f"silver/deltas/neso_gb/dt={run_date}.jsonl.gz"
+                    artifacts.append(
+                        _persist_gzip_artifact(
+                            sink,
+                            key=delta_key,
+                            raw_bytes=_jsonl_bytes(events),
+                            dry_run=dry_run,
+                        )
+                    )
+
+    return {
+        "status": "OK",
+        "required": True,
+        "record_count": len(records_serialized),
+        "tec_row_count": snapshot.tec_row_count,
+        "embedded_row_count": snapshot.embedded_row_count,
+        "bess_row_count": snapshot.bess_row_count,
+        "license": LICENSE_NESO_OPEN_DATA,
+        "fetched_at_utc": snapshot.fetched_at_utc,
+        "previous_snapshot_date": prev_date,
+        "delta_events_count": delta_events_count,
+        "artifacts": artifacts,
+    }
+
+
 def _collect_optional_feeds(
     sink: ArchiveSink,
     *,
@@ -486,6 +583,13 @@ def run_collector(
             "capareseau",
             LICENSE_CAPARESEAU_PUBLIC_REUSE,
             lambda: _collect_capareseau(
+                sink, run_date=resolved_date, dry_run=dry_run, fetchers=active_fetchers
+            ),
+        )
+        _run_required(
+            "neso_gb",
+            LICENSE_NESO_OPEN_DATA,
+            lambda: _collect_neso_gb(
                 sink, run_date=resolved_date, dry_run=dry_run, fetchers=active_fetchers
             ),
         )
