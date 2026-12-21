@@ -2101,6 +2101,14 @@ main {
 
 /* === Responsive Breakpoints === */
 @media (max-width: 1023px) {
+  .hero-band {
+    background: radial-gradient(
+      ellipse 80% 52% at 50% 72%,
+      rgba(28, 62, 112, 0.36) 0%,
+      rgba(7, 17, 31, 0) 74%
+    );
+  }
+
   .hero-grid,
   .usecase-row,
   .heatmap-shell,
@@ -2109,6 +2117,19 @@ main {
   .seo-top-band {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .hero-copy {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .heatmap-aside,
