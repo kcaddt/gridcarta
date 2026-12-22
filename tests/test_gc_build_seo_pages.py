@@ -628,14 +628,14 @@ def test_flagship_study_has_two_svg_charts_article_dataset_jsonld_and_csv_links(
 
 
 def test_internal_hrefs_across_all_generated_pages_resolve_to_real_targets() -> None:
-    """Every internal href across all 30 generated SEO pages resolves to a valid sandbox path."""
+    """Every internal href across all 31 generated SEO pages resolves to a valid sandbox path."""
     for page_path in _discover_generated_html(SANDBOX_DIR):
         html_doc = page_path.read_text(encoding="utf-8")
         for href in set(_HREF_RE.findall(html_doc)):
             if href == "/":
                 continue
             rel = href.lstrip("/")
-            if rel in {"privacy", "sources"}:
+            if rel in {"privacy", "sources", "request-api-key"}:
                 assert (SANDBOX_DIR / f"{rel}.html").is_file(), f"Missing target for {href}"
             elif href.endswith("/"):
                 assert (SANDBOX_DIR / rel / "index.html").is_file(), (
@@ -643,6 +643,16 @@ def test_internal_hrefs_across_all_generated_pages_resolve_to_real_targets() -> 
                 )
             else:
                 assert (SANDBOX_DIR / rel).is_file(), f"Broken file link {href} in {page_path}"
+
+
+def test_developer_api_and_mcp_pages_link_to_request_api_key_form() -> None:
+    """Both /api/ and /mcp/ route their primary developer CTA to /request-api-key."""
+    api_html = (SANDBOX_DIR / "api/index.html").read_text(encoding="utf-8")
+    mcp_html = (SANDBOX_DIR / "mcp/index.html").read_text(encoding="utf-8")
+    assert 'href="/request-api-key?interface=rest&amp;from=api"' in api_html
+    assert ">Request API key<" in api_html
+    assert 'href="/request-api-key?interface=mcp&amp;from=mcp"' in mcp_html
+    assert ">Request API key<" in mcp_html
 
 
 def test_tidy_opendata_csvs_obey_strict_hygiene_and_numeric_negative_prices() -> None:

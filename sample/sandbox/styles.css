@@ -750,7 +750,15 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
+}
+
+.code-footnote-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
 
 /* === BAND 3 · 12x24h WHOLESALE PRICE HEATMAP (GRIDSTATUS-INSPIRED) === */
@@ -1203,7 +1211,8 @@ main {
 }
 
 .text-input,
-.select-input {
+.select-input,
+.textarea-input {
   width: 100%;
   height: 38px;
   padding: 0 11px;
@@ -1215,14 +1224,183 @@ main {
   font-size: 13px;
 }
 
-.text-input::placeholder {
+.textarea-input {
+  height: auto;
+  min-height: 82px;
+  padding: 9px 11px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.text-input::placeholder,
+.textarea-input::placeholder {
   color: var(--ink-muted);
 }
 
 .text-input:focus,
-.select-input:focus {
+.select-input:focus,
+.textarea-input:focus {
   outline: none;
   border-color: var(--accent-blue-soft);
+}
+
+/* === DEVELOPER API KEY REQUEST PAGE === */
+.dev-request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.dev-spec-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.dev-tier-card {
+  padding: 16px 18px;
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.dev-tier-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.dev-tier-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.dev-tier-list li {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.dev-tier-list li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.dev-tier-key {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dev-tier-val {
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.dev-contract-note {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.dev-form-panel {
+  padding: 24px 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  min-width: 0;
+}
+
+.dev-form-panel .text-input,
+.dev-form-panel .select-input,
+.dev-form-panel .textarea-input {
+  background: var(--bg-canvas);
+}
+
+.dev-form-head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.dev-form-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.dev-form-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.dev-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dev-fieldset legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.dev-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dev-check-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  background: var(--bg-canvas);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.dev-check-option:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.dev-check-option input[type="checkbox"] {
+  accent-color: var(--accent-blue);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.form-footnote {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 .request-actions {
@@ -2249,6 +2427,7 @@ main {
   .heatmap-shell,
   .sample-split,
   .pilot-grid,
+  .dev-request-grid,
   .seo-top-band {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -2322,8 +2501,18 @@ main {
     padding: 44px 0;
   }
 
-  .field-row {
+  .field-row,
+  .dev-check-grid {
     grid-template-columns: 1fr;
+  }
+
+  .dev-form-panel {
+    padding: 18px 16px;
+  }
+
+  .dev-tier-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .text-input,

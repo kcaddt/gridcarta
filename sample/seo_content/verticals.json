@@ -730,10 +730,10 @@
       ],
       "cta": {
         "eyebrow": "DEVELOPERS · REST API",
-        "heading": "Request API credentials",
-        "copy": "Tell us your target countries, endpoints, and refresh requirements to arrange API access and Parquet delivery.",
-        "primary_label": "Request access",
-        "primary_href": "/?from=api#pilot-request-box",
+        "heading": "Request an API key",
+        "copy": "Start on the freemium tier (250 req/month on the 200-site sample) or unlock full FR/DE registries, daily diffs, and Parquet delivery on the same key.",
+        "primary_label": "Request API key",
+        "primary_href": "/request-api-key?interface=rest&from=api",
         "secondary_label": "Explore the MCP tool manifest",
         "secondary_href": "/mcp/"
       }
@@ -878,9 +878,9 @@
       "cta": {
         "eyebrow": "DEVELOPERS · MODEL CONTEXT PROTOCOL",
         "heading": "Connect GridCarta MCP to your siting or research agent",
-        "copy": "Share your target AI client (Claude, Cursor, or internal agent framework) and FR/DE workflow to request MCP credentials.",
-        "primary_label": "Request access",
-        "primary_href": "/?from=mcp#pilot-request-box",
+        "copy": "Request one API key for REST, Python SDK, and hosted MCP access across Claude, Cursor, or internal agent frameworks.",
+        "primary_label": "Request API key",
+        "primary_href": "/request-api-key?interface=mcp&from=mcp",
         "secondary_label": "Inspect the REST API contract",
         "secondary_href": "/api/"
       }

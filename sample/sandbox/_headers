@@ -39,6 +39,12 @@
 /sources.html
   Cache-Control: public, max-age=3600, must-revalidate
 
+/request-api-key
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/request-api-key.html
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /404.html
   Cache-Control: public, max-age=3600, must-revalidate
 

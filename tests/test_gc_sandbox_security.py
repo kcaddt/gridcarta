@@ -26,6 +26,8 @@ REDIRECTS_FILE = SANDBOX_DIR / "_redirects"
 ASSETS_IGNORE = SANDBOX_DIR / ".assetsignore"
 PRIVACY_HTML = SANDBOX_DIR / "privacy.html"
 SOURCES_HTML = SANDBOX_DIR / "sources.html"
+REQUEST_API_KEY_HTML = SANDBOX_DIR / "request-api-key.html"
+API_KEY_JS = SANDBOX_DIR / "api-key.js"
 NOT_FOUND_HTML = SANDBOX_DIR / "404.html"
 FAVICON_SVG = SANDBOX_DIR / "favicon.svg"
 ROBOTS_TXT = SANDBOX_DIR / "robots.txt"
@@ -165,6 +167,8 @@ def test_required_sandbox_files_and_wrangler_config_exist() -> None:
         ASSETS_IGNORE,
         PRIVACY_HTML,
         SOURCES_HTML,
+        REQUEST_API_KEY_HTML,
+        API_KEY_JS,
         NOT_FOUND_HTML,
         FAVICON_SVG,
         ROBOTS_TXT,
@@ -253,10 +257,15 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
     assert "60-day" not in visible_home, "Visible '60-day' mention forbidden in index.html"
     assert not re.search(r"\bv0\b", visible_home), "Visible 'V0' mention forbidden in index.html"
 
-    # Heatmap lives exclusively in the 2026 study; homepage exposes Free API Key vs Full Access
+    # Heatmap lives exclusively in the 2026 study; homepage exposes single-key Freemium vs Full
     assert 'id="spreads"' not in html, "Homepage must not embed the 12x24h heatmap section"
     assert 'id="heatmap-svg"' not in html, "Homepage must not embed #heatmap-svg"
-    assert 'id="access"' in html, "Homepage must expose the Free tier vs Full access section"
+    assert 'id="access"' in html, "Homepage must expose the API access tiers section"
+    assert "Free API key or full archive access" not in html
+    assert "API access tiers" in html
+    assert "Freemium tier" in html
+    assert 'href="/request-api-key?from=home-access"' in html
+    assert 'href="/request-api-key?from=home-uc3"' in html
 
     # Cross-language footer links must explicitly announce German/French destinations
     assert 'href="/de/redispatch/" hreflang="de"' in html
@@ -321,6 +330,8 @@ def test_cloudflare_headers_enforce_global_security_single_csp_and_font_cache() 
         "/privacy.html",
         "/sources",
         "/sources.html",
+        "/request-api-key",
+        "/request-api-key.html",
         "/404.html",
         "/data/*",
     ):
@@ -370,6 +381,78 @@ def test_app_js_is_safe_cookieless_and_passes_node_syntax_check() -> None:
         check=False,
     )
     assert proc.returncode == 0, f"node --check failed on app.js: {proc.stderr}"
+
+
+def test_request_api_key_page_and_script_enforce_csp_noindex_and_security() -> None:
+    """request-api-key.html and api-key.js enforce strict CSP, noindex, zero PII, and safe DOM."""
+    html = REQUEST_API_KEY_HTML.read_text(encoding="utf-8")
+    csp = _extract_meta_csp(html, REQUEST_API_KEY_HTML)
+
+    for required_directive in (
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self'",
+        "font-src 'self'",
+    ):
+        assert required_directive in csp
+    assert "unsafe-inline" not in csp
+    assert "unsafe-eval" not in csp
+    assert "frame-ancestors" not in csp
+    assert "frame-ancestors" not in html
+
+    csp_hosts = set(re.findall(r"https://([^/\s;'\"]+)", csp))
+    assert csp_hosts == _EXPECTED_ROOT_CSP_HOSTS, (
+        f"Unexpected remote hosts in request-api-key.html CSP: {sorted(csp_hosts)}"
+    )
+
+    assert '<meta name="robots" content="noindex, follow" />' in html
+    assert '<link rel="canonical" href="https://gridcarta.com/request-api-key" />' in html
+    assert html.count("<h1") == 1
+    assert not _INLINE_HANDLER_RE.search(html)
+    assert not _INLINE_STYLE_RE.search(html)
+    assert _EMAIL_RE.findall(html) == []
+    assert "varacca" not in html.lower()
+    assert "lucien" not in html.lower()
+
+    for heading_html in re.findall(
+        r"<h[123]\b[^>]*>(.*?)</h[123]>", html, flags=re.DOTALL | re.IGNORECASE
+    ):
+        clean_heading = " ".join(_HTML_TAG_RE.sub(" ", heading_html).split())
+        assert not clean_heading.endswith("."), (
+            f"Trailing period forbidden in heading: {clean_heading!r}"
+        )
+
+    visible = _extract_visible_body_text(html).lower()
+    assert not re.search(r"\bpilot(?:e|en|zugang)?\b", visible)
+    assert "60-day" not in visible
+    assert not re.search(r"\bv0\b", visible)
+    assert "freemium" in visible
+    assert 'id="api-key-form"' in html
+    assert 'name="botcheck"' in html
+    assert '<script type="module" src="/api-key.js"></script>' in html
+
+    js = API_KEY_JS.read_text(encoding="utf-8")
+    executable_js = _strip_js_comments(js)
+    for sink in _FORBIDDEN_DOM_SINKS:
+        assert sink not in js, f"Forbidden DOM/execution sink found in api-key.js: {sink}"
+    for storage_api in _FORBIDDEN_STORAGE_APIS:
+        assert storage_api not in executable_js, (
+            f"Forbidden persistent storage API in api-key.js: {storage_api}"
+        )
+    assert "api.web3forms.com/submit" in js
+    assert "WEB3FORMS_ACCESS_KEY" in js
+    assert "varacca" not in js.lower()
+    assert "lucien" not in js.lower()
+
+    node_bin = _find_node_binary()
+    assert node_bin is not None, "node binary required to run syntax check on api-key.js"
+    proc = subprocess.run(
+        [node_bin, "--check", str(API_KEY_JS)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"node --check failed on api-key.js: {proc.stderr}"
 
 
 def test_styles_css_fonts_favicon_and_social_png_assets() -> None:
@@ -536,6 +619,7 @@ def test_robots_sitemap_and_llms_discovery_contracts() -> None:
     assert "<loc>https://gridcarta.com/privacy</loc>" in sitemap_text
     assert "<loc>https://gridcarta.com/sources</loc>" in sitemap_text
     assert "404.html" not in sitemap_text
+    assert "request-api-key" not in sitemap_text
 
     llms_text = LLMS_TXT.read_text(encoding="utf-8")
     top_five = "\n".join(llms_text.splitlines()[:5]).lower()

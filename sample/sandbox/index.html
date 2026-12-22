@@ -378,8 +378,11 @@ gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                   <div class="code-footnote">
-                    <span id="uc3-code-note">Python SDK &amp; REST API — Free API key or Full access</span>
-                    <a class="legal-inline-link" href="/api/">API &amp; Schema docs →</a>
+                    <span id="uc3-code-note">One API key for REST, Python SDK &amp; MCP · Freemium tier included</span>
+                    <span class="code-footnote-links">
+                      <a class="legal-inline-link" href="/request-api-key?from=home-uc3">Request API key →</a>
+                      <a class="legal-inline-link" href="/api/">API &amp; Schema docs →</a>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -501,7 +504,8 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                 <p class="section-sub">
                   Preview 200 representative sites out of 3,777 tracked across France and Germany.
                   Inspect real grid metrics and source provenance, or export to CSV and JSON —
-                  request an API key for full national coverage and daily diffs.
+                  <a class="legal-inline-link" href="/request-api-key?from=home-preview">request an API key</a>
+                  for programmatic access, full national coverage, and daily diffs.
                 </p>
               </div>
               <div class="zone-switch" role="tablist" aria-label="Dataset view">
@@ -610,7 +614,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         </div>
       </section>
 
-      <!-- BAND 5 · FREE API KEY VS FULL ARCHIVE ACCESS -->
+      <!-- BAND 5 · SINGLE API KEY · FREEMIUM VS FULL ACCESS TIERS -->
       <section
         id="access"
         class="editorial-band editorial-band-subtle"
@@ -619,16 +623,14 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
         <div class="container">
           <div class="section-header">
             <div class="section-header-copy">
-              <h2 id="access-heading" class="section-heading">
-                Free API key or full archive access
-              </h2>
+              <h2 id="access-heading" class="section-heading">API access tiers</h2>
               <p class="section-sub">
-                Start testing the unified schema and Python SDK with a free API key, or upgrade to
-                full national registries, cumulative daily diffs, and 5-year 15-minute price
-                history.
+                One API key across REST, Python SDK, and MCP — start on the freemium tier to
+                validate the schema, then expand quotas, national registries, and historical depth
+                on the same key.
               </p>
             </div>
-            <a class="legal-inline-link" href="#pilot-request-box">Request access →</a>
+            <a class="btn-primary btn-sm" href="/request-api-key?from=home-access">Request API key</a>
           </div>
 
           <div class="usecase-output">
@@ -636,11 +638,18 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
               <thead>
                 <tr>
                   <th>Capability</th>
-                  <th>Free tier (API key)</th>
+                  <th>Freemium tier</th>
                   <th>Full access</th>
                 </tr>
               </thead>
               <tbody>
+                <tr>
+                  <td class="cell-primary">Monthly quota</td>
+                  <td>Up to 250 requests / month (rate-limited)</td>
+                  <td class="cell-primary">
+                    High-volume SLA &amp; bulk Parquet snapshots
+                  </td>
+                </tr>
                 <tr>
                   <td class="cell-primary">Grid &amp; BESS coverage</td>
                   <td>Representative FR &amp; DE sample (200 sites)</td>
@@ -664,7 +673,7 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
                 </tr>
                 <tr>
                   <td class="cell-primary">Interfaces &amp; delivery</td>
-                  <td>CSV/JSON · REST API · Python SDK (rate-limited)</td>
+                  <td>CSV/JSON · REST API · Python SDK · MCP server (rate-limited)</td>
                   <td class="cell-primary">
                     REST API · Python SDK · MCP server · Parquet · Daily alerts
                   </td>
@@ -688,9 +697,11 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
           <div>
             <h2 id="pilot-heading" class="section-heading">Request access</h2>
             <p class="section-sub">
-              Request a free API key to evaluate the Python SDK and REST contract, or full access
-              to the France and Germany archive, daily registry diffs, and MCP server. Corporate
-              infrastructure data only — zero personal PII.
+              Need full national registries, cumulative daily diffs, custom Parquet delivery, or
+              MCP integration? Share your workflow below, or
+              <a class="legal-inline-link" href="/request-api-key?from=home-contact">request an API key</a>
+              directly on the developer form. Corporate infrastructure data only — zero personal
+              PII.
             </p>
           </div>
 
@@ -768,8 +779,8 @@ deltas = gc.registry_deltas(country="DE", since="2026-12-18")</code></pre>
               <div class="field-group">
                 <label class="field-label" for="contact-need">Primary Need</label>
                 <select id="contact-need" name="primary_need" class="select-input">
-                  <option value="Free API Key (SDK / REST Evaluation)">
-                    Free API Key (SDK / REST Evaluation)
+                  <option value="API Key (Freemium Tier / SDK Evaluation)">
+                    API Key (Freemium Tier / SDK Evaluation)
                   </option>
                   <option value="Full Archive · REST API & Python SDK">
                     Full Archive · REST API &amp; Python SDK

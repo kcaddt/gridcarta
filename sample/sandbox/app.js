@@ -11,7 +11,8 @@
 
 const CONTACT_EMAIL = "contact@gridcarta.com";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-const WEB3FORMS_ACCESS_KEY = "";
+// Public client-side Web3Forms form routing UUID (domain-restricted to gridcarta.com).
+const WEB3FORMS_ACCESS_KEY = "bf10f954-7657-44e1-a408-2a5172e2d237";
 const DATA_URL = "./data/sample_grid_v0.json";
 const HEATMAP_URL = "./data/market_heatmap_v0.json";
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -380,7 +381,7 @@ from gridcarta import GridCarta
 gc = GridCarta(api_key="gc_live_...")
 nodes = gc.nodes(country=["FR", "DE"], min_free_mw=100)
 deltas = gc.registry_deltas(country="DE", since="2026-12-18")`,
-    note: "Python SDK & REST API — Free API key or Full access",
+    note: "One API key for REST, Python SDK & MCP · Freemium tier included",
   },
   rest: {
     code: `# Identical JSON contract across France & Germany
@@ -899,6 +900,10 @@ function initPilotForm() {
       });
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
+      }
+      const result = await resp.json().catch(() => null);
+      if (!result || result.success !== true) {
+        throw new Error("Form submission rejected");
       }
       feedback.textContent = "Access request received — we will respond within one business day.";
       form.reset();
