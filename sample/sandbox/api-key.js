@@ -3,7 +3,7 @@
  *
  * Security & architecture invariants:
  * - Zero unsafe DOM sinks (strictly textContent and form control properties).
- * - Strict allow-list parsing for URL query parameters (?scope, ?interface, ?from).
+ * - Strict allow-list parsing for URL query parameters (?scope, ?from).
  * - Cookieless, zero persistent browser storage, honeypot spam guard.
  * - Paste the public Web3Forms access key into WEB3FORMS_ACCESS_KEY once provisioned.
  */
@@ -12,13 +12,6 @@ const CONTACT_EMAIL = "contact@gridcarta.com";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // Public client-side Web3Forms form routing UUID (domain-restricted to gridcarta.com).
 const WEB3FORMS_ACCESS_KEY = "bf10f954-7657-44e1-a408-2a5172e2d237";
-
-const ALLOWED_INTERFACES = new Map([
-  ["rest", "REST JSON API"],
-  ["python", "Python SDK"],
-  ["mcp", "MCP Server"],
-  ["parquet", "Parquet / Bulk CSV"],
-]);
 
 const ALLOWED_SCOPES = new Map([
   ["freemium", "Freemium tier (250 req/mo · 200-site sample · 90d spreads)"],
@@ -42,16 +35,6 @@ function applyAllowlistedQueryDefaults(form) {
   const scopeSelect = form.querySelector("#dev-scope");
   if (mappedScope && scopeSelect) {
     scopeSelect.value = mappedScope;
-  }
-
-  const ifaceParam = (params.get("interface") || "").trim().toLowerCase();
-  const mappedInterface = ALLOWED_INTERFACES.get(ifaceParam);
-  if (mappedInterface) {
-    form.querySelectorAll('input[name="interfaces"]').forEach((box) => {
-      if (box.value === mappedInterface) {
-        box.checked = true;
-      }
-    });
   }
 
   const fromParam = (params.get("from") || "").trim().toLowerCase();
@@ -81,10 +64,6 @@ function initApiKeyForm() {
     const email = String(formData.get("email") || "").trim();
     const company = String(formData.get("company") || "").trim();
     const startingScope = String(formData.get("starting_scope") || "").trim();
-    const interfaces = formData
-      .getAll("interfaces")
-      .map((val) => String(val).trim())
-      .filter(Boolean);
     const datasets = formData
       .getAll("datasets")
       .map((val) => String(val).trim())
@@ -94,12 +73,6 @@ function initApiKeyForm() {
     if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       feedback.classList.add("is-error");
       feedback.textContent = "Please enter your name, company, and a valid work email.";
-      return;
-    }
-
-    if (interfaces.length === 0) {
-      feedback.classList.add("is-error");
-      feedback.textContent = "Select at least one interface (REST, Python SDK, MCP, or Parquet).";
       return;
     }
 
@@ -113,14 +86,14 @@ function initApiKeyForm() {
     submitBtn.disabled = true;
     feedback.textContent = "Submitting API key request...";
     try {
+      const scopeLabel = startingScope.split(" (")[0] || "API Key";
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `[GridCarta API Key] ${company} (${interfaces.join(", ")})`,
+        subject: `[GridCarta API Key] ${company} (${scopeLabel})`,
         from_name: name,
         email,
         company,
         starting_scope: startingScope,
-        interfaces: interfaces.join(", "),
         datasets: datasets.join(", ") || "Not specified",
         use_case: useCase || "Not specified",
         referral_source: referralSource,

@@ -733,7 +733,7 @@
         "heading": "Request an API key",
         "copy": "Start on the freemium tier (250 req/month on the 200-site sample) or unlock full FR/DE registries, daily diffs, and Parquet delivery on the same key.",
         "primary_label": "Request API key",
-        "primary_href": "/request-api-key?interface=rest&from=api",
+        "primary_href": "/request-api-key?from=api",
         "secondary_label": "Explore the MCP tool manifest",
         "secondary_href": "/mcp/"
       }
@@ -880,7 +880,7 @@
         "heading": "Connect GridCarta MCP to your siting or research agent",
         "copy": "Request one API key for REST, Python SDK, and hosted MCP access across Claude, Cursor, or internal agent frameworks.",
         "primary_label": "Request API key",
-        "primary_href": "/request-api-key?interface=mcp&from=mcp",
+        "primary_href": "/request-api-key?from=mcp",
         "secondary_label": "Inspect the REST API contract",
         "secondary_href": "/api/"
       }

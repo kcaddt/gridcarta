@@ -264,6 +264,8 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
     assert "Free API key or full archive access" not in html
     assert "API access tiers" in html
     assert "Freemium tier" in html
+    assert "Free API Key" not in html
+    assert "API Key (Freemium Tier" not in html
     assert 'href="/request-api-key?from=home-access"' in html
     assert 'href="/request-api-key?from=home-uc3"' in html
 
@@ -429,6 +431,7 @@ def test_request_api_key_page_and_script_enforce_csp_noindex_and_security() -> N
     assert "freemium" in visible
     assert 'id="api-key-form"' in html
     assert 'name="botcheck"' in html
+    assert 'name="interfaces"' not in html
     assert '<script type="module" src="/api-key.js"></script>' in html
 
     js = API_KEY_JS.read_text(encoding="utf-8")

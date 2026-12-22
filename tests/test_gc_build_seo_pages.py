@@ -649,9 +649,9 @@ def test_developer_api_and_mcp_pages_link_to_request_api_key_form() -> None:
     """Both /api/ and /mcp/ route their primary developer CTA to /request-api-key."""
     api_html = (SANDBOX_DIR / "api/index.html").read_text(encoding="utf-8")
     mcp_html = (SANDBOX_DIR / "mcp/index.html").read_text(encoding="utf-8")
-    assert 'href="/request-api-key?interface=rest&amp;from=api"' in api_html
+    assert 'href="/request-api-key?from=api"' in api_html
     assert ">Request API key<" in api_html
-    assert 'href="/request-api-key?interface=mcp&amp;from=mcp"' in mcp_html
+    assert 'href="/request-api-key?from=mcp"' in mcp_html
     assert ">Request API key<" in mcp_html
 
 
