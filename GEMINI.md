@@ -8,6 +8,7 @@
 - **Canary Lightweight Portal Scope (Permitted Pre-`GO_GRADUATE`):**
   - Static SEO/GEO storefront (`gridcarta.com` on Cloudflare Workers Static Assets) + continuous GCP `marble-fund` cold-storage archiver (`gridcarta-collector-job` -> `gs://gridcarta-lakehouse`) + lightweight self-serve API key & explorer portal (`app.gridcarta.com` — magic-link auth, serverless free-tier DB, capped free-tier API key on 200-site sample + 90d spreads, founder Canary alerts on `SIGNUP_PRO` / `QUOTA_80PCT` / `UPGRADE_REQUEST`).
   - Operating infra budget strictly capped at **`< 10 EUR/mo`** (excluding founder time).
+  - **Reference Context:** See [`docs/CONTEXT_AND_ARCHITECTURE.md`](docs/CONTEXT_AND_ARCHITECTURE.md) for verified FR/DE/GB upstream feeds, live `marble-fund` archiver baseline, pricing benchmarks, and lightweight portal architecture options.
 - **Strictly Prohibited Pre-`GO_GRADUATE`:**
   - Billing / Stripe checkout, multi-team RBAC, bankable dispatch/revenue-stacking modeling suites, paid intraday orderbook feeds, and user-triggered live upstream scraping.
 - **Mandatory Checkpoints:**

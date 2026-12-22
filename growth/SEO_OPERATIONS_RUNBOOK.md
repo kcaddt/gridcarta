@@ -2,10 +2,9 @@
 
 > **Scope:** Isolated Cloudflare Workers Static Assets deployment, edge security verification, Google Search Console & Bing/IndexNow onboarding, open-data authority loop (`data.gouv.fr`), cookieless attribution, and monthly AI citation auditing for `https://gridcarta.com/` (`02-gridcarta-grid`).
 >
-> **Lab-Mode Hold Notice (`GEMINI.md` Sequential Stop-Rule & Time-Asymmetric Moat Exception):**
-> - GridCarta (`D2`) currently runs strictly in **`ARCHIVING_V0`** warm-up mode: a `< 5 EUR/mo` serverless cold-storage archiver in GCP project `marble-fund` (see `infra/DEPLOY_GCP_RUNBOOK.md`) plus this `$0` static V0/SEO storefront on Cloudflare Workers Static Assets.
-> - **DO NOT launch the 50-target FR + DE outbound discovery campaign, paid pilots, production databases, customer auth/billing, or paid search ads until `D1` (`01-vigilsite-icpe`) reaches its Day-14 verdict.**
-> - If `D1` passes `GO_GRADUATE`, pause `D2` expansion immediately. Only if `D1` returns `NO_GO_KILL` do we activate `D2`'s 14-day discovery sprint (`>= 15` interviews, `>= 3` signed LOIs/paid pilots at `>= 490 EUR/mo`).
+> **Canary PLG Scope (`GEMINI.md` — 90–120 Day Validation):**
+> - GridCarta runs in standalone repository `kcaddt/gridcarta` under **`CANARY_PLG_90D`**: a `< 0.50 EUR/mo` serverless cold-storage archiver in GCP project `marble-fund` (see `infra/DEPLOY_GCP_RUNBOOK.md`), this `$0` static SEO/GEO storefront on Cloudflare Workers Static Assets (`gridcarta.com`), and an authorized lightweight self-serve API key / explorer portal (`app.gridcarta.com`, `< 10 EUR/mo`, zero billing).
+> - Keep Stripe billing, paid search ads, and heavy dispatch/revenue-stacking modeling disabled until Day-90/120 `GO_GRADUATE` (`>= 3` paid pilots or priced LOIs at `>= 490 EUR/mo`).
 
 ---
 

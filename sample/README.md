@@ -1,9 +1,9 @@
-# 48-Hour Throwaway Sample — `02-gridcarta-grid`
+# GridCarta Data Pipeline & Static Storefront (`sample/`)
 
-> **Status:** `QUEUED` — do NOT build until `01-vigilsite-icpe` finishes its 14-day verdict with `NO_GO_KILL`.
+> **Status:** `CANARY_PLG_90D` (active in standalone repository `kcaddt/gridcarta`, running under 90–120 day Canary PLG validation per [`GEMINI.md`](../GEMINI.md)).
 
-## Planned 48h Sample Scope (Upon Activation)
+## Components
 
-1. Fetch current hosting capacity snapshots for 10 congested French substations (`Caparéseau` / `data.gouv.fr`) + 10 German high-curtailment grid zones (`SMARD` / `MaStR` / `ENTSO-E`).
-2. Align `15-minute` ISP timestamps (`UTC`) across `FR` and `DE` for: Day-Ahead negative-price hours, Redispatch/curtailment volumes, and balancing (`aFRR`) reference series over the latest 90 days.
-3. Output one clean, unified JSON/CSV/Parquet sample into gitignored `data/02-gridcarta-grid/` and a 1-page visual congestion summary for LinkedIn/email outreach to `FR + DE` BESS & data center teams.
+- [`gridcarta_v0/`](gridcarta_v0/) — Pure-stdlib Python 3.12 collector (`Caparéseau` FR, `ODRÉ` FR, `SMARD.de` 15-min FR/DE prices, `MaStR` DE utility BESS `>= 1 MW`, `NESO` GB TEC + Embedded Registers, optional `Netztransparenz`/`ENTSO-E`), point-in-time overwrite diff engine, dataset builder (`build_dataset.py`), and static SEO generator (`build_seo_pages.py`).
+- [`sandbox/`](sandbox/) — Deployed `gridcarta.com` static storefront (`35` HTML pages including `31` generated SEO pages and `26` canonical `sitemap.xml` URLs; see [`sandbox/README.md`](sandbox/README.md)).
+- [`schema.json`](schema.json) — Draft 2020-12 Grid Node Telemetry JSON Schema.

@@ -1,7 +1,7 @@
 # Niche Brief — `D2` (`02-gridcarta-grid` / `GridCarta`)
 
 - **Priority:** `#2` (Weighted Score: **4.18 / 5**)
-- **Status:** `QUEUED` *(activate ONLY if `D1` `01-vigilsite-icpe` returns `NO_GO_KILL` at Day 14)*
+- **Status:** `CANARY_PLG_90D` *(standalone repo `kcaddt/gridcarta`, spun out from `daas-labs` `2026-12-22`; 90–120 day Canary PLG validation window running in parallel with `D1`)*
 - **Target Brand:** `gridcarta.com` *(purchased `2026-12-15` after swarm SEO/RDAP/Wayback/collision audit; clean backups: `gridtabula.com`, `gridsonde.com`; replaced `nodalindex.com` due to EU zonal vs US-LMP mismatch & EEX `Nodal Exchange` proximity; rejected `gridcapa.com` due to RTE/FARAO `github.com/gridcapa` collision)*
 - **Programmatic SEO Silos (Single Root):** `/en/substations/...` (`x-default`), `/de/umspannwerke/...`, `/de/redispatch/...`, `/fr/postes-sources/...`, `/en/queues/bess/...`, `/api`, `/docs`, `/mcp` (`api.gridcarta.com` strictly `noindex`).
 - **Launch Scope:** **France + Germany (English from Day 1)** -> Spain (`REE eSIOS`) & Italy (`Terna`). **Do NOT launch France-only:** cross-border harmonization + German `Redispatch 2.0`/curtailment pain is the core product.
@@ -28,8 +28,8 @@
 
 ---
 
-## 3. Pre-Committed Day-14 Go/No-Go Gates (Upon Activation)
+## 3. Pre-Committed Validation Gates (90–120 Day Canary PLG)
 
-- **48h Sample:** Harmonized Parquet/JSON dataset + lightweight Python notebook combining `Caparéseau` (FR) + `ENTSO-E`/`SMARD` (FR + DE negative prices, aFRR, Redispatch) for 20 high-tension BESS/data center substations.
-- **50 Contacts (English):** BESS developers, solar/wind grid-origination teams, AI data center siting leads, VPP aggregators, and energy infrastructure funds operating across `FR + DE`.
-- **GO Threshold:** `>= 15` interviews, `>= 3` signed LOIs or paid pilots at **`>= 490 EUR/mo`**, confirming clear differentiation over `Capacitypedia` + `GridChecker` + raw `ENTSO-E`.
+- **Live Canary Foundation:** Static FR + DE storefront (`gridcarta.com`) + uninterrupted daily/weekly FR/DE/GB (`Caparéseau`, `ODRÉ`, `SMARD`, `MaStR`, `NESO`) GCS archiver in GCP `marble-fund` (`gs://gridcarta-lakehouse`, `gridcarta-collector-job` `v0.2.0`) + upcoming lightweight self-serve API key / explorer portal (`app.gridcarta.com`, zero billing, `< 10 EUR/mo`, founder alerts on pro signups and quota thresholds).
+- **Day-45 Distribution Check:** Verify GSC indexation, impressions growth, and `>= 1–2` off-site distribution pushes (GitHub/MCP registries, energy/BESS communities, or targeted outreach).
+- **Day-90 / Day-120 Go/Kill Gate:** `GO_GRADUATE` (enable billing & full MVP) iff **`>= 3` paid pilots or priced LOIs at `>= 490 EUR/mo`**, confirming clear differentiation over `Capacitypedia` + `GridChecker` + raw `ENTSO-E`; otherwise `NO_GO_KILL` (halt Cloud Schedulers, archive repo, log post-mortem in `daas-labs/docs/memory/graveyard_and_traps.md`).
