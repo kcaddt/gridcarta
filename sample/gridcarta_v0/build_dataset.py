@@ -60,10 +60,10 @@ from .validation import (
 )
 
 SCHEMA_VERSION: Final[str] = "1.0.0"
-DEFAULT_LAKEHOUSE_DIR: Final[str] = "data/02-gridcarta-grid/lakehouse"
-DEFAULT_OUTPUT_PATH: Final[str] = "niches/02-gridcarta-grid/sample/sandbox/data/sample_grid_v0.json"
+DEFAULT_LAKEHOUSE_DIR: Final[str] = "data/lakehouse"
+DEFAULT_OUTPUT_PATH: Final[str] = "sample/sandbox/data/sample_grid_v0.json"
 DEFAULT_HEATMAP_OUTPUT_PATH: Final[str] = (
-    "niches/02-gridcarta-grid/sample/sandbox/data/market_heatmap_v0.json"
+    "sample/sandbox/data/market_heatmap_v0.json"
 )
 DEFAULT_MAX_FR_NODES: Final[int] = 120
 DEFAULT_MAX_DE_NODES: Final[int] = 80

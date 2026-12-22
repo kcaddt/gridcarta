@@ -1,0 +1,37 @@
+[project]
+name = "gridcarta"
+version = "0.1.0"
+description = "GridCarta — Cross-border European grid hosting capacity, BESS queue diffs, and wholesale spread telemetry."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["data/"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["sample", "discovery"]
+norecursedirs = ["data", ".venv"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = ["sample", "discovery"]
+strict = true
+exclude = ["data/", ".venv/"]

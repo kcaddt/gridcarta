@@ -55,7 +55,7 @@ from .validation import assert_zero_pii
 CollectorMode = Literal["daily", "weekly", "v0_init", "backfill"]
 
 VALID_MODES: Final[tuple[CollectorMode, ...]] = ("daily", "weekly", "v0_init", "backfill")
-DEFAULT_LOCAL_LAKEHOUSE_DIR: Final[str] = "data/02-gridcarta-grid/lakehouse"
+DEFAULT_LOCAL_LAKEHOUSE_DIR: Final[str] = "data/lakehouse"
 ENV_GCS_BUCKET: Final[str] = "GRIDCARTA_GCS_BUCKET"
 ENV_ARCHIVE_PREFIX: Final[str] = "GRIDCARTA_ARCHIVE_PREFIX"
 BACKFILL_START_YEAR: Final[int] = 2022

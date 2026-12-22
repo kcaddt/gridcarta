@@ -11,7 +11,7 @@ from pathlib import Path
 
 from gridcarta_v0.validation import assert_zero_pii, validate_dataset_bundle
 
-NICHE_DIR = Path("niches/02-gridcarta-grid")
+NICHE_DIR = Path(".")
 SANDBOX_DIR = NICHE_DIR / "sample" / "sandbox"
 WRANGLER_JSONC = NICHE_DIR / "wrangler.jsonc"
 SOURCE_SCHEMA_JSON = NICHE_DIR / "sample" / "schema.json"

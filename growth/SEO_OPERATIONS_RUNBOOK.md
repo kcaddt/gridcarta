@@ -9,22 +9,19 @@
 
 ---
 
-## 1. Isolated Cloudflare Workers Deployment & Zone Routing (`gridcarta.com`)
-
-> [!WARNING]
-> **Strict Isolation from VigilSite:** The repository root `wrangler.jsonc` deploys `vigilsite`. **NEVER** run bare `npx wrangler deploy` from the repository root when deploying GridCarta. Always target `niches/02-gridcarta-grid/wrangler.jsonc` (`"name": "gridcarta"`).
+## 1. Cloudflare Workers Deployment & Zone Routing (`gridcarta.com`)
 
 ### 1.1 Deployment Options
 
-- **Option A — Isolated CLI Deployment (from repo root):**
+- **Option A — CLI Deployment (from repo root):**
   ```bash
-  npx wrangler deploy --config niches/02-gridcarta-grid/wrangler.jsonc
+  npx wrangler deploy
   ```
-- **Option B — Separate Cloudflare Dashboard Git Build (recommended for auto-deploy on `main`):**
-  1. In Cloudflare Dashboard -> **Workers & Pages** -> **Create** -> connect the `daas-labs` repository as a **separate Worker** named `gridcarta`.
-  2. Set **Root directory** to `niches/02-gridcarta-grid`.
+- **Option B — Cloudflare Dashboard Git Build (recommended for auto-deploy on `main`):**
+  1. In Cloudflare Dashboard -> **Workers & Pages** -> `gridcarta` -> connect the standalone **`kcaddt/gridcarta`** repository.
+  2. Set **Root directory** to `/`.
   3. Leave **Build command** empty (all static HTML/JSON/sitemap assets are generated deterministically by `build_seo_pages.py` and verified by `pytest` prior to push).
-  4. Set **Deploy command** to `npx wrangler deploy --config wrangler.jsonc`.
+  4. Set **Deploy command** to `npx wrangler deploy`.
   5. Confirm `.assetsignore` excludes `DESIGN_SYSTEM.md` and `README.md` from public edge upload.
 
 ### 1.2 Cloudflare Zone Configuration (`gridcarta.com`)

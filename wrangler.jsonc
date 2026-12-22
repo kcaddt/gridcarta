@@ -1,7 +1,7 @@
 {
-  // Isolated Cloudflare Workers Static Assets config for GridCarta (gridcarta.com).
-  // Deploy strictly with this config file (never from repo root, which deploys vigilsite):
-  //   npx wrangler deploy --config niches/02-gridcarta-grid/wrangler.jsonc
+  // Cloudflare Workers Static Assets config for GridCarta (gridcarta.com).
+  // Deploy from repository root:
+  //   npx wrangler deploy
   "name": "gridcarta",
   "compatibility_date": "2026-12-18",
   "assets": {

@@ -1,7 +1,7 @@
 # GridCarta V0 Serverless Archiver — Minimal Pure-Stdlib Non-Root Image
 #
-# Build context MUST be `niches/02-gridcarta-grid/`:
-#   docker build --platform linux/amd64 -f infra/Dockerfile -t gridcarta-collector:v0.1.0 .
+# Build context MUST be the repository root:
+#   docker build --platform linux/amd64 -f infra/Dockerfile -t gridcarta-collector:v0.2.0 .
 #
 # Zero pip installs: `gridcarta_v0` relies strictly on Python 3.12 standard library.
 
@@ -9,7 +9,7 @@ FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="gridcarta-collector" \
       org.opencontainers.image.description="GridCarta V0 EU grid telemetry & hosting-capacity archiver (FR + DE + GB)" \
-      org.opencontainers.image.source="https://github.com/daas-labs/niches/02-gridcarta-grid"
+      org.opencontainers.image.source="https://github.com/kcaddt/gridcarta"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

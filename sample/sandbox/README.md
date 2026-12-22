@@ -16,19 +16,19 @@ Zero-backend static discovery portal and interactive France + Germany grid capac
 ## Local Preview (Loopback Only)
 
 ```bash
-uv run python -m http.server 8000 --bind 127.0.0.1 --directory niches/02-gridcarta-grid/sample/sandbox
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory sample/sandbox
 ```
 
 Open `http://127.0.0.1:8000/` in a browser. Never bind to `0.0.0.0`.
 
-## Deployment (Isolated Cloudflare Workers Static Assets)
+## Deployment (Cloudflare Workers Static Assets)
 
-GridCarta uses its own isolated Wrangler config at [`niches/02-gridcarta-grid/wrangler.jsonc`](../../wrangler.jsonc) (`"name": "gridcarta"`), completely isolated from the repository root `wrangler.jsonc` (which deploys VigilSite).
+GridCarta deploys directly from the standalone repository root via [`wrangler.jsonc`](../../wrangler.jsonc) (`"name": "gridcarta"`).
 
 ```bash
-npx wrangler deploy --config niches/02-gridcarta-grid/wrangler.jsonc
+npx wrangler deploy
 ```
 
 - **`.assetsignore`:** Excludes `DESIGN_SYSTEM.md` and `README.md` from public Cloudflare edge upload.
 - **HTML handling:** `auto-trailing-slash` with custom `404-page` (`404.html`).
-- **Pre-publish discipline:** Never deploy before running the GridCarta security/schema pytest suite (`uv run pytest niches/02-gridcarta-grid/tests/ -v`).
+- **Pre-publish discipline:** Never deploy before running the GridCarta security/schema pytest suite (`uv run pytest -v`).

@@ -612,7 +612,7 @@ class TestCollectorModesAndDeltas:
         _ = capsys.readouterr()
         factory_mock.assert_called_once_with(
             gcs_bucket="gridcarta-lakehouse-marble-fund",
-            local_root="data/02-gridcarta-grid/lakehouse",
+            local_root="data/lakehouse",
             prefix="",
         )
 

@@ -1,0 +1,61 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*sa-key*.json
+*.pem
+*.key
+
+# Raw downloads, local lakehouse snapshots & large datasets (never commit)
+/data/
+*.pdf
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.parquet
+*.jsonl
+*.arrow
+*.feather
+
+# Personal prospect lists / raw CRM exports (PII hygiene — commit anonymized logs only)
+*contacts_raw*
+*prospects_pii*
+*leads_raw*
+
+# Python caches & build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Local scratch
+scratch/
+.worktrees/
+
+# Track only project skills inside .gemini/
+.gemini/*
+!.gemini/skills/

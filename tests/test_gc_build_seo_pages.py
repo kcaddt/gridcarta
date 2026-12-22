@@ -15,7 +15,7 @@ from typing import Any
 import pytest
 from gridcarta_v0 import build_seo_pages as bsp
 
-NICHE_DIR = Path("niches/02-gridcarta-grid")
+NICHE_DIR = Path(".")
 SAMPLE_DIR = NICHE_DIR / "sample"
 SANDBOX_DIR = SAMPLE_DIR / "sandbox"
 SEO_CONTENT_DIR = SAMPLE_DIR / "seo_content"

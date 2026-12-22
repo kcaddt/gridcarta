@@ -8,7 +8,7 @@ negative wholesale prices, arbitrage spreads, and grid/market APIs & MCP).
 Filters out consumer/residential, automotive/EV, tariff-comparison, career,
 non-European utility, and acronym/entity-collision noise using word-boundary
 regexes. Outputs are written strictly under gitignored
-``data/02-gridcarta-grid/``.
+``data/``.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 
 SUGGEST_BASE_URL = "https://suggestqueries.google.com/complete/search"
 ALLOWED_SUGGEST_HOSTS = frozenset({"suggestqueries.google.com"})
-USER_AGENT = "daas-labs-gridcarta-seo-probe/0.1 (research)"
+USER_AGENT = "gridcarta-seo-probe/0.1 (research)"
 DEFAULT_TIMEOUT_SECONDS = 10.0
 DEFAULT_DELAY_SECONDS = 0.30
 MAX_RESPONSE_BYTES = 1_048_576
@@ -875,7 +875,7 @@ def write_outputs(
     Args:
         records: Deduplicated ``SuggestionRecord`` list (clean and noisy).
         errors: Any non-fatal seed fetch error strings.
-        output_dir: Destination directory (typically gitignored ``data/02-gridcarta-grid``).
+        output_dir: Destination directory (typically gitignored ``data``).
         seed_count: Total number of seed queries executed.
 
     Returns:
@@ -978,8 +978,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("data/02-gridcarta-grid"),
-        help="Output directory for gitignored JSON/CSV results (default: data/02-gridcarta-grid).",
+        default=Path("data"),
+        help="Output directory for gitignored JSON/CSV results (default: data).",
     )
     parser.add_argument(
         "--delay",

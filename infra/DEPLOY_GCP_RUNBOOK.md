@@ -95,7 +95,7 @@ Based on GridCarta's requirements (low-cost EU cold archival of immutable `bronz
 ## 3. Phase 3: Ready-to-Confirm Provisioning Commands
 
 > [!IMPORTANT]
-> Run all commands from the repository root (`daas-labs/` or `.worktrees/gridcarta-v0/`) unless a step explicitly notes changing into `niches/02-gridcarta-grid/`. Every `gcloud` invocation carries the mandatory inline `CLOUDSDK_METRICS_ENVIRONMENT` attribution prefix.
+> Run all commands from the standalone `gridcarta/` repository root. Every `gcloud` invocation carries the mandatory inline `CLOUDSDK_METRICS_ENVIRONMENT` attribution prefix.
 
 ### Step 3.0 — Export Session Variables
 
@@ -188,7 +188,7 @@ gcloud artifacts repositories create "${AR_REPO}" \
 
 ### Step 3.4 — Build & Push Container Image
 
-Because `Dockerfile` lives at `niches/02-gridcarta-grid/infra/Dockerfile` while its build context is `niches/02-gridcarta-grid/`, use either **Option A (Cloud Build — no local Docker required)** or **Option B (local Docker push)**:
+Because `Dockerfile` lives at `infra/Dockerfile` while its build context is the repository root (`.`), use either **Option A (Cloud Build — no local Docker required)** or **Option B (local Docker push)**:
 
 #### Option A: Cloud Build (`gcloud builds submit` with temporary build config)
 
@@ -210,7 +210,7 @@ images:
 EOF
 
 CLOUDSDK_METRICS_ENVIRONMENT="${CLOUDSDK_METRICS_ENVIRONMENT:+$CLOUDSDK_METRICS_ENVIRONMENT }gcs-skills gcs-skills/1.0 (skill:google-cloud-storage-bucket-architect)" \
-gcloud builds submit niches/02-gridcarta-grid \
+gcloud builds submit . \
     --project="${PROJECT_ID}" \
     --account="${GCLOUD_ACCOUNT}" \
     --region="${REGION}" \
@@ -229,9 +229,9 @@ gcloud auth configure-docker "${REGION}-docker.pkg.dev" \
 
 docker build \
     --platform linux/amd64 \
-    -f niches/02-gridcarta-grid/infra/Dockerfile \
+    -f infra/Dockerfile \
     -t "${IMAGE_URI}" \
-    niches/02-gridcarta-grid
+    .
 
 docker push "${IMAGE_URI}"
 ```
