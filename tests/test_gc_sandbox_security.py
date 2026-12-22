@@ -258,6 +258,13 @@ def test_index_html_enforces_strict_csp_nosnippet_and_zero_pii() -> None:
     assert 'id="heatmap-svg"' not in html, "Homepage must not embed #heatmap-svg"
     assert 'id="access"' in html, "Homepage must expose the Free tier vs Full access section"
 
+    # Cross-language footer links must explicitly announce German/French destinations
+    assert 'href="/de/redispatch/" hreflang="de"' in html
+    assert 'href="/fr/postes-sources/" hreflang="fr"' in html
+    assert "(in German)" in html
+    assert "(in French)" in html
+    assert 'class="lang-flag-svg"' in html
+
     # Valid Schema.org JSON-LD graph
     ld_matches = re.findall(
         r'<script type="application/ld\+json">(.*?)</script>',
@@ -384,6 +391,9 @@ def test_styles_css_fonts_favicon_and_social_png_assets() -> None:
         "InterVariable.woff2",
         "JetBrainsMono-Variable.woff2",
         "PlusJakartaSans-Variable.woff2",
+        ".lang-banner",
+        ".lang-chip",
+        ".lang-flag-svg",
     ):
         assert required_token in css, (
             f"Missing locked CSS rule/token in styles.css: {required_token}"

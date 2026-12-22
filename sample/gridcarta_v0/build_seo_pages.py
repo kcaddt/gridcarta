@@ -941,6 +941,138 @@ def _validate_rendered_html(meta: PageMeta, html_doc: str) -> None:
             raise SeoBuildError(f"Forbidden '&' detected in French HTML on {meta.slug!r}.")
 
 
+def _render_lang_flag_svg(lang: str) -> str:
+    """Render a decorative CSP-safe 15x10 inline SVG flag for FR or DE.
+
+    Flags are strictly ``aria-hidden="true"`` and must always accompany a visible
+    high-contrast ISO code (WCAG 1.4.1 non-color-only cue; avoids Windows emoji gaps).
+    """
+    if lang == "fr":
+        return (
+            '<svg class="lang-flag-svg" width="15" height="10" viewBox="0 0 15 10" '
+            'aria-hidden="true" focusable="false">'
+            '<rect class="flag-fr-blue" x="0" y="0" width="5" height="10" />'
+            '<rect class="flag-fr-white" x="5" y="0" width="5" height="10" />'
+            '<rect class="flag-fr-red" x="10" y="0" width="5" height="10" />'
+            "</svg>"
+        )
+    if lang == "de":
+        return (
+            '<svg class="lang-flag-svg" width="15" height="10" viewBox="0 0 15 10" '
+            'aria-hidden="true" focusable="false">'
+            '<rect class="flag-de-black" x="0" y="0" width="15" height="3.34" />'
+            '<rect class="flag-de-red" x="0" y="3.33" width="15" height="3.34" />'
+            '<rect class="flag-de-gold" x="0" y="6.66" width="15" height="3.34" />'
+            "</svg>"
+        )
+    return ""
+
+
+def _render_lang_chip(lang: str, *, inline: bool = False, sr_label: str = "") -> str:
+    """Render an architectural language chip pairing a decorative SVG flag with ISO text."""
+    flag_svg = _render_lang_flag_svg(lang)
+    cls = "lang-chip lang-chip-inline" if inline else "lang-chip"
+    sr_html = f'<span class="sr-only"> {_esc_text(sr_label)}</span>' if sr_label else ""
+    return f'<span class="{cls}">{flag_svg}<span>{_esc_text(lang.upper())}</span>{sr_html}</span>'
+
+
+def _english_overview_for_slug(slug: str, lang: str) -> tuple[str, str, str] | None:
+    """Map a localized FR/DE page slug to its honest closest English overview target."""
+    if lang == "en":
+        return None
+    if slug == "fr/postes-sources" or slug.startswith("fr/postes-sources/"):
+        return (
+            "French regional page (Caparéseau and S3REnR terminology).",
+            "English overview: European Substations Directory →",
+            "/en/substations/",
+        )
+    if slug == "de/redispatch":
+        return (
+            "German technical guide (Redispatch 2.0 and Netztransparenz).",
+            "English overview: 2026 FR–DE Spread and Congestion Study →",
+            "/en/studies/fr-de-bess-spread-congestion-2026/",
+        )
+    if slug == "de/umspannwerke":
+        return (
+            "German regional guide (MaStR and German substation terminology).",
+            "English overview: European Substations Directory →",
+            "/en/substations/",
+        )
+    if slug.startswith("de/umspannwerke/"):
+        return (
+            "German regional hub (MaStR utility BESS pipeline).",
+            "English overview: FR and DE BESS Queues →",
+            "/en/queues/bess/",
+        )
+    return (
+        "Localized regional edition.",
+        "English overview: European Substations Directory →",
+        "/en/substations/",
+    )
+
+
+def _render_language_banner(meta: PageMeta) -> str:
+    """Render a compact ``data-nosnippet`` language banner on localized FR/DE pages."""
+    target = _english_overview_for_slug(meta.slug, meta.lang)
+    if target is None:
+        return ""
+    notice_text, link_label, href = target
+    chip_html = _render_lang_chip(meta.lang)
+    return (
+        '      <aside class="lang-banner" data-nosnippet lang="en" aria-label="Language notice">\n'
+        '        <div class="lang-banner-main">\n'
+        f"          {chip_html}\n"
+        f'          <span class="lang-banner-text">{_esc_text(notice_text)}</span>\n'
+        "        </div>\n"
+        f'        <a class="lang-banner-link" href="{_esc_attr(href)}" hreflang="en">'
+        f"{_esc_text(link_label)}</a>\n"
+        "      </aside>"
+    )
+
+
+def _render_footer_links(lang: str) -> str:
+    """Render localized footer navigation links with ``hreflang`` on cross-language jumps."""
+    if lang == "fr":
+        items: tuple[tuple[str, str, str | None], ...] = (
+            ("Postes sources", "/fr/postes-sources/", None),
+            ("Files BESS (EN)", "/en/queues/bess/", "en"),
+            ("Étude 2026 (EN)", "/en/studies/fr-de-bess-spread-congestion-2026/", "en"),
+            ("API (EN)", "/api/", "en"),
+            ("MCP (EN)", "/mcp/", "en"),
+            ("Confidentialité (EN)", "/privacy", "en"),
+            ("Sources (EN)", "/sources", "en"),
+        )
+    elif lang == "de":
+        items = (
+            ("Umspannwerke", "/de/umspannwerke/", None),
+            ("Redispatch 2.0", "/de/redispatch/", None),
+            ("BESS-Warteschlangen (EN)", "/en/queues/bess/", "en"),
+            ("Studie 2026 (EN)", "/en/studies/fr-de-bess-spread-congestion-2026/", "en"),
+            ("API (EN)", "/api/", "en"),
+            ("MCP (EN)", "/mcp/", "en"),
+            ("Datenschutz (EN)", "/privacy", "en"),
+            ("Quellen (EN)", "/sources", "en"),
+        )
+    else:
+        items = (
+            ("Substations", "/en/substations/", None),
+            ("BESS Queues", "/en/queues/bess/", None),
+            ("2026 Study", "/en/studies/fr-de-bess-spread-congestion-2026/", None),
+            ("API", "/api/", None),
+            ("MCP", "/mcp/", None),
+            ("Privacy", "/privacy", None),
+            ("Sources", "/sources", None),
+        )
+
+    parts: list[str] = []
+    for idx, (label, href, target_lang) in enumerate(items):
+        if idx > 0:
+            parts.append('            <span class="footer-sep" aria-hidden="true">·</span>')
+        hl_attr = f' hreflang="{_esc_attr(target_lang)}"' if target_lang else ""
+        parts.append(f'            <a href="{_esc_attr(href)}"{hl_attr}>{_esc_text(label)}</a>')
+    return "\n".join(parts)
+
+
 def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> str:
     """Wrap page content in GridCarta's shared zero-JS ``.seo-page`` HTML5 document."""
     robots_value = INDEX_ROBOTS if meta.indexable else NOINDEX_ROBOTS
@@ -956,6 +1088,10 @@ def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> 
     )
     hreflang_block = f"\n{hreflang_lines}" if hreflang_lines else ""
 
+    brand_tagline = {
+        "fr": "Télémétrie réseau et capacités d'accueil UE",
+        "de": "EU-Netzkapazitäten und Marktdaten",
+    }.get(meta.lang, "EU Grid Capacity and Market Telemetry")
     back_label = {
         "fr": "← Retour à l'explorateur",
         "de": "← Zurück zum Explorer",
@@ -964,6 +1100,44 @@ def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> 
         "fr": "Liens légaux et sources",
         "de": "Rechtliches und Datenquellen",
     }.get(meta.lang, "Legal and provenance links")
+    copyright_text = {
+        "fr": "© 2026 GRIDCARTA. Tous droits réservés.",
+        "de": "© 2026 GRIDCARTA. Alle Rechte vorbehalten.",
+    }.get(meta.lang, "© 2026 GRIDCARTA. All rights reserved.")
+    footer_links_html = _render_footer_links(meta.lang)
+    footer_note_html = {
+        "fr": (
+            "Données publiques européennes réutilisées sous licences "
+            "<strong>CC BY 4.0</strong> (Bundesnetzagentur | SMARD.de), "
+            "<strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ) "
+            "et <strong>Caparéseau</strong>.<br />\n"
+            "          Télémétrie automatisée destinée au pré-screening uniquement. "
+            "Seule une offre officielle du gestionnaire de réseau compétent "
+            "(RTE, Enedis, ELD) fait foi."
+        ),
+        "de": (
+            "Öffentliche europäische Energiedaten weiterverwendet unter "
+            "<strong>CC BY 4.0</strong> (Bundesnetzagentur | SMARD.de), "
+            "<strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ) "
+            "und <strong>Caparéseau</strong>.<br />\n"
+            "          Automatisierte Telemetrie ausschließlich für das Vor-Screening. "
+            "Verbindliche Netzanschlusszusagen erteilt allein der zuständige ÜNB oder VNB."
+        ),
+    }.get(
+        meta.lang,
+        (
+            "Public EU energy datasets reused under <strong>CC BY 4.0</strong> "
+            "(Bundesnetzagentur |\n"
+            "          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), "
+            "<strong>Etalab v2.0</strong> (ODRÉ),\n"
+            "          and <strong>Caparéseau Public Reuse</strong>.<br />\n"
+            "          Automated telemetry for screening only. Binding grid-connection offers "
+            "are issued solely\n"
+            "          by the competent TSO or DSO."
+        ),
+    )
+    lang_banner_html = _render_language_banner(meta)
+    main_content_html = f"{lang_banner_html}\n\n{body_html}" if lang_banner_html else body_html
 
     og_type = "article" if meta.schema_type in {"Article", "TechArticle"} else "website"
     doc = f"""<!DOCTYPE html>
@@ -1040,7 +1214,7 @@ def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> 
             <span>GRIDCARTA</span>
           </a>
           <span class="brand-sep" aria-hidden="true">·</span>
-          <span class="brand-tagline">EU Grid Capacity and Market Telemetry</span>
+          <span class="brand-tagline">{_esc_text(brand_tagline)}</span>
         </div>
         <a class="topbar-contact-link" href="/">{_esc_text(back_label)}</a>
       </div>
@@ -1048,7 +1222,7 @@ def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> 
 
     <main class="seo-main">
       <div class="container">
-{body_html}
+{main_content_html}
       </div>
     </main>
 {cta_html}
@@ -1072,30 +1246,14 @@ def render_page_shell(meta: PageMeta, body_html: str, *, cta_html: str = "") -> 
               />
               <circle cx="12" cy="12" r="2.8" fill="#60A5FA" />
             </svg>
-            <span>© 2026 GRIDCARTA. All rights reserved.</span>
+            <span>{_esc_text(copyright_text)}</span>
           </div>
           <nav class="footer-links" aria-label="{_esc_attr(footer_aria)}">
-            <a href="/en/substations/">Substations</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/en/queues/bess/">BESS Queues</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/en/studies/fr-de-bess-spread-congestion-2026/">2026 Study</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/api/">API</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/mcp/">MCP</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/privacy">Privacy</a>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/sources">Sources</a>
+{footer_links_html}
           </nav>
         </div>
         <p class="footer-note">
-          Public EU energy datasets reused under <strong>CC BY 4.0</strong> (Bundesnetzagentur |
-          SMARD.de), <strong>DL-DE-BY-2.0</strong> (MaStR), <strong>Etalab v2.0</strong> (ODRÉ),
-          and <strong>Caparéseau Public Reuse</strong>.<br />
-          Automated telemetry for screening only. Binding grid-connection offers are issued solely
-          by the competent TSO or DSO.
+          {footer_note_html}
         </p>
       </div>
     </footer>
@@ -1738,9 +1896,13 @@ def render_master_substations_page(
         KpiItem(f"{len(obs.nodes)}", "High-signal FR and DE nodes in live explorer"),
     )
 
+    fr_flag = _render_lang_flag_svg("fr")
+    de_flag = _render_lang_flag_svg("de")
     fr_cards = "\n".join(
-        f'            <a class="hub-card" href="/fr/postes-sources/{_esc_attr(r.slug)}/">\n'
-        f'              <span class="hub-card-eyebrow">FR · {r.nodes_count} SUBSTATIONS</span>\n'
+        f'            <a class="hub-card" href="/fr/postes-sources/{_esc_attr(r.slug)}/" '
+        f'hreflang="fr">\n'
+        f'              <span class="hub-card-eyebrow">{fr_flag}FR · {r.nodes_count} SUBSTATIONS'
+        '<span class="sr-only"> (page in French)</span></span>\n'
         f'              <span class="hub-card-title">{_esc_text(r.name)}</span>\n'
         f'              <span class="hub-card-meta">Queue {_fmt_mw(r.queue_mw, 0)} MW · '
         f"Avail {_fmt_mw(r.remaining_available_mw, 0)} MW</span>\n"
@@ -1749,8 +1911,10 @@ def render_master_substations_page(
         if r.nodes_count >= MIN_HUB_NODES
     )
     de_cards = "\n".join(
-        f'            <a class="hub-card" href="/de/umspannwerke/{_esc_attr(r.slug)}/">\n'
-        f'              <span class="hub-card-eyebrow">DE · {r.nodes_count} HUBS</span>\n'
+        f'            <a class="hub-card" href="/de/umspannwerke/{_esc_attr(r.slug)}/" '
+        f'hreflang="de">\n'
+        f'              <span class="hub-card-eyebrow">{de_flag}DE · {r.nodes_count} HUBS'
+        '<span class="sr-only"> (page in German)</span></span>\n'
         f'              <span class="hub-card-title">{_esc_text(r.name)}</span>\n'
         f'              <span class="hub-card-meta">Planned {_fmt_mw(r.planned_bess_mw, 0)} MW · '
         f"Op {_fmt_mw(r.operating_bess_mw, 0)} MW</span>\n"
@@ -1827,8 +1991,9 @@ def render_master_substations_page(
                 "          <p>"
                 "French regional hubs aggregate S3REnR reserved capacity, queue MW, remaining "
                 "available headroom, fill rates, and ODRE storage assets by mainland region. "
-                'Read the full French technical reference on <a href="/fr/postes-sources/">'
-                "Postes sources et Capareseau (FR)</a>."
+                "Regional cards below open in French to preserve official Caparéseau and S3REnR "
+                "terminology. Read the full French technical reference on "
+                '<a href="/fr/postes-sources/" hreflang="fr">Postes sources et Capareseau (FR)</a>.'
                 "</p>\n"
                 f'          <div class="hub-card-grid">\n{fr_cards}\n          </div>\n'
                 "        </section>\n\n"
@@ -1837,9 +2002,10 @@ def render_master_substations_page(
                 "2. Germany Regional BESS Hubs (MaStR &gt;= 1 MW + SMARD)</h2>\n"
                 "          <p>"
                 "German state hubs aggregate corporate-only utility BESS (&gt;= 1 MW, zero natural "
-                "persons) across operating and planned MaStR units. Read the German-language "
-                'reference on <a href="/de/umspannwerke/">Umspannwerke und BESS-Netzanschluss (DE)'
-                "</a>."
+                "persons) across operating and planned MaStR units. State cards below open in "
+                "German to preserve official MaStR terminology. Read the German-language "
+                'reference on <a href="/de/umspannwerke/" hreflang="de">'
+                "Umspannwerke und BESS-Netzanschluss (DE)</a>."
                 "</p>\n"
                 f'          <div class="hub-card-grid">\n{de_cards}\n          </div>\n'
                 "        </section>\n"
@@ -1967,6 +2133,7 @@ def render_bess_queues_page(
         ],
     )
 
+    fr_chip_inline = _render_lang_chip("fr", inline=True, sr_label="(in French)")
     fr_table = _render_table(
         headers=(
             "French Region",
@@ -1978,7 +2145,8 @@ def render_bess_queues_page(
         rows=[
             (
                 (
-                    f'<a href="/fr/postes-sources/{_esc_attr(r.slug)}/">{_esc_text(r.name)}</a>'
+                    f'<a class="inline-lang-link" href="/fr/postes-sources/{_esc_attr(r.slug)}/" '
+                    f'hreflang="fr">{_esc_text(r.name)} {fr_chip_inline}</a>'
                     if r.nodes_count >= MIN_HUB_NODES
                     else _esc_text(r.name)
                 ),

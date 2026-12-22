@@ -492,6 +492,75 @@ def test_french_pages_contain_zero_visible_ampersands() -> None:
         assert " & " not in visible, f"Visible ' & ' in {page_path}"
 
 
+def test_localized_fr_and_de_pages_render_nosnippet_language_banner_and_localized_chrome() -> None:
+    """All 20 FR/DE pages render an accessible data-nosnippet banner and localized chrome."""
+    generated = _discover_generated_html(SANDBOX_DIR)
+    assert len(generated) == 31
+
+    fr_count = 0
+    de_count = 0
+    en_count = 0
+
+    for page_path in generated:
+        slug = page_path.parent.relative_to(SANDBOX_DIR).as_posix()
+        html_doc = page_path.read_text(encoding="utf-8")
+
+        if slug.startswith("fr/"):
+            fr_count += 1
+            assert (
+                '<aside class="lang-banner" data-nosnippet lang="en" aria-label="Language notice">'
+                in html_doc
+            ), f"Missing accessible data-nosnippet lang-banner on {slug}"
+            assert 'class="lang-flag-svg"' in html_doc
+            assert 'aria-hidden="true"' in html_doc
+            assert 'class="lang-banner-link" href="/en/substations/" hreflang="en"' in html_doc
+            assert "Télémétrie réseau et capacités d'accueil UE" in html_doc
+            assert "Tous droits réservés." in html_doc
+            assert "All rights reserved." not in html_doc
+            assert "EU Grid Capacity and Market Telemetry" not in html_doc
+        elif slug.startswith("de/"):
+            de_count += 1
+            assert (
+                '<aside class="lang-banner" data-nosnippet lang="en" aria-label="Language notice">'
+                in html_doc
+            ), f"Missing accessible data-nosnippet lang-banner on {slug}"
+            assert 'class="lang-flag-svg"' in html_doc
+            if slug == "de/redispatch":
+                expected_en_href = "/en/studies/fr-de-bess-spread-congestion-2026/"
+            elif slug == "de/umspannwerke":
+                expected_en_href = "/en/substations/"
+            else:
+                expected_en_href = "/en/queues/bess/"
+            assert f'class="lang-banner-link" href="{expected_en_href}" hreflang="en"' in html_doc
+            assert "EU-Netzkapazitäten und Marktdaten" in html_doc
+            assert "Alle Rechte vorbehalten." in html_doc
+            assert "All rights reserved." not in html_doc
+            assert "EU Grid Capacity and Market Telemetry" not in html_doc
+        else:
+            en_count += 1
+            assert 'class="lang-banner"' not in html_doc, f"Unexpected lang-banner on {slug}"
+            assert "All rights reserved." in html_doc
+
+    assert fr_count == 11
+    assert de_count == 9
+    assert en_count == 11
+
+
+def test_english_directory_pages_mark_cross_language_links_explicitly() -> None:
+    """English substation and BESS queue directories label outgoing FR/DE links accessibly."""
+    substations_html = (SANDBOX_DIR / "en/substations/index.html").read_text(encoding="utf-8")
+    assert 'href="/fr/postes-sources/grand-est/" hreflang="fr"' in substations_html
+    assert 'href="/de/umspannwerke/bayern/" hreflang="de"' in substations_html
+    assert "(page in French)" in substations_html
+    assert "(page in German)" in substations_html
+    assert 'class="lang-flag-svg"' in substations_html
+
+    queues_html = (SANDBOX_DIR / "en/queues/bess/index.html").read_text(encoding="utf-8")
+    assert 'href="/fr/postes-sources/nouvelle-aquitaine/" hreflang="fr"' in queues_html
+    assert "(in French)" in queues_html
+    assert 'class="lang-chip lang-chip-inline"' in queues_html
+
+
 def test_empty_kpis_pages_omit_kpi_strip_and_top_band() -> None:
     """Pages configured with kpis: [] omit .seo-kpi-strip cleanly without empty wrappers."""
     for slug in _EXPECTED_EMPTY_KPI_SLUGS:
